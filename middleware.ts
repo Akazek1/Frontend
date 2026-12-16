@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { isGuestBrowsingEnabled } from "@/lib/feature-flags";
 import { isMarketingHost } from "@/lib/marketing-host";
+import { APP_CONFIG } from "@/constant/app.config";
 
 export function middleware(request: NextRequest) {
   // Host-based split: the apex domain huza.app is the public marketing site;
@@ -16,6 +17,23 @@ export function middleware(request: NextRequest) {
   const host = request.headers.get("host") || "";
   const hostname = host.split(":")[0].toLowerCase();
   const path = request.nextUrl.pathname;
+
+  // One address per page: /welcome is the English homepage's internal route, and
+  // "/" is its only public URL. Redirect direct hits to "/" (the rewrite below
+  // then serves the same page, so there is no loop).
+  if (isMarketingHost(host) && path === "/welcome") {
+    return NextResponse.redirect(new URL("/" + request.nextUrl.search, request.url), 301);
+  }
+
+  // Providers and the browse page belong to the app domain, not the marketing
+  // site. Redirect marketing-host /service to its app URL so the marketing
+  // domain stops publishing a second copy of the app browse page.
+  if (isMarketingHost(host) && (path === "/service" || path.startsWith("/service/"))) {
+    return NextResponse.redirect(
+      new URL(path + request.nextUrl.search, APP_CONFIG.appUrl),
+      301,
+    );
+  }
 
   // On the marketing host, serve the marketing homepage at "/" (rewrite keeps
   // the clean URL — no /welcome shown).
@@ -121,6 +139,8 @@ export const config = {
   matcher: [
     "/",
     "/welcome",
+    "/service",
+    "/service/:path*",
     "/rw",
     "/rw/:path*",
     "/blog",

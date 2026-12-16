@@ -5,16 +5,15 @@ import { PUBLISHED_POSTS, publishedByLocale, blogPath, blogIndexPath } from "@/c
 const site = APP_CONFIG.contact.website;
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
-
   // Only published posts (drafts carry robots:noindex and aren't linked).
   // EN articles live under /blog, RW articles under /rw/blog — each language's
   // index is included only when it has at least one live article.
+  // No lastModified on index/static pages: there is no real date for them, and
+  // a fresh timestamp on every build tells Google nothing useful.
   const blogIndexes: MetadataRoute.Sitemap = (["en", "rw"] as const)
     .filter((l) => publishedByLocale(l).length > 0)
     .map((l) => ({
       url: `${site}${blogIndexPath(l)}`,
-      lastModified: now,
       changeFrequency: "weekly" as const,
       priority: 0.6,
     }));
@@ -30,38 +29,36 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
 
   return [
-    // Marketing homepage — English and its crawlable Kinyarwanda twin, each
-    // declaring the other via hreflang alternates so Google serves the right
-    // language for the query.
+    // Marketing homepages — English at "/" and its Kinyarwanda twin at "/rw",
+    // each declaring the other via hreflang alternates. /welcome and /service
+    // are deliberately absent: /welcome 301s to "/", and /service belongs to the
+    // app domain.
     {
-      url: `${site}/welcome`,
-      lastModified: now,
+      url: site,
       changeFrequency: "daily",
       priority: 1,
       alternates: {
         languages: {
-          en: `${site}/welcome`,
+          en: site,
           rw: `${site}/rw`,
         },
       },
     },
     {
       url: `${site}/rw`,
-      lastModified: now,
       changeFrequency: "daily",
       priority: 1,
       alternates: {
         languages: {
-          en: `${site}/welcome`,
+          en: site,
           rw: `${site}/rw`,
         },
       },
     },
-    ...["/service", "/privacy", "/terms"].map((route) => ({
+    ...["/privacy", "/terms"].map((route) => ({
       url: `${site}${route}`,
-      lastModified: now,
-      changeFrequency: "weekly" as const,
-      priority: 0.7,
+      changeFrequency: "monthly" as const,
+      priority: 0.5,
     })),
     ...blog,
   ];
