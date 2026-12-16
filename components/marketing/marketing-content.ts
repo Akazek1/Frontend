@@ -107,7 +107,9 @@ const A = { how: "#how", workers: "#workers", employers: "#employers", trust: "#
 
 export const marketingEn: MarketingDict = {
   locale: "en",
-  path: "/welcome",
+  // Canonical English homepage is "/" (the marketing host serves it via a
+  // rewrite from /welcome, which 301s to "/").
+  path: "/",
   meta: {
     title: "Huza App | On-Demand Home Services & Domestic Helpers in Kigali, Rwanda",
     description:
@@ -245,7 +247,7 @@ export const marketingRw: MarketingDict = {
     ],
     openApp: "Fungura porogaramu",
     otherLangLabel: "English",
-    otherLangHref: "/welcome",
+    otherLangHref: "/",
   },
   hero: {
     badge: "Isoko ryizewe ry'akazi ko mu rugo n'izindi serivisi mu Rwanda",

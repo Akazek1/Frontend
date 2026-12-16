@@ -18,7 +18,7 @@ export function MarketingNav() {
   const pathname = usePathname();
   const isRw = pathname === "/rw" || pathname.startsWith("/rw/");
   const dict = marketingDict(isRw ? "rw" : "en");
-  const homeHref = isRw ? "/rw" : "/welcome";
+  const homeHref = isRw ? "/rw" : "/";
   const links = dict.nav.links;
 
   return (

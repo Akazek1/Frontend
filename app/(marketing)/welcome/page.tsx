@@ -12,23 +12,23 @@ export const metadata: Metadata = {
   title: marketingEn.meta.title,
   description: marketingEn.meta.description,
   alternates: {
-    canonical: marketingUrl("/welcome"),
+    canonical: marketingUrl("/"),
     languages: {
-      en: marketingUrl("/welcome"),
+      en: marketingUrl("/"),
       rw: marketingUrl("/rw"),
-      "x-default": marketingUrl("/welcome"),
+      "x-default": marketingUrl("/"),
     },
   },
   openGraph: {
     title: marketingEn.meta.title,
     description: marketingEn.meta.description,
-    url: marketingUrl("/welcome"),
+    url: marketingUrl("/"),
     locale: "en_RW",
     alternateLocale: ["rw_RW"],
   },
 };
 
 export default function MarketingHomeEn() {
-  const jsonLd = marketingJsonLd("en", marketingUrl("/welcome"), marketingEn.meta.description);
+  const jsonLd = marketingJsonLd("en", marketingUrl("/"), marketingEn.meta.description);
   return <MarketingHome dict={marketingEn} jsonLd={jsonLd} />;
 }

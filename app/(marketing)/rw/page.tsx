@@ -12,9 +12,9 @@ export const metadata: Metadata = {
   alternates: {
     canonical: marketingUrl("/rw"),
     languages: {
-      en: marketingUrl("/welcome"),
+      en: marketingUrl("/"),
       rw: marketingUrl("/rw"),
-      "x-default": marketingUrl("/welcome"),
+      "x-default": marketingUrl("/"),
     },
   },
   openGraph: {
