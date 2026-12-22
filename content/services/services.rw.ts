@@ -6,14 +6,27 @@
 // given (e.g. "Umukozi wo murugo i Kigali"). Terms the brief did not provide
 // (e.g. "umupilombe" for plumber) must be checked by the reviewer.
 
-import type { ServiceCopy } from "./services";
+import type { ServiceCopy, ServiceFaq } from "./services";
 
 export interface RwServiceCopy {
   reviewed: boolean;
   copy: ServiceCopy;
 }
 
-export const RW_SERVICE_COPY: Record<string, RwServiceCopy> = {
+// Questions added to every Kinyarwanda page (draft — needs native review, like
+// the rest of this file). Same two questions as the English pages.
+const COMMON_RW: ServiceFaq[] = [
+  {
+    q: "Nshobora gute kuvugana n'umukozi?",
+    a: "Fungura umwirondoro w'umukozi muri porogaramu ya Huza, maze umwandikire. Ubutumwa bunyura muri porogaramu, bityo hakaba hari inyandiko.",
+  },
+  {
+    q: "Kwinjira kuri Huza bisaba kwishyura?",
+    a: "Oya. Kwiyandikisha ni ubuntu.",
+  },
+];
+
+const RW_SERVICE_COPY_BASE: Record<string, RwServiceCopy> = {
   "house-cleaning-kigali": {
     reviewed: false,
     copy: {
@@ -189,3 +202,15 @@ export const RW_SERVICE_COPY: Record<string, RwServiceCopy> = {
     },
   },
 };
+
+// Every page gets the common questions after its own, up to 5 in total.
+export const RW_SERVICE_COPY: Record<string, RwServiceCopy> = Object.fromEntries(
+  Object.entries(RW_SERVICE_COPY_BASE).map(([slug, s]) => {
+    const faqs = [...s.copy.faqs];
+    for (const f of COMMON_RW) {
+      if (faqs.length >= 5) break;
+      if (!faqs.some((x) => x.q === f.q)) faqs.push({ ...f });
+    }
+    return [slug, { ...s, copy: { ...s.copy, faqs } }];
+  }),
+);

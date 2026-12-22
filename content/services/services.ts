@@ -34,7 +34,8 @@ export interface ServiceCopy {
 export interface ServiceEntry {
   slug: string; // URL segment, e.g. "house-cleaning-kigali"
   service: string; // short key used for grouping, e.g. "house-cleaning"
-  appSearch: string; // value passed as ?search= to the app's /service page
+  appCategory?: string; // exact app category name, passed as ?category= (preferred)
+  appSearch: string; // fallback ?search= value when no category exists in the app
   utmCampaign: string;
   arrangements: ServiceArrangement[]; // shown only if truly offered; [] = section hidden
   districts: string[]; // [] = Kigali-wide, no district section
@@ -49,6 +50,7 @@ export const SERVICES: ServiceEntry[] = [
   {
     slug: "house-cleaning-kigali",
     service: "house-cleaning",
+    appCategory: "House Cleaning",
     appSearch: "clean",
     utmCampaign: "house-cleaning-kigali",
     arrangements: [],
@@ -86,6 +88,7 @@ export const SERVICES: ServiceEntry[] = [
   {
     slug: "domestic-helper-kigali",
     service: "domestic-helper",
+    appCategory: "House Boy / House Girl",
     appSearch: "helper",
     utmCampaign: "domestic-helper-kigali",
     arrangements: [],
@@ -123,6 +126,7 @@ export const SERVICES: ServiceEntry[] = [
   {
     slug: "cooking-kigali",
     service: "cooking",
+    appCategory: "Cooking",
     appSearch: "cook",
     utmCampaign: "cooking-kigali",
     arrangements: [],
@@ -160,6 +164,7 @@ export const SERVICES: ServiceEntry[] = [
   {
     slug: "home-tutor-kigali",
     service: "home-tutor",
+    appCategory: "Home Tutor",
     appSearch: "tutor",
     utmCampaign: "home-tutor-kigali",
     arrangements: [],
@@ -197,6 +202,7 @@ export const SERVICES: ServiceEntry[] = [
   {
     slug: "plumbing-kigali",
     service: "plumbing",
+    appCategory: "Plumbing",
     appSearch: "plumb",
     utmCampaign: "plumbing-kigali",
     arrangements: [],
@@ -234,6 +240,7 @@ export const SERVICES: ServiceEntry[] = [
   {
     slug: "electrician-kigali",
     service: "electrician",
+    appCategory: "Electrician",
     appSearch: "electric",
     utmCampaign: "electrician-kigali",
     arrangements: [],
@@ -270,6 +277,27 @@ export const SERVICES: ServiceEntry[] = [
   },
 ];
 
+// Questions every service page answers, added after each page's own questions
+// (up to 5 in total). Kept here once so the six pages stay consistent.
+// Price is deliberately not answered: no cost figures are approved yet.
+const COMMON_EN: ServiceFaq[] = [
+  {
+    q: "How do I contact a worker?",
+    a: "Open the worker's profile in the Huza app and send a message from there.",
+  },
+  {
+    q: "Is Huza free to join?",
+    a: "Yes. Joining Huza is free, as stated on the homepage.",
+  },
+];
+
+for (const s of SERVICES) {
+  for (const f of COMMON_EN) {
+    if (s.en.faqs.length >= 5) break;
+    if (!s.en.faqs.some((x) => x.q === f.q)) s.en.faqs.push({ ...f });
+  }
+}
+
 // Published English service pages. Only these are indexed and in the sitemap.
 export function publishedServices(): ServiceEntry[] {
   return SERVICES.filter((s) => s.published);
@@ -284,8 +312,13 @@ export function findService(slug: string): ServiceEntry | undefined {
 // that is a small app task before the Kinyarwanda pages go live.
 export function appLink(entry: ServiceEntry): string {
   const base = process.env.NEXT_PUBLIC_APP_URL || "https://app.huza.app";
+  // A category filter is exact (the app matches the category name), so it wins
+  // over free-text search, which can also match descriptions and provider names.
+  const filter: Record<string, string> = entry.appCategory
+    ? { category: entry.appCategory }
+    : { search: entry.appSearch };
   const params = new URLSearchParams({
-    search: entry.appSearch,
+    ...filter,
     utm_source: "huza-site",
     utm_medium: "service-page",
     utm_campaign: entry.utmCampaign,
