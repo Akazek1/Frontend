@@ -73,6 +73,25 @@ const withSerwist = withSerwistInit({
 
 const nextConfig: NextConfig = {
   output: "standalone",
+  // Canonical hosts: www.* are permanent (308) redirects to the apex. Vercel's
+  // domain-level redirect is temporary (307) and can't be changed in the UI, so
+  // it lives here. Runs before the page is served on those hosts.
+  async redirects() {
+    return [
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "www.huza.app" }],
+        destination: "https://huza.app/:path*",
+        permanent: true,
+      },
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "www.app.huza.app" }],
+        destination: "https://app.huza.app/:path*",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {
