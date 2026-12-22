@@ -2,11 +2,15 @@ import type { ComponentType } from "react";
 
 export type BlogStatus = "draft" | "published";
 
+/** Listing category: drives the filter chips on the blog index. */
+export type BlogCategory = "hiring" | "repairs" | "safety" | "workers";
+
 export interface BlogPostMeta {
   /** URL slug — the article lives at huza.app/blog/<slug>. */
   slug: string;
   /** <html lang> + hreflang for this post. */
   locale: "en" | "rw";
+  category: BlogCategory;
   title: string;
   /** Meta description + OG description. ~150–160 chars. */
   description: string;
@@ -33,6 +37,23 @@ export interface BlogPostMeta {
   heroImage?: string;
   /** Alt text for heroImage. Required whenever heroImage is set. */
   heroImageAlt?: string;
+  /**
+   * Short answer shown in a callout above the article body. Optional; 1–3
+   * sentences that answer the post's main question.
+   */
+  quickAnswer?: string;
+  /** Approximate reading time in minutes, shown under the title. Optional. */
+  readMinutes?: number;
+  /**
+   * FAQ entries rendered as an accordion at the end of the article and emitted
+   * as FAQPage JSON-LD. Keep the answers identical to what the article says.
+   */
+  faqs?: { question: string; answer: string }[];
+  /**
+   * Closing call-to-action banner. Use the wording agreed for the post. The
+   * button links to the web app. Omit to show no banner.
+   */
+  cta?: { title?: string; body?: string; button: string };
 }
 
 export interface BlogPost {
