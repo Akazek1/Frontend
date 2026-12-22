@@ -100,7 +100,7 @@
   "home": {
     "logIn": "Log in",
     "signUp": "Sign up",
-    "guestTitle": "Find trusted help or your next job 👋",
+    "guestTitle": "Find trusted help or your next job",
     "guestSubtitle": "Browse jobs and service providers across Rwanda.",
     "serviceCategories": "Service Categories",
     "seeAll": "See all"
@@ -1563,7 +1563,7 @@
     "inquiryDeclined": "Inquiry declined",
     "decline": "Decline",
     "conversation": "Conversation",
-    "noMessagesYet": "No messages yet: say hello 👋",
+    "noMessagesYet": "No messages yet: say hello",
     "typeMessage": "Type a message…",
     "handOverWorker": "Hand over a worker",
     "handOverDesc": "When you've agreed, propose a worker. They'll confirm, then a booking is created.",
@@ -2377,7 +2377,7 @@
     "loadingVillages": "Loading villages…"
   },
   "tutorial": {
-    "welcome": "Welcome to {appName}! 🎉",
+    "welcome": "Welcome to {appName}!",
     "switchViews": "Switch Between Two Views",
     "description": "You can switch between being an <b>Employer</b> and a <b>Provider</b> anytime! Use the toggle above to switch views.",
     "employerMode": {
@@ -2578,7 +2578,7 @@
     "optional": "(Optional)",
     "commentPlaceholder": "Cleria arrived on time and did an amazing job. The house was left spotless and she was very polite and professional. Would definitely hire again.",
     "wordCount": "{count}/{max} words",
-    "tip": "✓ Tip: Your review helps others make the right choice.",
+    "tip": "Tip: Your review helps others make the right choice.",
     "back": "Back",
     "submit": "Submit Review",
     "titleSubmitted": "Review Submitted",
@@ -2641,7 +2641,7 @@
     "linkedNote": "Reviews and replies linked to this specific booking.",
     "empty": "No reviews have been left for this job yet.",
     "leaveReview": "Leave Review",
-    "alreadyReviewed": "✓ You've reviewed this job.",
+    "alreadyReviewed": "You've reviewed this job.",
     "hireAgain": "Hire again"
   },
   "bookmarks": {
@@ -2679,7 +2679,7 @@
     "distanceAway": "{distance} km away",
     "postedBy": "Posted by {name}",
     "yourPosting": "Your posting",
-    "interestSentBadge": "✓ Interest Sent",
+    "interestSentBadge": "Interest sent",
     "waitingResponse": "Waiting for employer response",
     "expressInterest": "Express Interest"
   },

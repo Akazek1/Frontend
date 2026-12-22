@@ -100,7 +100,7 @@
   "home": {
     "logIn": "Injira",
     "signUp": "Iyandikishe",
-    "guestTitle": "Shaka ubufasha bwizewe cg akandi akazi👋",
+    "guestTitle": "Shaka ubufasha bwizewe cg akandi akazi",
     "guestSubtitle": "Reba akazi n'abatanga serivisi mu Rwanda.",
     "serviceCategories": "Ibyiciro bya serivisi",
     "seeAll": "Reba byose"
@@ -2377,7 +2377,7 @@
     "loadingVillages": "Kuzana imidugudu…"
   },
   "tutorial": {
-    "welcome": "Murakaza neza kuri {appName}! 🎉",
+    "welcome": "Murakaza neza kuri {appName}!",
     "switchViews": "Hindura hagati y'uburyo bubiri",
     "description": "Ushobora guhinduranya hagati yo kuba <b>Umukoresha</b> n''<b>Umukozi</b> igihe icyo ari cyo cyose! Koresha buto iri hejuru kugira ngo uhindure uburyo.",
     "employerMode": {
@@ -2578,7 +2578,7 @@
     "optional": "(Optional)",
     "commentPlaceholder": "Cleria arrived on time and did an amazing job. The house was left spotless and she was very polite and professional. Would definitely hire again.",
     "wordCount": "{count}/{max} words",
-    "tip": "✓ Tip: Your review helps others make the right choice.",
+    "tip": "Tip: Your review helps others make the right choice.",
     "back": "Back",
     "submit": "Submit Review",
     "titleSubmitted": "Review Submitted",
@@ -2641,7 +2641,7 @@
     "linkedNote": "Reviews and replies linked to this specific booking.",
     "empty": "No reviews have been left for this job yet.",
     "leaveReview": "Leave Review",
-    "alreadyReviewed": "✓ You've reviewed this job.",
+    "alreadyReviewed": "You've reviewed this job.",
     "hireAgain": "Hire again"
   },
   "bookmarks": {
@@ -2679,7 +2679,7 @@
     "distanceAway": "{distance} km away",
     "postedBy": "Posted by {name}",
     "yourPosting": "Your posting",
-    "interestSentBadge": "✓ Interest Sent",
+    "interestSentBadge": "Interest sent",
     "waitingResponse": "Waiting for employer response",
     "expressInterest": "Express Interest"
   },

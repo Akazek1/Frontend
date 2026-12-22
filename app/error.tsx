@@ -47,7 +47,6 @@ export default function Error({ error, reset }: ErrorProps) {
     return (
       <div className="bg-surface flex h-screen items-center justify-center">
         <div className="flex flex-col items-center gap-4 text-center px-6 max-w-sm">
-          <p className="text-4xl">🔄</p>
           <h1 className="text-lg font-bold text-gray-900">{t("appUpdated")}</h1>
           <p className="text-sm text-gray-500">
             {t("newVersionAvailable")}
@@ -70,7 +69,6 @@ export default function Error({ error, reset }: ErrorProps) {
   return (
     <div className="bg-surface flex h-screen items-center justify-center">
       <div className="flex flex-col items-center gap-4 text-center px-6 max-w-sm">
-        <p className="text-4xl">😕</p>
         <h1 className="text-lg font-bold text-gray-900">{t("somethingWentWrong")}</h1>
         <p className="text-sm text-gray-500">
           {t("unexpectedError")}

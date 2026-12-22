@@ -9,7 +9,6 @@ import {
   Lock,
   Search,
   ShieldCheck,
-  Sparkles,
   Star,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
@@ -65,7 +64,7 @@ export interface MarketingDict {
     howItWorks: string;
     imageAlt: string;
     appImageAlt: string;
-    chips: { Icon: LucideIcon; label: string }[];
+    chips: { Icon?: LucideIcon; label: string }[];
   };
   how: {
     heading: string;
@@ -142,7 +141,7 @@ export const marketingEn: MarketingDict = {
       { Icon: ShieldCheck, label: "Verified" },
       { Icon: Star, label: "Reviewed" },
       { Icon: Globe, label: "Kinyarwanda & English" },
-      { Icon: Sparkles, label: "Free to join" },
+      { label: "Free to join" },
     ],
   },
   how: {
@@ -264,7 +263,7 @@ export const marketingRw: MarketingDict = {
       { Icon: ShieldCheck, label: "Byagenzuwe" },
       { Icon: Star, label: "Byasuzumwe" },
       { Icon: Globe, label: "Ikinyarwanda n'Icyongereza" },
-      { Icon: Sparkles, label: "Ku buntu" },
+      { label: "Ku buntu" },
     ],
   },
   how: {
