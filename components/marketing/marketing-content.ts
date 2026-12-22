@@ -113,13 +113,13 @@ export const marketingEn: MarketingDict = {
   meta: {
     title: "Huza App | On-Demand Home Services & Domestic Helpers in Kigali, Rwanda",
     description:
-      "Huza App connects households in Kigali and across Rwanda with vetted house cleaners, nannies, cooks, tutors, drivers and makeup artists — and helps workers find reliable jobs. Free to join.",
+      "Huza App connects households in Kigali and across Rwanda with house cleaners, nannies, cooks, tutors, drivers and makeup artists — and helps workers find reliable jobs. Workers with a Verified badge have had their ID checked. Free to join.",
   },
   nav: {
+    // How it works / For workers / For employers live on the homepage and in
+    // the footer; the header keeps the pages that matter most to visitors.
     links: [
-      { href: A.how, label: "How it works" },
-      { href: A.workers, label: "For workers" },
-      { href: A.employers, label: "For employers" },
+      { href: "/services", label: "Services" },
       { href: A.trust, label: "Trust & safety" },
       { href: "/blog", label: "Blog" },
     ],
@@ -184,7 +184,7 @@ export const marketingEn: MarketingDict = {
     heading: "Built on trust & safety",
     sub: "Trust is the product. Every part of Huza is designed so both sides feel safe.",
     tiles: [
-      { Icon: BadgeCheck, title: "Verified workers", body: "ID and background checks before anyone can offer a service." },
+      { Icon: BadgeCheck, title: "Verified workers", body: "Workers with a Verified badge uploaded their ID and Huza checked it." },
       { Icon: Star, title: "Real reviews", body: "Honest ratings from real clients — reputation you can see." },
       { Icon: LifeBuoy, title: "Report & support", body: "A clear way to raise an issue and get help when you need it." },
       { Icon: Lock, title: "Safety first", body: "Private messaging and details you control, never overshared." },
@@ -203,6 +203,7 @@ export const marketingEn: MarketingDict = {
         title: "For workers",
         links: [
           { label: "Find jobs", href: "APP" },
+          { label: "Home services in Kigali", href: "/services" },
           { label: "How it works", href: A.how },
           { label: "Trust & safety", href: A.trust },
         ],
@@ -210,8 +211,8 @@ export const marketingEn: MarketingDict = {
       {
         title: "For employers",
         links: [
-          { label: "Hire help", href: "APP" },
-          { label: "Post a job", href: "APP" },
+          { label: "Hire help", href: "/services" },
+          { label: "Post a job", href: "APP/post-job" },
           { label: "How it works", href: A.how },
         ],
       },
@@ -238,10 +239,9 @@ export const marketingRw: MarketingDict = {
       "Huza ihuza ingo zo mu Rwanda n'abakozi bagenzuwe: abadecheza, abarezi b'abana, abateka n'abandi bafite ubumenyi — kandi igafasha abakozi kubona akazi keezewe. Kwiyandikisha ni ubuntu.",
   },
   nav: {
+    // Mirrors the English header.
     links: [
-      { href: A.how, label: "Uko bikora" },
-      { href: A.workers, label: "Ku bakozi" },
-      { href: A.employers, label: "Ku bakoresha" },
+      { href: "/rw/services", label: "Serivisi" },
       { href: A.trust, label: "Kwizerana n'umutekano" },
       { href: "/rw/blog", label: "Blog" },
     ],
@@ -325,6 +325,7 @@ export const marketingRw: MarketingDict = {
         title: "Ku bakozi",
         links: [
           { label: "Shaka akazi", href: "APP" },
+          { label: "Serivisi zo mu Kigali", href: "/rw/services" },
           { label: "Uko bikora", href: A.how },
           { label: "Kwizerana n'umutekano", href: A.trust },
         ],
@@ -333,7 +334,7 @@ export const marketingRw: MarketingDict = {
         title: "Ku bakoresha",
         links: [
           { label: "Shaka ubufasha", href: "APP" },
-          { label: "Tanga akazi", href: "APP" },
+          { label: "Tanga akazi", href: "APP/post-job" },
           { label: "Uko bikora", href: A.how },
         ],
       },

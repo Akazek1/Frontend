@@ -25,13 +25,20 @@ const SOCIAL = [
 // Secondary navigation. Column copy + links come from the locale dict; the
 // special href "APP" resolves to the real app URL (marketing runs on a
 // different host than the app).
-export function MarketingFooter() {
+export function MarketingFooter({ onMarketingHost = true }: { onMarketingHost?: boolean }) {
   const pathname = usePathname();
   const isRw = pathname === "/rw" || pathname.startsWith("/rw/");
   const dict = marketingDict(isRw ? "rw" : "en");
   const year = new Date().getFullYear();
 
-  const resolve = (href: string) => (href === "APP" ? APP_CONFIG.appUrl : href);
+  // "APP" and "APP/<path>" are app links; anything else stays on the marketing site.
+  // Section anchors ("#how") live on the homepage, so they resolve to it.
+  const homeBase = isRw ? "/rw" : onMarketingHost ? "/" : "/welcome";
+  const resolve = (href: string) => {
+    if (href === "APP" || href.startsWith("APP/")) return `${APP_CONFIG.appUrl}${href.slice(3)}`;
+    if (href.startsWith("#")) return `${homeBase}${href}`;
+    return href;
+  };
 
   return (
     <footer className="border-t border-black/5 bg-surface">

@@ -16,7 +16,9 @@ export function isMarketingPath(pathname: string, onMarketingHost = false): bool
     pathname === "/rw" ||
     pathname.startsWith("/rw/") ||
     pathname === "/blog" ||
-    pathname.startsWith("/blog/")
+    pathname.startsWith("/blog/") ||
+    pathname === "/services" ||
+    pathname.startsWith("/services/")
   );
 }
 

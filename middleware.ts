@@ -50,7 +50,9 @@ export function middleware(request: NextRequest) {
     path === "/rw" ||
     path.startsWith("/rw/") ||
     path === "/blog" ||
-    path.startsWith("/blog/");
+    path.startsWith("/blog/") ||
+    path === "/services" ||
+    path.startsWith("/services/");
   if (isMarketingPath && !isMarketingHost(host) && hostname.endsWith("huza.app")) {
     return NextResponse.redirect(
       new URL(path + request.nextUrl.search, CANONICAL_MARKETING_ORIGIN),
@@ -141,6 +143,8 @@ export const config = {
     "/welcome",
     "/service",
     "/service/:path*",
+    "/services",
+    "/services/:path*",
     "/rw",
     "/rw/:path*",
     "/blog",
