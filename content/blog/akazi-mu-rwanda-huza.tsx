@@ -8,6 +8,7 @@ const APP = APP_CONFIG.appUrl;
 export const meta: BlogPost["meta"] = {
   slug: "huza-abakora-nabashaka-akazi-mu-rwanda",
   locale: "rw",
+  category: "workers",
   title: "Uburyo wabona akazi ko mu rugo cyangwa serivisi kuri Huza App",
   description:
     "Menya uko Huza App ifasha abakozi bo mu Rwanda; abasukura, abateka, abarezi b'abana,abazamu, abashoferi n'abandi. Kubona abakiriya no gutangira akazi mu ntambwe eshatu.",

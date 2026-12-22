@@ -4,6 +4,7 @@ import { blogPostJsonLd } from "@/lib/marketing-jsonld";
 import { Prose } from "@/components/blog/prose";
 import { blogPath, blogIndexPath, type BlogPost } from "@/content/blog";
 import { BLOG_STRINGS, blogDateFormatter } from "@/components/blog/blog-strings";
+import { APP_CONFIG } from "@/constant/app.config";
 
 // Shared article body. Chrome language follows the article's own locale, so a
 // Kinyarwanda article always renders Kinyarwanda breadcrumb / dates.
@@ -35,6 +36,23 @@ export function BlogArticleView({ post }: { post: BlogPost }) {
         />
       )}
 
+      {!isDraft && meta.faqs && meta.faqs.length > 0 && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "FAQPage",
+              mainEntity: meta.faqs.map((f) => ({
+                "@type": "Question",
+                name: f.question,
+                acceptedAnswer: { "@type": "Answer", text: f.answer },
+              })),
+            }).replace(/</g, "\\u003c"),
+          }}
+        />
+      )}
+
       {isDraft && (
         <p className="mb-8 rounded-xl border border-amber-300 bg-amber-50 p-3 text-xs font-medium text-amber-900">
           Draft: not indexed or linked publicly.
@@ -55,6 +73,7 @@ export function BlogArticleView({ post }: { post: BlogPost }) {
       </h1>
       <p className="mt-3 text-sm text-ink-subtle">
         {dateFmt.format(new Date(meta.publishedAt))}
+        {meta.readMinutes ? ` · ${meta.readMinutes} ${s.minRead}` : ""}
       </p>
 
       {meta.heroImage && (
@@ -69,11 +88,55 @@ export function BlogArticleView({ post }: { post: BlogPost }) {
         />
       )}
 
+      {meta.quickAnswer && (
+        <aside className="mt-8 rounded-2xl border-l-4 border-brand bg-brand/5 p-5">
+          <p className="text-xs font-bold uppercase tracking-wide text-brand-dark">
+            {s.quickAnswer}
+          </p>
+          <p className="mt-2 text-[15px] leading-relaxed text-ink">{meta.quickAnswer}</p>
+        </aside>
+      )}
+
       <div className="mt-10">
         <Prose>
           <Body />
         </Prose>
       </div>
+
+      {meta.faqs && meta.faqs.length > 0 && (
+        <section className="mt-12">
+          <h2 className="mb-4 text-2xl font-black tracking-tight text-ink">{s.faqHeading}</h2>
+          <div className="divide-y divide-black/10 rounded-2xl border border-black/10">
+            {meta.faqs.map((f) => (
+              <details key={f.question} className="group px-5 py-4">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-[15px] font-semibold text-ink">
+                  {f.question}
+                  <span aria-hidden className="text-ink-subtle transition group-open:rotate-180">
+                    ⌄
+                  </span>
+                </summary>
+                <p className="mt-3 text-[15px] leading-relaxed text-ink-muted">{f.answer}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {meta.cta && (
+        <section className="mt-12 rounded-2xl bg-brand-dark px-6 py-8 text-center text-white">
+          {meta.cta.title && <h2 className="text-xl font-black tracking-tight">{meta.cta.title}</h2>}
+          {meta.cta.body && (
+            <p className="mx-auto mt-2 max-w-md text-sm text-white/80">{meta.cta.body}</p>
+          )}
+          <a
+            href={APP_CONFIG.appUrl}
+            rel="noopener"
+            className="mt-5 inline-flex rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-brand-dark"
+          >
+            {meta.cta.button}
+          </a>
+        </section>
+      )}
     </article>
   );
 }

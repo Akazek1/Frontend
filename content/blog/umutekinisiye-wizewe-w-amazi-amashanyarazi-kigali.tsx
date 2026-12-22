@@ -1,11 +1,9 @@
-import { APP_CONFIG } from "@/constant/app.config";
 import type { BlogPost } from "./types";
-
-const APP = APP_CONFIG.appUrl;
 
 export const meta: BlogPost["meta"] = {
   slug: "umutekinisiye-wizewe-w-amazi-amashanyarazi-kigali",
   locale: "rw",
+  category: "repairs",
   title:
     "Uko wabona umutekinisiye wizewe w’amazi cyangwa amashanyarazi i Kigali",
   description:
@@ -19,6 +17,15 @@ export const meta: BlogPost["meta"] = {
   status: "published",
   reviewNote:
     "Kinyarwanda copy revised by the author. Needs native-speaker sign-off per the RW translation policy. Verify product claims (ID verification, free posting, Repairs & Technical category) against the app before publishing.",
+  readMinutes: 4,
+  faqs: [
+    { question: "Ni utuhe turere twa Kigali Huza.app ikoreramo?", answer: "Huza.app ifasha ingo n’abakozi muri Gasabo, Kicukiro na Nyarugenge, kandi ifite gahunda yo kwagukira mu gihugu hose." },
+    { question: "Ese gutanga ikiraka cyo gusana kuri Huza.app ni ubuntu?", answer: "Yego. Iyandikishe ku buntu kuri Huza.app, urebe abatekinisiye bagenzuwe kandi utange akazi nta kiguzi." },
+    { question: "Nashyiraho nte gahunda yo kwishyura?", answer: "Buri gihe mwumvikane ku gihembo cy’akazi n’icy’ibikoresho mbere yo gutangira, kandi ubike fagitire y’ibikoresho byaguzwe." },
+  ],
+  cta: {
+    button: "Iyandikishe ubone abatekinisiye kuri Huza.app →",
+  },
   heroImage: "/blog/plumber-electrician-kigali-hero.webp",
   heroImageAlt:
     "Umutekinisiye w'amazi wagenzuwe asuzuma amatiyo mu gikoni cy'urugo i Kigali",
@@ -54,7 +61,7 @@ export function Body() {
       <ol>
         <li>
           <strong>Reba niba indangamuntu ye yaragenzuwe:</strong> Hitamo
-          umutekinisiye ufite umwirondoro ugaragara kandi wagenzuwe&mdash;ntabwo ari
+          umutekinisiye ufite umwirondoro ugaragara kandi wagenzuwe, ntabwo ari
           nimero gusa itagira amakuru.
         </li>
         <li>
@@ -107,28 +114,6 @@ export function Body() {
         mu Kinyarwanda.
       </p>
 
-      <h2>Ibibazo bikunze kubazwa</h2>
-      <h3>Ni utuhe turere twa Kigali Huza.app ikoreramo?</h3>
-      <p>
-        Huza.app ifasha ingo n&rsquo;abakozi muri Gasabo, Kicukiro na Nyarugenge,
-        kandi ifite gahunda yo kwagukira mu gihugu hose.
-      </p>
-      <h3>Ese gutanga ikiraka cyo gusana kuri Huza.app ni ubuntu?</h3>
-      <p>
-        Yego. Iyandikishe ku buntu kuri Huza.app, urebe abatekinisiye bagenzuwe
-        kandi utange akazi nta kiguzi.
-      </p>
-      <h3>Nashyiraho nte gahunda yo kwishyura?</h3>
-      <p>
-        Buri gihe mwumvikane ku gihembo cy&rsquo;akazi n&rsquo;icy&rsquo;ibikoresho
-        mbere yo gutangira, kandi ubike fagitire y&rsquo;ibikoresho byaguzwe.
-      </p>
-
-      <p>
-        <a href={APP} rel="noopener">
-          Iyandikishe ubone abatekinisiye kuri Huza.app &rarr;
-        </a>
-      </p>
     </>
   );
 }
