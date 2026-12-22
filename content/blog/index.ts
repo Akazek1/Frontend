@@ -3,11 +3,23 @@ export type { BlogPost, BlogPostMeta, BlogStatus } from "./types";
 import * as hireNannyKigali from "./hire-nanny-kigali";
 import * as expatGuide from "./expat-guide-home-services-rwanda";
 import * as akaziRwanda from "./akazi-mu-rwanda-huza";
+import * as domesticWorkerPayEn from "./domestic-worker-minimum-wage-rwanda-2026";
+import * as domesticWorkerPayRw from "./umushahara-w-umukozi-wo-mu-rugo-rwanda-2026";
+import * as technicianEn from "./trusted-plumber-electrician-kigali";
+import * as technicianRw from "./umutekinisiye-wizewe-w-amazi-amashanyarazi-kigali";
 
 // Static registry — one entry per article module. No filesystem / MDX pipeline
 // (keeps next.config.ts untouched); articles are plain .tsx exporting `meta` +
 // `Body`.
-const MODULES = [hireNannyKigali, expatGuide, akaziRwanda];
+const MODULES = [
+  hireNannyKigali,
+  expatGuide,
+  akaziRwanda,
+  domesticWorkerPayEn,
+  domesticWorkerPayRw,
+  technicianEn,
+  technicianRw,
+];
 
 export const ALL_POSTS: BlogPost[] = MODULES.map((m) => ({
   meta: m.meta,
