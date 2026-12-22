@@ -113,7 +113,7 @@ export const marketingEn: MarketingDict = {
   meta: {
     title: "Huza App | On-Demand Home Services & Domestic Helpers in Kigali, Rwanda",
     description:
-      "Huza App connects households in Kigali and across Rwanda with house cleaners, nannies, cooks, tutors, drivers and makeup artists — and helps workers find reliable jobs. Workers with a Verified badge have had their ID checked. Free to join.",
+      "Huza App connects households in Kigali and across Rwanda with house cleaners, nannies, cooks, tutors, drivers and makeup artists, and helps workers find reliable jobs. Workers with a Verified badge have had their ID checked. Free to join.",
   },
   nav: {
     // How it works / For workers / For employers live on the homepage and in
@@ -133,11 +133,11 @@ export const marketingEn: MarketingDict = {
     titleTrusted: "trusted",
     titleMid: " help,\nor your next ",
     titleJob: "job",
-    body: "Huza connects households with verified service workers across Rwanda — and helps skilled people find reliable work they can trust. Free to join.",
+    body: "Huza connects households with verified service workers across Rwanda, and helps skilled people find reliable work they can trust. Free to join.",
     openApp: "Open the app",
     howItWorks: "How it works",
     imageAlt: "A verified Huza worker cleaning a home in Kigali",
-    appImageAlt: "The Huza app home screen — tap to open the app",
+    appImageAlt: "The Huza app home screen: tap to open the app",
     chips: [
       { Icon: ShieldCheck, label: "Verified" },
       { Icon: Star, label: "Reviewed" },
@@ -156,7 +156,7 @@ export const marketingEn: MarketingDict = {
   },
   workers: {
     id: "workers",
-    imageAlt: "A job opportunity on Huza — find work that fits",
+    imageAlt: "A job opportunity on Huza: find work that fits",
     heading: "For workers",
     tagline: "Find jobs. Grow your income.",
     points: [
@@ -169,7 +169,7 @@ export const marketingEn: MarketingDict = {
   },
   employers: {
     id: "employers",
-    imageAlt: "A verified worker profile on Huza — hire with confidence",
+    imageAlt: "A verified worker profile on Huza: hire with confidence",
     heading: "For employers",
     tagline: "Hire with confidence.",
     points: [
@@ -185,11 +185,11 @@ export const marketingEn: MarketingDict = {
     sub: "Trust is the product. Every part of Huza is designed so both sides feel safe.",
     tiles: [
       { Icon: BadgeCheck, title: "Verified workers", body: "Workers with a Verified badge uploaded their ID and Huza checked it." },
-      { Icon: Star, title: "Real reviews", body: "Honest ratings from real clients — reputation you can see." },
+      { Icon: Star, title: "Real reviews", body: "Honest ratings from real clients. Reputation you can see." },
       { Icon: LifeBuoy, title: "Report & support", body: "A clear way to raise an issue and get help when you need it." },
       { Icon: Lock, title: "Safety first", body: "Private messaging and details you control, never overshared." },
     ],
-    freeNote: "Huza is free to join — browse verified workers and post jobs at no cost.",
+    freeNote: "Huza is free to join: browse verified workers and post jobs at no cost.",
   },
   cta: {
     heading: "Ready to get started?",
@@ -234,9 +234,9 @@ export const marketingRw: MarketingDict = {
   locale: "rw",
   path: "/rw",
   meta: {
-    title: "Huza — isoko ryizewe ry'akazi ko mu rugo n'izindi serivisi mu Rwanda",
+    title: "Huza: isoko ryizewe ry'akazi ko mu rugo n'izindi serivisi mu Rwanda",
     description:
-      "Huza ihuza ingo zo mu Rwanda n'abakozi bagenzuwe: abadecheza, abarezi b'abana, abateka n'abandi bafite ubumenyi — kandi igafasha abakozi kubona akazi keezewe. Kwiyandikisha ni ubuntu.",
+      "Huza ihuza ingo zo mu Rwanda n'abakozi bagenzuwe: abadecheza, abarezi b'abana, abateka n'abandi bafite ubumenyi, kandi igafasha abakozi kubona akazi keezewe. Kwiyandikisha ni ubuntu.",
   },
   nav: {
     // Mirrors the English header.
@@ -255,11 +255,11 @@ export const marketingRw: MarketingDict = {
     titleTrusted: "bwizewe",
     titleMid: ",\ncyangwa akazi kawe ",
     titleJob: "gakurikira",
-    body: "Huza ihuza ingo n'abakozi ba serivisi bagenzuwe mu Rwanda hose — kandi igafasha abafite ubumenyi kubona akazi keezewe bakizera. Kwiyandikisha ni ubuntu.",
+    body: "Huza ihuza ingo n'abakozi ba serivisi bagenzuwe mu Rwanda hose, kandi igafasha abafite ubumenyi kubona akazi keezewe bakizera. Kwiyandikisha ni ubuntu.",
     openApp: "Fungura porogaramu",
     howItWorks: "Uko bikora",
     imageAlt: "Umukozi wa Huza wagenzuwe asukura urugo i Kigali",
-    appImageAlt: " Urupapuro rw'itangiriro rwa porogaramu ya Huza — kanda ufungure porogaramu",
+    appImageAlt: " Urupapuro rw'itangiriro rwa porogaramu ya Huza: kanda ufungure porogaramu",
     chips: [
       { Icon: ShieldCheck, label: "Byagenzuwe" },
       { Icon: Star, label: "Byasuzumwe" },
@@ -278,7 +278,7 @@ export const marketingRw: MarketingDict = {
   },
   workers: {
     id: "workers",
-    imageAlt: "Amahirwe y'akazi kuri Huza — shaka akazi kagufitiye akamaro",
+    imageAlt: "Amahirwe y'akazi kuri Huza: shaka akazi kagufitiye akamaro",
     heading: "Ku bakozi",
     tagline: "Shaka akazi. Ongera amafaranga winjiza.",
     points: [
@@ -291,7 +291,7 @@ export const marketingRw: MarketingDict = {
   },
   employers: {
     id: "employers",
-    imageAlt: "Umwirondoro w'umukozi wagenzuwe kuri Huza — koresha wizeye",
+    imageAlt: "Umwirondoro w'umukozi wagenzuwe kuri Huza: koresha wizeye",
     heading: "Ku bakoresha",
     tagline: "Koresha wizeye.",
     points: [
@@ -307,11 +307,11 @@ export const marketingRw: MarketingDict = {
     sub: "Kwizerana ni yo ntego. Buri gice cya Huza cyubatswe kugira ngo impande zombi zumve zifite umutekano.",
     tiles: [
       { Icon: BadgeCheck, title: "Abakozi bagenzuwe", body: "Kugenzura indangamuntu n'amateka mbere y'uko umuntu atanga serivisi." },
-      { Icon: Star, title: "Ibitekerezo nyakuri", body: "Amanota y'ukuri ava ku bakiriya nyakuri — izina rigaragara." },
+      { Icon: Star, title: "Ibitekerezo nyakuri", body: "Amanota y'ukuri ava ku bakiriya nyakuri. Izina rigaragara." },
       { Icon: LifeBuoy, title: "Gutanga ikibazo no gufashwa", body: "Uburyo bworoshye bwo kugaragaza ikibazo no kubona ubufasha." },
       { Icon: Lock, title: "Umutekano mbere ya byose", body: "Ubutumwa bwihariye n'amakuru ugenzura, ntabwo asangizwa." },
     ],
-    freeNote: "Huza ni ubuntu kwiyandikisha — reba abakozi bagenzuwe kandi utange akazi ku buntu.",
+    freeNote: "Huza ni ubuntu kwiyandikisha: reba abakozi bagenzuwe kandi utange akazi ku buntu.",
   },
   cta: {
     heading: "Witeguye gutangira?",

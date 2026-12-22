@@ -87,7 +87,7 @@ export function MarketingHome({ dict, jsonLd }: { dict: MarketingDict; jsonLd?: 
               src="/marketing/hero-cleaner.jpeg"
               alt={dict.hero.imageAlt}
               label="Add hero photo"
-              hint="Landscape lifestyle photo — /marketing/hero-cleaner.jpeg (≈1600×1000)"
+              hint="Landscape lifestyle photo: /marketing/hero-cleaner.jpeg (≈1600×1000)"
               className="aspect-[4/3] w-full object-[center_20%] [-webkit-mask-image:linear-gradient(to_right,transparent,#000_22%,#000_100%),linear-gradient(to_bottom,#000_60%,transparent)] [-webkit-mask-composite:source-in] [mask-composite:intersect] [mask-image:linear-gradient(to_right,transparent,#000_22%,#000_100%),linear-gradient(to_bottom,#000_60%,transparent)] sm:aspect-[3/2] lg:aspect-[4/5]"
             />
             <a

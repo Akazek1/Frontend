@@ -13,7 +13,7 @@ export const APP_CONFIG = {
   seoName: "Huza App",
   tagline: "Connect with Trusted Service Professionals",
   description:
-    "Huza App is Rwanda's on-demand marketplace for vetted home and domestic services — book house cleaners, nannies, cooks, tutors, drivers and makeup artists across Kigali and Rwanda.",
+    "Huza App is Rwanda's on-demand marketplace for home and domestic services. Book house cleaners, nannies, cooks, tutors, drivers and makeup artists across Kigali and Rwanda.",
 
   // Where the actual app lives. The marketing site runs on the apex domain
   // (huza.app) and the app on app.huza.app, so marketing CTAs ("Open the app")

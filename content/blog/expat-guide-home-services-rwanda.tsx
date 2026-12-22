@@ -8,7 +8,7 @@ export const meta: BlogPost["meta"] = {
   locale: "en",
   title: "The Expat Guide to Hiring Cleaners, Cooks and Drivers in Rwanda",
   description:
-    "New to Kigali? A practical guide to hiring home cleaners, cooks and drivers in Rwanda — the roles, what to pay attention to, live-in vs live-out, and setting expectations.",
+    "New to Kigali? A practical guide to hiring home cleaners, cooks and drivers in Rwanda. The roles, what to pay attention to, live-in vs live-out, and setting expectations.",
   keywords: [
     "hire a cleaner Kigali",
     "English-speaking cook Rwanda",
@@ -19,7 +19,7 @@ export const meta: BlogPost["meta"] = {
   publishedAt: "2026-09-07",
   status: "draft",
   reviewNote:
-    "AI first draft. Needs a human pass — especially the cultural/operational notes and any pay-range guidance (left deliberately vague here) — before publishing.",
+    "AI first draft. Needs a human pass: especially the cultural/operational notes and any pay-range guidance (left deliberately vague here). Before publishing.",
   heroImage: "/blog/expat-guide-home-services-rwanda.jpg",
   heroImageAlt:
     "A house helper washing dishes in a home kitchen in Kigali, Rwanda.",
@@ -33,7 +33,7 @@ export function Body() {
         every direction: get help for the house. It is normal here, it is
         affordable relative to many countries, and it makes a real difference to
         how quickly you settle in. What newcomers usually lack is a sense of how
-        to hire well — so they end up inheriting the previous tenant&rsquo;s
+        to hire well, so they end up inheriting the previous tenant&rsquo;s
         cleaner with no idea whether that is a good fit.
       </p>
 
@@ -63,8 +63,8 @@ export function Body() {
       <h2>Language</h2>
       <p>
         Working Kinyarwanda is universal; English varies and French is common
-        with older workers. If English is important for your household —
-        instructions, phone messages, helping children with homework — filter for
+        with older workers. If English is important for your household, for
+        instructions, phone messages or helping children with homework, filter for
         it and test it in conversation rather than taking it on trust.
       </p>
 

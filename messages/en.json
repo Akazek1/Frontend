@@ -93,8 +93,8 @@
       "saving": "Saving…",
       "continue": "Continue",
       "skip": "Skip for now",
-      "skipLater": "Skip — add location later",
-      "saveFailed": "Couldn't save your location — you can set it later in your profile."
+      "skipLater": "Skip: add location later",
+      "saveFailed": "Couldn't save your location: you can set it later in your profile."
     }
   },
   "home": {
@@ -147,7 +147,7 @@
     "resend": "Resend code",
     "codeValidFor": "Code valid for {minutes} min",
     "codeExpiresIn": "Code expires in {seconds}s",
-    "codeExpired": "Code expired — please request a new one",
+    "codeExpired": "Code expired: please request a new one",
     "useLatestCode": "If you requested multiple codes, only the last one works",
     "saving": "Saving...",
     "save": "Save",
@@ -197,9 +197,9 @@
     "detailsPlaceholder": "Add notes or instructions...",
     "visibleToBoth": "Visible to both you and the other party",
     "tasksTitle": "Tasks",
-    "readOnlyNotice": "This job is {status} — tasks are read-only.",
+    "readOnlyNotice": "This job is {status}: tasks are read-only.",
     "remaining": "{count, plural, =0 {Nothing left to do} other {# remaining}}",
-    "neverDeletedNotice": "Nothing is ever deleted — canceled tasks stay for reference.",
+    "neverDeletedNotice": "Nothing is ever deleted: canceled tasks stay for reference.",
     "todoSection": "To Do ({count})",
     "dragToReorder": "Drag to reorder",
     "noPendingTasks": "No pending tasks",
@@ -390,7 +390,7 @@
     "emailOptional": "Email (optional)",
     "emailPlaceholder": "you@example.com",
     "contactPrivacyNote": "Your contact information is private.",
-    "locationDescriptionFull": "Choose the area you're usually based in — clients near this area will find you first.",
+    "locationDescriptionFull": "Choose the area you're usually based in: clients near this area will find you first.",
     "city": "City",
     "cityPlaceholder": "Kigali",
     "baseArea": "Base area",
@@ -564,10 +564,10 @@
     "added": "Added",
     "required": "Required",
     "identityVerification": "Identity verification",
-    "idPendingReview": "Submitted — under review.",
+    "idPendingReview": "Submitted: under review.",
     "idVerified": "Verified.",
     "idRejected": "Previous ID was rejected. Please re-upload.",
-    "idRequiredDesc": "Required — add your ID or passport to list a service.",
+    "idRequiredDesc": "Required: add your ID or passport to list a service.",
     "done": "Done",
     "reupload": "Re-upload",
     "uploadId": "Upload ID",
@@ -904,7 +904,7 @@
     "faq": {
       "1": {
         "question": "How do I create an account?",
-        "answer": "Open Huza and enter your phone number. You'll receive a 6-digit code by SMS — enter it to verify, then add your name and date of birth to finish onboarding. Email is optional and can be added later from your profile. There's no password to set or remember."
+        "answer": "Open Huza and enter your phone number. You'll receive a 6-digit code by SMS. Enter it to verify, then add your name and date of birth to finish onboarding. Email is optional and can be added later from your profile. There's no password to set or remember."
       },
       "2": {
         "question": "How do I hire a service worker?",
@@ -912,19 +912,19 @@
       },
       "3": {
         "question": "What's the difference between 'Request to Hire' and 'Contact Agency'?",
-        "answer": "Most workers can be hired directly with 'Request to Hire'. Some workers are placed by a staffing agency instead — their service shows 'Contact Agency' rather than a direct request. Tap it, describe what you need, and the agency will review your note and reach out to discuss placing a worker with you."
+        "answer": "Most workers can be hired directly with 'Request to Hire'. Some workers are placed by a staffing agency instead. Their service shows 'Contact Agency' rather than a direct request. Tap it, describe what you need, and the agency will review your note and reach out to discuss placing a worker with you."
       },
       "4": {
         "question": "How do I list my services as a worker?",
-        "answer": "Switch to 'Find work' mode at the top of the Home tab, then go to More → My Services and tap 'Add Service'. Fill in the category, description, price, service area, and a photo, then save — it'll appear on your profile for employers to find."
+        "answer": "Switch to 'Find work' mode at the top of the Home tab, then go to More → My Services and tap 'Add Service'. Fill in the category, description, price, service area, and a photo, then save. It'll appear on your profile for employers to find."
       },
       "5": {
         "question": "How is payment handled?",
-        "answer": "Huza doesn't process payment in the app — hiring requests and messaging are free to use. Agree on price and scope with the worker in chat before the job starts, and pay them directly once it's done."
+        "answer": "Huza doesn't process payment in the app: hiring requests and messaging are free to use. Agree on price and scope with the worker in chat before the job starts, and pay them directly once it's done."
       },
       "6": {
         "question": "How do I cancel a booking?",
-        "answer": "Open your conversation with the worker for that job — you'll find a 'Cancel Job' option in the task panel there. If the request is still pending, you can also accept or decline it straight from the Work tab. There's no reschedule option yet, so if you need a different date, cancel and send a new request."
+        "answer": "Open your conversation with the worker for that job. You'll find a 'Cancel Job' option in the task panel there. If the request is still pending, you can also accept or decline it straight from the Work tab. There's no reschedule option yet, so if you need a different date, cancel and send a new request."
       },
       "7": {
         "question": "How does worker verification work?",
@@ -936,7 +936,7 @@
       },
       "9": {
         "question": "How do I leave a review?",
-        "answer": "After a booking is marked complete, you'll be asked whether you'd hire (or work with) that person again — Yes, Maybe, or No — plus an optional comment. That would-hire-again feedback is what shows on a profile; there's no separate star rating."
+        "answer": "After a booking is marked complete, you'll be asked whether you'd hire (or work with) that person again. Yes, Maybe, or No, plus an optional comment. That would-hire-again feedback is what shows on a profile; there's no separate star rating."
       },
       "10": {
         "question": "Can I report unsafe or inappropriate behavior?",
@@ -944,7 +944,7 @@
       },
       "11": {
         "question": "How do I switch between Employer and Worker modes?",
-        "answer": "At the top of the Home tab there are two buttons — 'Hire help' and 'Find work'. Tap between them any time; both roles live on the same account, so there's no need for a second sign-up."
+        "answer": "At the top of the Home tab there are two buttons. 'Hire help' and 'Find work'. Tap between them any time; both roles live on the same account, so there's no need for a second sign-up."
       },
       "12": {
         "question": "How do I edit or delete a service listing?",
@@ -952,7 +952,7 @@
       },
       "13": {
         "question": "What if I can't sign in / forget my password?",
-        "answer": "Huza doesn't use passwords — you always sign in with your phone number and a fresh SMS code. If you've changed your phone number, contact support@huza.app; registering with a new number on its own would create a separate account."
+        "answer": "Huza doesn't use passwords: you always sign in with your phone number and a fresh SMS code. If you've changed your phone number, contact support@huza.app; registering with a new number on its own would create a separate account."
       },
       "14": {
         "question": "Is my personal information safe?",
@@ -960,7 +960,7 @@
       },
       "15": {
         "question": "How do I delete my account?",
-        "answer": "There's no in-app delete option yet — email support@huza.app with your account details and we'll process the deletion within 30 days. This is permanent: your services, bookings, and reviews will all be removed."
+        "answer": "There's no in-app delete option yet: email support@huza.app with your account details and we'll process the deletion within 30 days. This is permanent: your services, bookings, and reviews will all be removed."
       }
     },
     "chatWithSupport": "Chat with Huza Support",
@@ -1087,7 +1087,7 @@
     "chatWithTitle": "Chat with {name}",
     "chatNoteSubtitle": "Add a note to start the conversation (optional)",
     "theirRequest": "Their request",
-    "chatNotePlaceholder": "e.g. Hi! Yes, I'm available — when would you like to start?",
+    "chatNotePlaceholder": "e.g. Hi! Yes, I'm available: when would you like to start?",
     "cancel": "Cancel",
     "acceptAndOpenChat": "Accept & open chat",
     "myWork": "My Work",
@@ -1285,7 +1285,7 @@
     "reject": "Reject",
     "noOneHiredYet": "No one has been hired yet.",
     "noApplicantsRejected": "No applicants have been rejected.",
-    "noApplicantsYet": "No applicants yet — we'll notify you as people apply.",
+    "noApplicantsYet": "No applicants yet: we'll notify you as people apply.",
     "locationNotSet": "Location not set",
     "flexible": "Flexible",
     "negotiable": "Negotiable",
@@ -1356,7 +1356,7 @@
     "readyToStart": "Ready to start?",
     "waitingForPartner": "Waiting for {name}",
     "tapAcceptToStart": "Tap Accept to start the job. Your pay and reviews are protected here.",
-    "partnerNotAcceptedYet": "{name} has not accepted yet. Do not pay or start outside Huza — you are protected once they accept here.",
+    "partnerNotAcceptedYet": "{name} has not accepted yet. Do not pay or start outside Huza. You are protected once they accept here.",
     "theProviderFallback": "the provider",
     "theProviderFallbackCapitalized": "The provider",
     "providerFallback": "provider",
@@ -1563,7 +1563,7 @@
     "inquiryDeclined": "Inquiry declined",
     "decline": "Decline",
     "conversation": "Conversation",
-    "noMessagesYet": "No messages yet — say hello 👋",
+    "noMessagesYet": "No messages yet: say hello 👋",
     "typeMessage": "Type a message…",
     "handOverWorker": "Hand over a worker",
     "handOverDesc": "When you've agreed, propose a worker. They'll confirm, then a booking is created.",
@@ -1573,7 +1573,7 @@
     "wouldLikeToWorkWith": "{employer} would like to work with {worker}",
     "conversationClosed": "This conversation is closed.",
     "openConversation": "Open conversation",
-    "startConversation": "No messages yet — start the conversation",
+    "startConversation": "No messages yet: start the conversation",
     "openingReplyPlaceholder": "Say something to start the conversation (optional)"
   },
   "inquiryShared": {
@@ -1630,7 +1630,7 @@
     "waitingForResponse": "Waiting for {agency} to respond…",
     "workerProposedTitle": "{worker} was proposed",
     "workerProposedBody": "The agency has notified {worker}. As soon as they accept, you'll be connected and can arrange the work together.",
-    "workerConfirmedGoToBookings": "Worker confirmed — go to your bookings",
+    "workerConfirmedGoToBookings": "Worker confirmed: go to your bookings",
     "withdrawInquiry": "Withdraw inquiry",
     "inquiryStatusWithdrawn": "This inquiry is withdrawn.",
     "inquiryStatusDeclined": "This inquiry is declined.",
@@ -1641,7 +1641,7 @@
   },
   "offline": {
     "title": "You're offline",
-    "description": "We'll reload automatically once you're back online. Pages you've opened before still work — use the navigation below.",
+    "description": "We'll reload automatically once you're back online. Pages you've opened before still work. Use the navigation below.",
     "tryAgain": "Try again"
   },
   "servicesTipsHelp": {
@@ -1666,7 +1666,7 @@
     "enterTheCode": "Enter the 6-digit code",
     "codeValidFor": "Code valid for {minutes} min",
     "codeExpiresIn": "Code expires in {seconds}s",
-    "codeExpired": "Code expired — please request a new one",
+    "codeExpired": "Code expired: please request a new one",
     "useLatestCode": "If you requested multiple codes, only the last one works",
     "newPassword": "New password",
     "confirmNewPassword": "Confirm new password",
@@ -1743,13 +1743,13 @@
     "passwordTooShort": "Password must be at least 8 characters",
     "passwordsDoNotMatch": "Passwords do not match",
     "noTokenReturned": "No token returned",
-    "accountCreatedPendingVerification": "Account created — pending verification.",
+    "accountCreatedPendingVerification": "Account created: pending verification.",
     "couldNotCreateAccount": "Could not create your account",
     "whatKindOfBusiness": "What kind of business are you?",
     "pickOneToGetStarted": "Pick one to get started",
     "change": "Change",
     "confirmTitle": "Does this sound like you?",
-    "confirmYes": "Yes, that's me — continue",
+    "confirmYes": "Yes, that's me: continue",
     "confirmNo": "No, that's not me",
     "confirmServiceCompanyWho": "Your company takes bookings from clients and your workers go to the client to do the job. You manage the schedule and your staff.",
     "confirmServiceCompanyExamples": "e.g. cleaning company, home repairs, security firm, catering company",
@@ -1883,14 +1883,14 @@
     "goBack": "Go back",
     "organizationProfileTitle": "Organization Profile",
     "editOrganization": "Edit organization",
-    "pendingVerification": "Pending verification — we'll review your account shortly.",
+    "pendingVerification": "Pending verification: we'll review your account shortly.",
     "contactAndLocation": "Contact & Location",
     "phone": "Phone",
     "email": "Email",
     "address": "Address",
     "noContactDetails": "No contact details added yet.",
     "howItWorks": "How it works",
-    "howItWorksDesc": "Clients book services directly with {name}. Your team handles the work — Huza doesn't track individual staff members for service companies.",
+    "howItWorksDesc": "Clients book services directly with {name}. Your team handles the work. Huza doesn't track individual staff members for service companies.",
     "ownerActions": "Owner actions",
     "editOrganizationDetails": "Edit organization details",
     "manageWorkers": "Manage workers",
@@ -1943,7 +1943,7 @@
     "category": "Category",
     "selectCategory": "Select a category",
     "description": "Description",
-    "descriptionPlaceholder": "Describe what you need in detail — size of home, number of rooms, any special requirements...",
+    "descriptionPlaceholder": "Describe what you need in detail: size of home, number of rooms, any special requirements...",
     "locationAndTiming": "Location & Timing",
     "district": "District",
     "selectDistrict": "Select your district",
@@ -1995,7 +1995,7 @@
     "couldNotEnable": "Couldn't finish enabling notifications. Please try again.",
     "notificationsTurnedOff": "Notifications turned off on this device",
     "deviceDescUnsupported": "Open the installed app (Add to Home Screen) to turn on notifications.",
-    "deviceDescDenied": "Blocked — allow notifications for Huza in your device settings.",
+    "deviceDescDenied": "Blocked: allow notifications for Huza in your device settings.",
     "deviceDescEnabled": "You'll get booking, message, and review alerts on this phone.",
     "deviceDescDisabled": "Turn on to get booking, message, and review alerts on this phone.",
     "preferencesUpdated": "Notification preferences updated",
@@ -2330,10 +2330,10 @@
   "sectorPicker": {
     "stepTitle": {
       "province": "Select province",
-      "district": "{province} — district",
-      "sector": "{district} — sector",
-      "cell": "{sector} — cell",
-      "village": "{cell} — village"
+      "district": "{province}: district",
+      "sector": "{district}: sector",
+      "cell": "{sector}: cell",
+      "village": "{cell}: village"
     },
     "stepHint": {
       "province": "Which province are you based in?",
@@ -2493,7 +2493,7 @@
     "continue": "Continue",
     "saving": "Saving...",
     "pendingVerificationTitle": "Your business is under review",
-    "pendingVerificationBody": "An admin verifies every new business before it can list services. You can explore Huza in the meantime — we'll notify you once you're approved, and you'll be able to add your first service right away.",
+    "pendingVerificationBody": "An admin verifies every new business before it can list services. You can explore Huza in the meantime. We'll notify you once you're approved, and you'll be able to add your first service right away.",
     "pendingVerificationCta": "Go to the app"
   },
   "termsGate": {
@@ -2702,7 +2702,7 @@
   "deactivateService": {
     "deactivateTitle": "Deactivate service",
     "reactivateTitle": "Reactivate service",
-    "deactivateBody": "Your card will be hidden from the marketplace until you turn it back on. Your reviews and booking history stay attached — you can reactivate from this page at any time.",
+    "deactivateBody": "Your card will be hidden from the marketplace until you turn it back on. Your reviews and booking history stay attached. You can reactivate from this page at any time.",
     "reactivateBody": "Your card will be visible to employers again. Existing reviews and booking history are restored along with it.",
     "deactivate": "Deactivate",
     "activate": "Activate",

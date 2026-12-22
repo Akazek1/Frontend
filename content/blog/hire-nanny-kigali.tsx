@@ -8,7 +8,7 @@ export const meta: BlogPost["meta"] = {
   locale: "en",
   title: "How to Hire a Nanny or Househelp in Kigali",
   description:
-    "A practical guide to hiring a trustworthy nanny or house helper in Kigali — what real verification looks like, the questions to ask, and how to avoid the common risks.",
+    "A practical guide to hiring a trustworthy nanny or house helper in Kigali. What real verification looks like, the questions to ask, and how to avoid the common risks.",
   keywords: [
     "hire a nanny Kigali",
     "verified domestic workers Rwanda",
@@ -25,8 +25,8 @@ export function Body() {
   return (
     <>
       <p>
-        Letting a new person into your home — around your children, your keys,
-        your daily routine — is one of the most trust-heavy decisions a household
+        Letting a new person into your home, with access to your children, your
+        keys and your daily routine, is one of the most trust-heavy decisions a household
         makes. In Kigali, most families still hire the way they always have: a
         cousin&rsquo;s recommendation, a name passed along a WhatsApp group, a
         person who &ldquo;worked for a friend who moved away.&rdquo; That works
@@ -48,7 +48,7 @@ export function Body() {
         </li>
         <li>
           <strong>Unclear expectations.</strong> Hours, days off, live-in vs.
-          live-out, what &ldquo;cleaning&rdquo; includes, pay dates — if these
+          live-out, what &ldquo;cleaning&rdquo; includes, pay dates, if these
           aren&rsquo;t written down, every disagreement becomes your word against
           theirs.
         </li>
@@ -62,7 +62,7 @@ export function Body() {
       <h2>What real verification should include</h2>
       <p>
         Whether it&rsquo;s you or a platform doing the checking, look for all
-        three of these — not just one:
+        three of these, not just one:
       </p>
       <ol>
         <li>
