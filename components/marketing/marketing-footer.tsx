@@ -6,6 +6,7 @@ import { Facebook, Instagram } from "lucide-react";
 import { HuzaLogo } from "@/components/brand/huza-logo";
 import { APP_CONFIG } from "@/constant/app.config";
 import { marketingDict } from "@/components/marketing/marketing-content";
+import { otherLanguageHref } from "@/lib/marketing-language-path";
 
 // lucide-react dropped its brand icons, so WhatsApp is an inline glyph.
 function WhatsAppIcon({ className }: { className?: string }) {
@@ -87,7 +88,7 @@ export function MarketingFooter({ onMarketingHost = true }: { onMarketingHost?: 
             © {year} {APP_CONFIG.company.name}. {dict.footer.rights}
           </span>
           <Link
-            href={dict.nav.otherLangHref}
+            href={otherLanguageHref(pathname, onMarketingHost)}
             hrefLang={isRw ? "en" : "rw"}
             className="font-medium text-ink-muted transition-colors hover:text-brand"
           >
