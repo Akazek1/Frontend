@@ -13,7 +13,7 @@
  * as a follow-up.
  */
 
-const PLACEHOLDER = "[hidden — sign in]";
+const PLACEHOLDER = "[hidden: sign in]";
 
 // Order matters: emails before URLs before phone runs.
 const EMAIL_RE = /\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b/g;

@@ -48,7 +48,7 @@ export function useRequireRole(
 
     if (!hasRequiredRole && !toastedRef.current) {
       toastedRef.current = true;
-      toast(toastMessage, { icon: "👷" });
+      toast(toastMessage);
       router.replace(fallbackPath);
     }
   }, [

@@ -50,7 +50,7 @@
     },
     "business": {
       "title": "Mpagarariye ubucuruzi",
-      "desc": "Ikigo gishaka akazi, isosiyete isukura, salon — andikisha ikigo cyawe maze uhuze n'abakiriya benshi.",
+      "desc": "Ikigo gishaka akazi, isosiyete isukura, salon: andikisha ikigo cyawe maze uhuze n'abakiriya benshi.",
       "cta": "Iyandikishe ubu",
       "badge": "Ikigo • Isosiyete • Umuryango"
     },
@@ -93,14 +93,14 @@
       "saving": "Kubika…",
       "continue": "Komeza",
       "skip": "Simbuka ubu",
-      "skipLater": "Simbuka — wongeraho aho uherereye nyuma",
-      "saveFailed": "Ntibyashobotse kubika aho uherereye — ushobora kubishyiraho nyuma mu mwirondoro wawe."
+      "skipLater": "Simbuka: wongeraho aho uherereye nyuma",
+      "saveFailed": "Ntibyashobotse kubika aho uherereye: ushobora kubishyiraho nyuma mu mwirondoro wawe."
     }
   },
   "home": {
     "logIn": "Injira",
     "signUp": "Iyandikishe",
-    "guestTitle": "Shaka ubufasha bwizewe cg akandi akazi👋",
+    "guestTitle": "Shaka ubufasha bwizewe cg akandi akazi",
     "guestSubtitle": "Reba akazi n'abatanga serivisi mu Rwanda.",
     "serviceCategories": "Ibyiciro bya serivisi",
     "seeAll": "Reba byose"
@@ -564,10 +564,10 @@
     "added": "Yongewemo",
     "required": "Birakenewe",
     "identityVerification": "Kwemeza indangamuntu",
-    "idPendingReview": "Yoherejwe — irimo kwigwa.",
+    "idPendingReview": "Yoherejwe: irimo kwigwa.",
     "idVerified": "Yemejwe.",
     "idRejected": "Indangamuntu yawe yabanjirije yanzwe. Ongera uyishyireho.",
-    "idRequiredDesc": "Birakenewe — ongeraho indangamuntu cyangwa pasiporo kugira ngo utange serivisi.",
+    "idRequiredDesc": "Birakenewe: ongeraho indangamuntu cyangwa pasiporo kugira ngo utange serivisi.",
     "done": "Byarangiye",
     "reupload": "Ongera ushyireho",
     "uploadId": "Shyiraho Indangamuntu",
@@ -1573,7 +1573,7 @@
     "wouldLikeToWorkWith": "{employer} yishimiye gukorana na {worker}",
     "conversationClosed": "Iki kiganiro cyafunzwe.",
     "openConversation": "Fungura ikiganiro",
-    "startConversation": "Nta butumwa buhari — tangira ikiganiro",
+    "startConversation": "Nta butumwa buhari: tangira ikiganiro",
     "openingReplyPlaceholder": "Andika ijambo ryo gutangiza ikiganiro (si itegeko)"
   },
   "inquiryShared": {
@@ -1630,7 +1630,7 @@
     "waitingForResponse": "Dutegereje ko {agency} isubiza…",
     "workerProposedTitle": "Hatanzwe {worker}",
     "workerProposedBody": "Ikigo cyamenyesheje {worker}. Akimara kwemera, muzahuzwa maze mutegure akazi mwembi.",
-    "workerConfirmedGoToBookings": "Umukozi yemeye — jya ku mafatabuguzi yawe",
+    "workerConfirmedGoToBookings": "Umukozi yemeye: jya ku mafatabuguzi yawe",
     "withdrawInquiry": "Kuraho ubusabe",
     "inquiryStatusWithdrawn": "Ubu busabe bwakuweho.",
     "inquiryStatusDeclined": "Ubu busabe bwanzwe.",
@@ -1641,7 +1641,7 @@
   },
   "offline": {
     "title": "Ntabwo uri kuri interineti",
-    "description": "Birikora ako kanya nyuma yo kongera kugaruka kuri interineti. Amapaji wari wafunguye aracyakora — koresha ibimenyetso byo hepfo.",
+    "description": "Birikora ako kanya nyuma yo kongera kugaruka kuri interineti. Amapaji wari wafunguye aracyakora. Koresha ibimenyetso byo hepfo.",
     "tryAgain": "Ongera ugerageze"
   },
   "servicesTipsHelp": {
@@ -1743,13 +1743,13 @@
     "passwordTooShort": "Ijambo ry'ibanga rigomba kuba rifite nibura inyuguti 8",
     "passwordsDoNotMatch": "Amagambo y'ibanga ntahuye",
     "noTokenReturned": "Nta token yagaruwe",
-    "accountCreatedPendingVerification": "Konti yakozwe — itegereje kwemezwa.",
+    "accountCreatedPendingVerification": "Konti yakozwe: itegereje kwemezwa.",
     "couldNotCreateAccount": "Ntibyashobotse gukora konti yawe",
     "whatKindOfBusiness": "Sosiyete wandikisha ni bwoko ki?",
     "pickOneToGetStarted": "Hitamo kimwe kugira ngo utangire",
     "change": "Hindura",
     "confirmTitle": "Ese ibi bikuvugaho?",
-    "confirmYes": "Yego, ni jye — komeza",
+    "confirmYes": "Yego, ni jye: komeza",
     "confirmNo": "Oya, si jye",
     "confirmServiceCompanyWho": "Isosiyete yawe ifata abakiriya hanyuma abakozi bawe bagenda kwa mukiriya gukora akazi. Wowe ugenzura gahunda n'abakozi bawe.",
     "confirmServiceCompanyExamples": "urugero: isosiyete isukura, gusana amazu, isosiyete y'ubutabazi, iya catering",
@@ -1883,14 +1883,14 @@
     "goBack": "Subira inyuma",
     "organizationProfileTitle": "Umwirondoro w'Ikigo",
     "editOrganization": "Hindura ikigo",
-    "pendingVerification": "Bitegereje kwemezwa — tuzasuzuma konti yawe vuba.",
+    "pendingVerification": "Bitegereje kwemezwa: tuzasuzuma konti yawe vuba.",
     "contactAndLocation": "Aho Kuvugana n'Aho Uherereye",
     "phone": "Telefoni",
     "email": "Imeyili",
     "address": "Aderesi",
     "noContactDetails": "Nta makuru yo kuvugana yongewemo.",
     "howItWorks": "Uko Bikorwa",
-    "howItWorksDesc": "Abakiriya bafata serivisi ako kanya na {name}. Itsinda ryawe ni ryo rikora akazi — Huza ntigenzura buri mukozi ku giti cye ku masosiyete atanga serivisi.",
+    "howItWorksDesc": "Abakiriya bafata serivisi ako kanya na {name}. Itsinda ryawe ni ryo rikora akazi. Huza ntigenzura buri mukozi ku giti cye ku masosiyete atanga serivisi.",
     "ownerActions": "Ibikorwa bya Nyir'Ikigo",
     "editOrganizationDetails": "Hindura amakuru y'ikigo",
     "manageWorkers": "Gucunga abakozi",
@@ -1943,7 +1943,7 @@
     "category": "Icyiciro",
     "selectCategory": "Hitamo icyiciro",
     "description": "Ibisobanuro",
-    "descriptionPlaceholder": "Sobanura ibyo ukeneye mu buryo burambuye — ingano y'inzu, umubare w'ibyumba, n'ibindi bisabwa byihariye...",
+    "descriptionPlaceholder": "Sobanura ibyo ukeneye mu buryo burambuye: ingano y'inzu, umubare w'ibyumba, n'ibindi bisabwa byihariye...",
     "locationAndTiming": "Aho Biherereye n'Igihe",
     "district": "Akarere",
     "selectDistrict": "Hitamo akarere kawe",
@@ -1995,7 +1995,7 @@
     "couldNotEnable": "Ntibyashobotse kurangiza kwemeza amatangazo. Ongera ugerageze.",
     "notificationsTurnedOff": "Amatangazo yazimishijwe kuri iyi telefoni",
     "deviceDescUnsupported": "Fungura porogaramu yashyizwe (Add to Home Screen) kugira ngo wemeze amatangazo.",
-    "deviceDescDenied": "Byarabujijwe — emerera amatangazo ya Huza mu igenamiterere ya telefoni yawe.",
+    "deviceDescDenied": "Byarabujijwe: emerera amatangazo ya Huza mu igenamiterere ya telefoni yawe.",
     "deviceDescEnabled": "Uzabona amatangazo y'amafatabuguzi, ubutumwa, n'ibitekerezo kuri iyi telefoni.",
     "deviceDescDisabled": "Yemeze kugira ngo ubone amatangazo y'amafatabuguzi, ubutumwa, n'ibitekerezo kuri iyi telefoni.",
     "preferencesUpdated": "Ibyo uhitamo ku matangazo byavuguruwe",
@@ -2330,10 +2330,10 @@
   "sectorPicker": {
     "stepTitle": {
       "province": "Hitamo intara",
-      "district": "{province} — akarere",
-      "sector": "{district} — umurenge",
-      "cell": "{sector} — akagari",
-      "village": "{cell} — umudugudu"
+      "district": "{province}: akarere",
+      "sector": "{district}: umurenge",
+      "cell": "{sector}: akagari",
+      "village": "{cell}: umudugudu"
     },
     "stepHint": {
       "province": "Uba mu ntara yihe?",
@@ -2377,7 +2377,7 @@
     "loadingVillages": "Kuzana imidugudu…"
   },
   "tutorial": {
-    "welcome": "Murakaza neza kuri {appName}! 🎉",
+    "welcome": "Murakaza neza kuri {appName}!",
     "switchViews": "Hindura hagati y'uburyo bubiri",
     "description": "Ushobora guhinduranya hagati yo kuba <b>Umukoresha</b> n''<b>Umukozi</b> igihe icyo ari cyo cyose! Koresha buto iri hejuru kugira ngo uhindure uburyo.",
     "employerMode": {
@@ -2493,7 +2493,7 @@
     "continue": "Komeza",
     "saving": "Kubika...",
     "pendingVerificationTitle": "Ubucuruzi bwawe buracyasuzumwa",
-    "pendingVerificationBody": "Umuyobozi asuzuma buri bucuruzi bushya mbere yuko butangira gutanga serivisi. Ushobora gukomeza kureba Huza mu gihe utegereje — tuzagusabiriza igihe wemejwe, hanyuma ushobore kongeraho serivisi yawe ya mbere ako kanya.",
+    "pendingVerificationBody": "Umuyobozi asuzuma buri bucuruzi bushya mbere yuko butangira gutanga serivisi. Ushobora gukomeza kureba Huza mu gihe utegereje. Tuzagusabiriza igihe wemejwe, hanyuma ushobore kongeraho serivisi yawe ya mbere ako kanya.",
     "pendingVerificationCta": "Jya muri porogaramu"
   },
   "termsGate": {
@@ -2578,7 +2578,7 @@
     "optional": "(Optional)",
     "commentPlaceholder": "Cleria arrived on time and did an amazing job. The house was left spotless and she was very polite and professional. Would definitely hire again.",
     "wordCount": "{count}/{max} words",
-    "tip": "✓ Tip: Your review helps others make the right choice.",
+    "tip": "Tip: Your review helps others make the right choice.",
     "back": "Back",
     "submit": "Submit Review",
     "titleSubmitted": "Review Submitted",
@@ -2641,7 +2641,7 @@
     "linkedNote": "Reviews and replies linked to this specific booking.",
     "empty": "No reviews have been left for this job yet.",
     "leaveReview": "Leave Review",
-    "alreadyReviewed": "✓ You've reviewed this job.",
+    "alreadyReviewed": "You've reviewed this job.",
     "hireAgain": "Hire again"
   },
   "bookmarks": {
@@ -2679,7 +2679,7 @@
     "distanceAway": "{distance} km away",
     "postedBy": "Posted by {name}",
     "yourPosting": "Your posting",
-    "interestSentBadge": "✓ Interest Sent",
+    "interestSentBadge": "Interest sent",
     "waitingResponse": "Waiting for employer response",
     "expressInterest": "Express Interest"
   },
@@ -2702,7 +2702,7 @@
   "deactivateService": {
     "deactivateTitle": "Deactivate service",
     "reactivateTitle": "Reactivate service",
-    "deactivateBody": "Your card will be hidden from the marketplace until you turn it back on. Your reviews and booking history stay attached — you can reactivate from this page at any time.",
+    "deactivateBody": "Your card will be hidden from the marketplace until you turn it back on. Your reviews and booking history stay attached. You can reactivate from this page at any time.",
     "reactivateBody": "Your card will be visible to employers again. Existing reviews and booking history are restored along with it.",
     "deactivate": "Deactivate",
     "activate": "Activate",

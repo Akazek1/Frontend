@@ -9,7 +9,7 @@ import { publishedByLocale } from "@/content/blog";
 export const metadata: Metadata = {
   title: `Blog | ${APP_CONFIG.seoName}`,
   description:
-    "Guides to hiring trusted home and domestic help in Kigali and across Rwanda — nannies, cleaners, cooks, drivers and more.",
+    "Guides to hiring trusted home and domestic help in Kigali and across Rwanda. Nannies, cleaners, cooks, drivers and more.",
   alternates: { canonical: marketingUrl("/blog") },
   robots: publishedByLocale("en").length === 0 ? { index: false, follow: true } : undefined,
 };

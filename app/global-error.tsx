@@ -47,7 +47,6 @@ export default function GlobalError({ error, reset }: GlobalErrorProps) {
       <html>
         <body style={{ display: "flex", height: "100vh", alignItems: "center", justifyContent: "center", margin: 0, fontFamily: "sans-serif" }}>
           <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "16px", textAlign: "center", padding: "0 24px", maxWidth: 360 }}>
-            <p style={{ fontSize: 40, margin: 0 }}>🔄</p>
             <h1 style={{ fontSize: 18, fontWeight: 700, color: "#111827", margin: 0 }}>App updated</h1>
             <p style={{ fontSize: 14, color: "#6b7280", margin: 0 }}>
               A new version of the app is available. Please refresh to continue.
@@ -68,7 +67,6 @@ export default function GlobalError({ error, reset }: GlobalErrorProps) {
     <html>
       <body style={{ display: "flex", height: "100vh", alignItems: "center", justifyContent: "center", margin: 0, fontFamily: "sans-serif" }}>
         <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "16px", textAlign: "center", padding: "0 24px", maxWidth: 360 }}>
-          <p style={{ fontSize: 40, margin: 0 }}>😕</p>
           <h1 style={{ fontSize: 18, fontWeight: 700, color: "#111827", margin: 0 }}>Something went wrong</h1>
           <p style={{ fontSize: 14, color: "#6b7280", margin: 0 }}>
             An unexpected error occurred. Please try again.

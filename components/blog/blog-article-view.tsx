@@ -37,7 +37,7 @@ export function BlogArticleView({ post }: { post: BlogPost }) {
 
       {isDraft && (
         <p className="mb-8 rounded-xl border border-amber-300 bg-amber-50 p-3 text-xs font-medium text-amber-900">
-          Draft — not indexed or linked publicly.
+          Draft: not indexed or linked publicly.
           {meta.reviewNote ? ` ${meta.reviewNote}` : ""}
         </p>
       )}

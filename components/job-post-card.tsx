@@ -129,7 +129,6 @@ export function JobPostCard({
       <div className="flex flex-wrap items-center gap-1.5">
         {budget && (
           <span className="flex items-center gap-1 text-[12px] font-bold text-ink">
-            <span>💰</span>
             {budget}
           </span>
         )}

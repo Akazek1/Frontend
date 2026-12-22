@@ -67,7 +67,7 @@ const ProviderDashboard: React.FC = () => {
           <p className="text-[11px] font-medium opacity-80">Provider Dashboard</p>
           <h2 className="text-[16px] font-bold leading-snug mt-0.5">
             Welcome back,{" "}
-            <span className="capitalize">{user?.firstName || "Provider"}</span> 👋
+            <span className="capitalize">{user?.firstName || "Provider"}</span>
           </h2>
           <p className="text-[11px] opacity-70 mt-0.5">Here&apos;s your activity at a glance.</p>
         </div>

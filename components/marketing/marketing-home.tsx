@@ -68,10 +68,11 @@ export function MarketingHome({ dict, jsonLd }: { dict: MarketingDict; jsonLd?: 
                 {dict.hero.howItWorks}
               </a>
             </div>
-            <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3">
+            <div className="mt-8 grid w-fit grid-cols-2 gap-x-6 gap-y-3">
               {dict.hero.chips.map(({ Icon, label }) => (
                 <span key={label} className="inline-flex items-center gap-2 text-sm text-ink-muted">
-                  <Icon className="h-4 w-4 text-brand" /> {label}
+                  {Icon && <Icon className="h-4 w-4 text-brand" />}
+                  {label}
                 </span>
               ))}
             </div>
@@ -87,7 +88,7 @@ export function MarketingHome({ dict, jsonLd }: { dict: MarketingDict; jsonLd?: 
               src="/marketing/hero-cleaner.jpeg"
               alt={dict.hero.imageAlt}
               label="Add hero photo"
-              hint="Landscape lifestyle photo — /marketing/hero-cleaner.jpeg (≈1600×1000)"
+              hint="Landscape lifestyle photo: /marketing/hero-cleaner.jpeg (≈1600×1000)"
               className="aspect-[4/3] w-full object-[center_20%] [-webkit-mask-image:linear-gradient(to_right,transparent,#000_22%,#000_100%),linear-gradient(to_bottom,#000_60%,transparent)] [-webkit-mask-composite:source-in] [mask-composite:intersect] [mask-image:linear-gradient(to_right,transparent,#000_22%,#000_100%),linear-gradient(to_bottom,#000_60%,transparent)] sm:aspect-[3/2] lg:aspect-[4/5]"
             />
             <a
