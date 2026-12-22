@@ -131,7 +131,11 @@ export function MarketingHome({ dict, jsonLd }: { dict: MarketingDict; jsonLd?: 
       {/* Audiences */}
       <section className="bg-surface">
         <div className="mx-auto grid max-w-6xl gap-6 px-5 py-20 sm:px-6 md:grid-cols-2">
-          {[dict.workers, dict.employers].map((group) => (
+          {/* Each audience's button lands on its own app page, not the app home. */}
+          {[
+            { group: dict.workers, href: `${APP_URL}/work?utm_source=huza-site&utm_medium=homepage&utm_campaign=workers` },
+            { group: dict.employers, href: `${APP_URL}/service?utm_source=huza-site&utm_medium=homepage&utm_campaign=employers` },
+          ].map(({ group, href }) => (
             <div
               key={group.id}
               id={group.id}
@@ -154,7 +158,7 @@ export function MarketingHome({ dict, jsonLd }: { dict: MarketingDict; jsonLd?: 
                 ))}
               </ul>
               <a
-                href={APP_URL}
+                href={href}
                 className="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-brand hover:text-brand-dark"
               >
                 {group.cta} <Arrow className="h-4 w-4" />

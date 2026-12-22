@@ -56,7 +56,7 @@ export function Body() {
         </li>
         <li>
           <strong>Nanny / childcare.</strong> Treated in more depth in our
-          <a href={`${APP.replace(/\/$/, "")}`}> guide to hiring a vetted nanny in Kigali</a>.
+          <a href={`${APP.replace(/\/$/, "")}`}> guide to hiring a nanny in Kigali</a>.
         </li>
       </ul>
 
@@ -84,16 +84,17 @@ export function Body() {
         is standard and expected.
       </p>
 
-      <h2>Why a vetted marketplace beats inherited contacts</h2>
+      <h2>Why a marketplace with ID checks beats inherited contacts</h2>
       <p>
         A handed-down phone number gives you no verification, no references you
-        can reach, and no recourse. Huza App runs identity and background checks
-        on every worker before their profile goes live, shows ratings from other
+        can reach, and no recourse. On Huza App, workers with a Verified badge
+        have uploaded their ID and Huza has checked it (an ID check is not a
+        criminal background check). The app also shows ratings from other
         households, lets you filter by skill (for example an English-speaking
         cook), and keeps communication in-app so there is a record.
       </p>
       <p>
-        <a href={`${APP}/service`}>
+        <a href={`/services`}>
           Browse verified cleaners, cooks and drivers near you on Huza App
         </a>
         .

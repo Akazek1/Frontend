@@ -6,14 +6,13 @@ const APP = APP_CONFIG.appUrl;
 export const meta: BlogPost["meta"] = {
   slug: "hire-nanny-kigali",
   locale: "en",
-  title: "How to Hire a Safe, Vetted Nanny or Househelp in Kigali",
+  title: "How to Hire a Nanny or Househelp in Kigali",
   description:
     "A practical guide to hiring a trustworthy nanny or house helper in Kigali — what real verification looks like, the questions to ask, and how to avoid the common risks.",
   keywords: [
     "hire a nanny Kigali",
-    "vetted domestic workers Rwanda",
+    "verified domestic workers Rwanda",
     "trusted househelp Kigali",
-    "background-checked nanny Rwanda",
     "secure household staffing Kigali",
   ],
   publishedAt: "2026-09-07",
@@ -103,14 +102,14 @@ export function Body() {
       <h2>How Huza App handles this</h2>
       <p>
         Huza App is Rwanda&rsquo;s on-demand marketplace for home and domestic
-        services. Every worker who offers a service goes through identity and
-        background checks before their profile is visible, households leave
+        services. Workers can earn a Verified badge once Huza has checked their
+        ID (an ID check is not a criminal background check), households leave
         ratings after each job so reputation is something you can actually see,
         and all early communication happens in-app so there is a record if
         anything needs to be raised later.
       </p>
       <p>
-        <a href={`${APP}/service`}>
+        <a href={`/services`}>
           Browse verified nannies and house helpers in Gasabo, Kicukiro and
           Nyarugenge on Huza App
         </a>

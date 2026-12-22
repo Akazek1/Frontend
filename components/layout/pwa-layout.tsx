@@ -192,6 +192,8 @@ const Layout = ({
     pathname === "/rw" ||
     pathname.startsWith("/rw/") ||
     pathname.startsWith("/blog") ||
+    pathname === "/services" ||
+    pathname.startsWith("/services/") ||
     (isMarketingHost && pathname === "/");
   const hideNavigationPaths = ["/onboarding", "/auth/login", "/auth/register", "/logout"];
   const isServiceDetail =

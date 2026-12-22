@@ -13,13 +13,22 @@ import { marketingDict } from "@/components/marketing/marketing-content";
 // Locale-aware: on /rw it renders the Kinyarwanda labels and the language chip
 // links to the English page (and vice-versa) — a real navigation between two
 // crawlable URLs, not a cookie switch.
-export function MarketingNav() {
+export function MarketingNav({ onMarketingHost = true }: { onMarketingHost?: boolean }) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
   const isRw = pathname === "/rw" || pathname.startsWith("/rw/");
   const dict = marketingDict(isRw ? "rw" : "en");
-  const homeHref = isRw ? "/rw" : "/";
-  const links = dict.nav.links;
+  // The English homepage is "/" on huza.app. Elsewhere (local dev, preview
+  // hosts) "/" is the app itself, so use /welcome there to stay on marketing.
+  const enHome = onMarketingHost ? "/" : "/welcome";
+  const homeHref = isRw ? "/rw" : enHome;
+  const langHref = isRw ? enHome : "/rw";
+  // Section anchors ("#trust") only exist on the homepage, so from any other
+  // marketing page they must point at the homepage first.
+  const links = dict.nav.links.map((l) => ({
+    ...l,
+    href: l.href.startsWith("#") ? `${isRw ? "/rw" : enHome}${l.href}` : l.href,
+  }));
 
   return (
     <header className="sticky top-0 z-50 border-b border-black/5 bg-white/95 backdrop-blur">
@@ -52,7 +61,7 @@ export function MarketingNav() {
 
         <div className="hidden items-center gap-3 md:flex">
           <Link
-            href={dict.nav.otherLangHref}
+            href={langHref}
             hrefLang={isRw ? "en" : "rw"}
             className="inline-flex items-center gap-1.5 rounded-full border border-gray-200 bg-white/70 px-2.5 py-1.5 text-[12px] font-semibold text-ink shadow-sm transition-colors hover:border-brand hover:text-brand"
           >
@@ -94,7 +103,7 @@ export function MarketingNav() {
             })}
             <div className="mt-2 flex items-center justify-between gap-3 border-t border-black/5 pt-3">
               <Link
-                href={dict.nav.otherLangHref}
+                href={langHref}
                 hrefLang={isRw ? "en" : "rw"}
                 onClick={() => setOpen(false)}
                 className="inline-flex items-center gap-1.5 rounded-full border border-gray-200 px-3 py-2 text-[13px] font-semibold text-ink"

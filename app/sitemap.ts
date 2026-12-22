@@ -1,6 +1,12 @@
 import type { MetadataRoute } from "next";
 import { APP_CONFIG } from "@/constant/app.config";
 import { PUBLISHED_POSTS, publishedByLocale, blogPath, blogIndexPath } from "@/content/blog";
+import { publishedServices } from "@/content/services/services";
+import { RW_SERVICE_COPY } from "@/content/services/services.rw";
+
+const RW_REVIEWED = Object.entries(RW_SERVICE_COPY)
+  .filter(([, v]) => v.reviewed)
+  .map(([slug]) => slug);
 
 const site = APP_CONFIG.contact.website;
 
@@ -55,6 +61,30 @@ export default function sitemap(): MetadataRoute.Sitemap {
         },
       },
     },
+    // Services index and generated service pages — only services with
+    // published: true (real supply) are listed.
+    {
+      url: `${site}/services`,
+      changeFrequency: "weekly",
+      priority: 0.8,
+    },
+    ...publishedServices().map((s) => ({
+      url: `${site}/services/${s.slug}`,
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    })),
+    // Kinyarwanda service pages enter the sitemap only once their copy is
+    // reviewed (services.rw.ts: reviewed: true). Nothing is listed until then.
+    ...(RW_REVIEWED.length > 0
+      ? [
+          { url: `${site}/rw/services`, changeFrequency: "weekly" as const, priority: 0.8 },
+          ...RW_REVIEWED.map((slug) => ({
+            url: `${site}/rw/services/${slug}`,
+            changeFrequency: "monthly" as const,
+            priority: 0.8,
+          })),
+        ]
+      : []),
     ...["/privacy", "/terms"].map((route) => ({
       url: `${site}${route}`,
       changeFrequency: "monthly" as const,
