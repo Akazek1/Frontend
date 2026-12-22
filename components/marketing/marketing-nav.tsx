@@ -7,6 +7,7 @@ import { Globe, Menu, X } from "lucide-react";
 import { HuzaLogo } from "@/components/brand/huza-logo";
 import { APP_CONFIG } from "@/constant/app.config";
 import { marketingDict } from "@/components/marketing/marketing-content";
+import { otherLanguageHref } from "@/lib/marketing-language-path";
 
 // Public marketing header. Full-width (the app shell's `usesStandaloneChrome`
 // branch in pwa-layout lets the marketing pages break out of the phone frame).
@@ -22,7 +23,8 @@ export function MarketingNav({ onMarketingHost = true }: { onMarketingHost?: boo
   // hosts) "/" is the app itself, so use /welcome there to stay on marketing.
   const enHome = onMarketingHost ? "/" : "/welcome";
   const homeHref = isRw ? "/rw" : enHome;
-  const langHref = isRw ? enHome : "/rw";
+  // Same page in the other language (not always the home page).
+  const langHref = otherLanguageHref(pathname, onMarketingHost);
   // Section anchors ("#trust") only exist on the homepage, so from any other
   // marketing page they must point at the homepage first.
   const links = dict.nav.links.map((l) => ({
