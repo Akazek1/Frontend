@@ -68,7 +68,7 @@ export function MarketingHome({ dict, jsonLd }: { dict: MarketingDict; jsonLd?: 
                 {dict.hero.howItWorks}
               </a>
             </div>
-            <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3">
+            <div className="mt-8 grid w-fit grid-cols-2 gap-x-6 gap-y-3">
               {dict.hero.chips.map(({ Icon, label }) => (
                 <span key={label} className="inline-flex items-center gap-2 text-sm text-ink-muted">
                   {Icon && <Icon className="h-4 w-4 text-brand" />}

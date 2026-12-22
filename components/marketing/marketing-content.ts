@@ -2,6 +2,7 @@ import {
   ArrowRight,
   BadgeCheck,
   CheckCircle2,
+  Gift,
   Globe,
   Handshake,
   LifeBuoy,
@@ -141,7 +142,7 @@ export const marketingEn: MarketingDict = {
       { Icon: ShieldCheck, label: "Verified" },
       { Icon: Star, label: "Reviewed" },
       { Icon: Globe, label: "Kinyarwanda & English" },
-      { label: "Free to join" },
+      { Icon: Gift, label: "Free to join" },
     ],
   },
   how: {
@@ -263,7 +264,7 @@ export const marketingRw: MarketingDict = {
       { Icon: ShieldCheck, label: "Byagenzuwe" },
       { Icon: Star, label: "Byasuzumwe" },
       { Icon: Globe, label: "Ikinyarwanda n'Icyongereza" },
-      { label: "Ku buntu" },
+      { Icon: Gift, label: "Ku buntu" },
     ],
   },
   how: {
