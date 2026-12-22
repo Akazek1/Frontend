@@ -6,6 +6,7 @@ const APP = APP_CONFIG.appUrl;
 export const meta: BlogPost["meta"] = {
   slug: "hire-nanny-kigali",
   locale: "en",
+  category: "hiring",
   title: "How to Hire a Nanny or Househelp in Kigali",
   description:
     "A practical guide to hiring a trustworthy nanny or house helper in Kigali. What real verification looks like, the questions to ask, and how to avoid the common risks.",
@@ -18,7 +19,7 @@ export const meta: BlogPost["meta"] = {
   publishedAt: "2026-09-07",
   status: "draft",
   reviewNote:
-    "AI first draft. Needs a human editing pass for tone/accuracy and a check that every claim about Huza's verification flow matches what the product actually does before publishing.",
+    "Needs a human editing pass for tone/accuracy and a check that every claim about Huza's verification flow matches what the product actually does before publishing.",
 };
 
 export function Body() {

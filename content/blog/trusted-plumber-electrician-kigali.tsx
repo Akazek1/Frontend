@@ -1,11 +1,9 @@
-import { APP_CONFIG } from "@/constant/app.config";
 import type { BlogPost } from "./types";
-
-const APP = APP_CONFIG.appUrl;
 
 export const meta: BlogPost["meta"] = {
   slug: "trusted-plumber-electrician-kigali",
   locale: "en",
+  category: "repairs",
   title: "How to Find a Trusted Plumber or Electrician in Kigali",
   description:
     "Need a reliable plumber or electrician in Gasabo, Kicukiro, or Nyarugenge? Use this 4-point safety checklist before hiring and book verified pros on Huza.app.",
@@ -18,6 +16,15 @@ export const meta: BlogPost["meta"] = {
   status: "published",
   reviewNote:
     "Copy from the Huza.app Developer & Blog Content Spec (Dec 2026). Before publishing, verify the product claims against the app: ID verification, 'free to join / post a job', and the 'Repairs & Technical' category.",
+  readMinutes: 4,
+  faqs: [
+    { question: "Which Kigali districts does Huza.app cover?", answer: "Huza.app serves households and workers across Gasabo, Kicukiro, and Nyarugenge, with plans to expand across Rwanda." },
+    { question: "Is it free to post a repair job on Huza.app?", answer: "Yes. Joining, browsing verified providers, and posting a job are free on Huza.app." },
+    { question: "How should I pay for plumbing or electrical repairs?", answer: "Always confirm the labour cost and any materials upfront before work begins, and keep receipts for replacement parts." },
+  ],
+  cta: {
+    button: "Find Verified Technicians on Huza.app →",
+  },
   heroImage: "/blog/plumber-electrician-kigali-hero.webp",
   heroImageAlt:
     "Verified plumber inspecting kitchen plumbing in a modern Kigali home",
@@ -53,7 +60,7 @@ export function Body() {
       <ol>
         <li>
           <strong>Check identity verification:</strong> Only invite technicians
-          whose ID has been confirmed&mdash;not an anonymous phone number with no
+          whose ID has been confirmed, not an anonymous phone number with no
           profile.
         </li>
         <li>
@@ -103,32 +110,10 @@ export function Body() {
         On Huza.app, you can browse service providers under Repairs &amp;
         Technical, compare profiles and reviews, and connect directly in-app
         without oversharing personal details. It is free to join and built
-        specifically for Kigali and Rwanda&mdash;available in both English and
+        specifically for Kigali and Rwanda, available in both English and
         Ikinyarwanda.
       </p>
 
-      <h2>Frequently asked questions</h2>
-      <h3>Which Kigali districts does Huza.app cover?</h3>
-      <p>
-        Huza.app serves households and workers across Gasabo, Kicukiro, and
-        Nyarugenge, with plans to expand across Rwanda.
-      </p>
-      <h3>Is it free to post a repair job on Huza.app?</h3>
-      <p>
-        Yes. Joining, browsing verified providers, and posting a job are free on
-        Huza.app.
-      </p>
-      <h3>How should I pay for plumbing or electrical repairs?</h3>
-      <p>
-        Always confirm the labour cost and any materials upfront before work
-        begins, and keep receipts for replacement parts.
-      </p>
-
-      <p>
-        <a href={APP} rel="noopener">
-          Find Verified Technicians on Huza.app &rarr;
-        </a>
-      </p>
     </>
   );
 }

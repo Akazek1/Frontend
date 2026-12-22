@@ -6,6 +6,7 @@ const APP = APP_CONFIG.appUrl;
 export const meta: BlogPost["meta"] = {
   slug: "expat-guide-home-services-rwanda",
   locale: "en",
+  category: "hiring",
   title: "The Expat Guide to Hiring Cleaners, Cooks and Drivers in Rwanda",
   description:
     "New to Kigali? A practical guide to hiring home cleaners, cooks and drivers in Rwanda. The roles, what to pay attention to, live-in vs live-out, and setting expectations.",
@@ -19,7 +20,7 @@ export const meta: BlogPost["meta"] = {
   publishedAt: "2026-09-07",
   status: "draft",
   reviewNote:
-    "AI first draft. Needs a human pass: especially the cultural/operational notes and any pay-range guidance (left deliberately vague here). Before publishing.",
+    "Needs a human pass: especially the cultural/operational notes and any pay-range guidance (left deliberately vague here). Before publishing.",
   heroImage: "/blog/expat-guide-home-services-rwanda.jpg",
   heroImageAlt:
     "A house helper washing dishes in a home kitchen in Kigali, Rwanda.",

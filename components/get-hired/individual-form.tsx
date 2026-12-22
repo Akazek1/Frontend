@@ -614,7 +614,7 @@ const IndividualForm = ({ isWorker }: { isWorker: boolean }) => {
     const imageFiles = individualData.serviceImages.filter((image): image is File => image instanceof File)
 
     try {
-      const response = await retryWithBackoff(() => {
+      const response = await retryWithBackoff<any>(() => {
         if (imageFiles.length === 0) {
           return api.post("/services", servicePayload)
         }
@@ -694,7 +694,7 @@ const IndividualForm = ({ isWorker }: { isWorker: boolean }) => {
     const imageFiles = data.serviceImages.filter((image): image is File => image instanceof File)
 
     try {
-      const response = await retryWithBackoff(() => {
+      const response = await retryWithBackoff<any>(() => {
         if (imageFiles.length === 0 && !(data.serviceImage instanceof File)) {
           return api.patch(`/services/${serviceId}`, servicePayload)
         }

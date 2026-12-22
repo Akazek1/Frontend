@@ -1,11 +1,9 @@
-import { APP_CONFIG } from "@/constant/app.config";
 import type { BlogPost } from "./types";
-
-const APP = APP_CONFIG.appUrl;
 
 export const meta: BlogPost["meta"] = {
   slug: "domestic-worker-minimum-wage-rwanda-2026",
   locale: "en",
+  category: "hiring",
   title: "Paying a Domestic Worker in Rwanda: What the Law Says (2026)",
   description:
     "Does Rwanda have a minimum wage for domestic workers in 2026? Learn what Law No. 66/2018 says, how to agree on fair pay, and tips for Kigali households and workers.",
@@ -18,6 +16,18 @@ export const meta: BlogPost["meta"] = {
   status: "published",
   reviewNote:
     "Copy from the Huza.app Developer & Blog Content Spec (Dec 2026). Legal point (Art. 68, Law 66/2018: minimum wage set by ministerial order; no order known to be adopted) checked against public sources in Dec 2026. Confirm the current position with MIFOTRA before publishing, then flip to published.",
+  quickAnswer: "Under Article 68 of Rwanda’s Law Regulating Labour (No. 66/2018), minimum wages are set by a ministerial order. No minimum-wage order has been adopted yet, so pay for domestic work is in practice agreed directly between the employer and the worker, making clear, upfront agreements essential for both sides.",
+  readMinutes: 4,
+  faqs: [
+    { question: "Is there a legally fixed monthly salary for housekeepers in Kigali?", answer: "Under Article 68 of Law No. 66/2018, minimum wages are set by a ministerial order. No minimum-wage order has been adopted yet, so salaries are in practice negotiated between employer and worker based on duties, schedule, and experience. Check with MIFOTRA for any applicable ministerial order." },
+    { question: "Should we use a written agreement for a domestic worker?", answer: "Yes. A short written summary, or clear terms confirmed via in-app messages, helps both sides remember agreed duties, pay dates, and rest days." },
+    { question: "How can I find verified domestic workers or jobs in Kigali?", answer: "On Huza.app, households can browse verified workers and post jobs for free, while workers can create a profile showcasing their skills and availability." },
+  ],
+  cta: {
+    title: "Ready to hire or find work with confidence?",
+    body: "Join households and skilled workers across Kigali on Huza.app, free to sign up, browse verified profiles, and communicate safely in-app. Read how we protect your information in our Privacy Policy.",
+    button: "Open Huza.app (Free to Join) →",
+  },
   heroImage: "/blog/domestic-worker-pay-rwanda-hero.webp",
   heroImageAlt:
     "Rwandan household employer and domestic worker discussing clear job terms and fair pay in Kigali",
@@ -27,15 +37,8 @@ export function Body() {
   return (
     <>
       <p>
-        <strong>Quick takeaway:</strong> Under Article 68 of Rwanda&rsquo;s Law
-        Regulating Labour (No. 66/2018), minimum wages are set by a ministerial
-        order. No minimum-wage order has been adopted yet, so pay for domestic work
-        is in practice agreed directly between the employer and the worker &mdash;
-        making clear, upfront agreements essential for both sides.
-      </p>
-      <p>
         Whether you are hiring a housekeeper, cook, nanny, or gardener in
-        Kigali&mdash;or looking for your next job&mdash;one of the first questions
+        Kigali, or looking for your next job, one of the first questions
         is always the same: What is a fair wage? Because most domestic work is
         still arranged informally through word-of-mouth or WhatsApp groups,
         expectations are often left unspoken until a disagreement happens. Here is
@@ -94,7 +97,7 @@ export function Body() {
         </li>
         <li>
           <strong>Payment method:</strong> Agree on a traceable method such as MTN
-          MoMo, Airtel Money, or bank transfer&mdash;and confirm who handles any
+          MoMo, Airtel Money, or bank transfer, and confirm who handles any
           transfer fees.
         </li>
         <li>
@@ -134,38 +137,6 @@ export function Body() {
         house help in Kigali.
       </p>
 
-      <h2>Frequently asked questions</h2>
-      <h3>Is there a legally fixed monthly salary for housekeepers in Kigali?</h3>
-      <p>
-        Under Article 68 of Law No. 66/2018, minimum wages are set by a ministerial
-        order. No minimum-wage order has been adopted yet, so salaries are in
-        practice negotiated between employer and worker based on duties, schedule,
-        and experience. Check with MIFOTRA for any applicable ministerial order.
-      </p>
-      <h3>Should we use a written agreement for a domestic worker?</h3>
-      <p>
-        Yes. A short written summary&mdash;or clear terms confirmed via in-app
-        messages&mdash;helps both sides remember agreed duties, pay dates, and rest
-        days.
-      </p>
-      <h3>How can I find verified domestic workers or jobs in Kigali?</h3>
-      <p>
-        On Huza.app, households can browse verified workers and post jobs for
-        free, while workers can create a profile showcasing their skills and
-        availability.
-      </p>
-
-      <h2>Ready to hire or find work with confidence?</h2>
-      <p>
-        Join households and skilled workers across Kigali on Huza.app&mdash;free
-        to sign up, browse verified profiles, and communicate safely in-app. Read
-        how we protect your information in our Privacy Policy.
-      </p>
-      <p>
-        <a href={APP} rel="noopener">
-          Open Huza.app (Free to Join) &rarr;
-        </a>
-      </p>
     </>
   );
 }

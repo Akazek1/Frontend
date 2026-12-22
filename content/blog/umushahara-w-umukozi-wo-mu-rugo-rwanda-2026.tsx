@@ -1,11 +1,9 @@
-import { APP_CONFIG } from "@/constant/app.config";
 import type { BlogPost } from "./types";
-
-const APP = APP_CONFIG.appUrl;
 
 export const meta: BlogPost["meta"] = {
   slug: "umushahara-w-umukozi-wo-mu-rugo-rwanda-2026",
   locale: "rw",
+  category: "hiring",
   title: "Umushahara w’umukozi wo mu rugo mu Rwanda: Ibyo amategeko avuga (2026)",
   description:
     "Menya icyo itegeko No. 66/2018 rivuga ku mushahara w'umukozi wo mu rugo mu Rwanda, uko mwumvikana ku giciro cyiza n'ibyo mwakwitaho mbere yo gutangira.",
@@ -18,6 +16,18 @@ export const meta: BlogPost["meta"] = {
   status: "published",
   reviewNote:
     "Kinyarwanda copy revised by the author; the 1974 and 2023-amendment sentences were rewritten and need native-speaker sign-off per the RW translation policy. Legal point (Ingingo ya 68, Itegeko 66/2018: umushahara fatizo ugenwa n'iteka rya Minisitiri; nta teka ryemejwe) checked against public sources in Dec 2026. Confirm with MIFOTRA before publishing.",
+  quickAnswer: "Dukurikije ingingo ya 68 y’Itegeko No. 66/2018 rigenga umurimo mu Rwanda, Iteka rya Minisitiri ufite umurimo mu nshingano ze ni ryo rigena umushahara fatizo. Kugeza ubu nta teka ryo kugena umushahara fatizo ryari ryemezwa, bityo umushahara w’abakozi bo mu rugo wumvikanwaho hagati y’umukoresha n’umukozi, ari na yo mpamvu kumvikana neza mbere yo gutangira ari ingenzi ku mpande zombi.",
+  readMinutes: 4,
+  faqs: [
+    { question: "Ese hari umushahara umwe wategetswe n’amategeko ku bakozi bo mu rugo i Kigali?", answer: "Dukurikije ingingo ya 68 y’Itegeko No. 66/2018, Iteka rya Minisitiri ufite umurimo mu nshingano ze ni ryo rigena umushahara fatizo. Kugeza ubu nta teka ryo kugena umushahara fatizo ryari ryemezwa, bityo umushahara wumvikanwaho hagati y’umukoresha n’umukozi bitewe n’imirimo n’ubunararibonye." },
+    { question: "Ni ngombwa kugira inyandiko y’ibyo mwumvikanye?", answer: "Yego. Incamake yanditse, cyangwa ibyo mwahamije mu butumwa muri porogaramu, bifasha impande zombi kwibuka ibyo zumvikanyeho." },
+    { question: "Nabona nte abakozi bagenzuwe cyangwa akazi i Kigali?", answer: "Kuri Huza.app, ingo zishobora kureba abakozi bagenzuwe no gutanga akazi ku buntu, naho abakozi bagakora umwirondoro ugaragaza ubumenyi bwabo." },
+  ],
+  cta: {
+    title: "Witeguye guha akazi cyangwa gushaka akazi wizeye?",
+    body: "Iyandikishe ku buntu kuri Huza.app wifatanye n’ingo n’abakozi b’i Kigali bakorera mu mucyo kandi mu mutekano. Menya uko turinda amakuru yawe muri Politiki y’ibanga.",
+    button: "Iyandikishe kuri Huza.app →",
+  },
   heroImage: "/blog/domestic-worker-pay-rwanda-hero.webp",
   heroImageAlt:
     "Umukoresha n'umukozi wo mu rugo i Kigali baganira ku masezerano n'umushahara wumvikanweho",
@@ -27,16 +37,8 @@ export function Body() {
   return (
     <>
       <p>
-        <strong>Incamake:</strong> Dukurikije ingingo ya 68 y&rsquo;Itegeko
-        No. 66/2018 rigenga umurimo mu Rwanda, Iteka rya Minisitiri ufite umurimo
-        mu nshingano ze ni ryo rigena umushahara fatizo. Kugeza ubu nta teka ryo
-        kugena umushahara fatizo ryari ryemezwa, bityo umushahara w&rsquo;abakozi
-        bo mu rugo wumvikanwaho hagati y&rsquo;umukoresha n&rsquo;umukozi&mdash;ari
-        na yo mpamvu kumvikana neza mbere yo gutangira ari ingenzi ku mpande zombi.
-      </p>
-      <p>
         Waba ushaka umukozi ukora isuku, uteka, urera abana cyangwa ukora
-        ubusitani i Kigali&mdash;cyangwa wowe ubwawe ushaka akazi&mdash;ikibazo
+        ubusitani i Kigali, cyangwa wowe ubwawe ushaka akazi, ikibazo
         cy&rsquo;ibanze gihora ari kimwe: umushahara ukwiye ni uwuhe? Kubera ko
         akazi kenshi ko mu rugo kagitegurwa mu buryo bw&rsquo;amagambo gusa cyangwa
         mu matsinda ya WhatsApp, hari ubwo abantu bajya mu kazi batavuganye kuri
@@ -135,40 +137,6 @@ export function Body() {
         ziha akazi zifite icyizere aho guhamagara nimero zitazwi.
       </p>
 
-      <h2>Ibibazo bikunze kubazwa</h2>
-      <h3>
-        Ese hari umushahara umwe wategetswe n&rsquo;amategeko ku bakozi bo mu rugo i
-        Kigali?
-      </h3>
-      <p>
-        Dukurikije ingingo ya 68 y&rsquo;Itegeko No. 66/2018, Iteka rya Minisitiri
-        ufite umurimo mu nshingano ze ni ryo rigena umushahara fatizo. Kugeza ubu
-        nta teka ryo kugena umushahara fatizo ryari ryemezwa, bityo umushahara
-        wumvikanwaho hagati y&rsquo;umukoresha n&rsquo;umukozi bitewe n&rsquo;imirimo
-        n&rsquo;ubunararibonye.
-      </p>
-      <h3>Ni ngombwa kugira inyandiko y&rsquo;ibyo mwumvikanye?</h3>
-      <p>
-        Yego. Incamake yanditse&mdash;cyangwa ibyo mwahamije mu butumwa muri
-        porogaramu&mdash;bifasha impande zombi kwibuka ibyo zumvikanyeho.
-      </p>
-      <h3>Nabona nte abakozi bagenzuwe cyangwa akazi i Kigali?</h3>
-      <p>
-        Kuri Huza.app, ingo zishobora kureba abakozi bagenzuwe no gutanga akazi ku
-        buntu, naho abakozi bagakora umwirondoro ugaragaza ubumenyi bwabo.
-      </p>
-
-      <h2>Witeguye guha akazi cyangwa gushaka akazi wizeye?</h2>
-      <p>
-        Iyandikishe ku buntu kuri Huza.app wifatanye n&rsquo;ingo n&rsquo;abakozi
-        b&rsquo;i Kigali bakorera mu mucyo kandi mu mutekano. Menya uko turinda
-        amakuru yawe muri Politiki y&rsquo;ibanga.
-      </p>
-      <p>
-        <a href={APP} rel="noopener">
-          Iyandikishe kuri Huza.app &rarr;
-        </a>
-      </p>
     </>
   );
 }

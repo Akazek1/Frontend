@@ -5,6 +5,8 @@
 // ⚠️  The `rw` strings are an AI first draft and must be checked by a native
 // Kinyarwanda speaker (see the i18n translation policy). Fix in place.
 
+import type { BlogCategory } from "@/content/blog/types";
+
 export interface BlogStrings {
   indexHeading: string;
   indexIntro: string;
@@ -12,6 +14,15 @@ export interface BlogStrings {
   breadcrumb: string;
   /** BCP-47 tag for Intl date formatting. */
   dateLocale: string;
+  quickAnswer: string;
+  faqHeading: string;
+  minRead: string;
+  filterAll: string;
+  categories: Record<BlogCategory, string>;
+  latestHeading: string;
+  readArticle: string;
+  indexCtaTitle: string;
+  indexCtaButton: string;
 }
 
 export const BLOG_STRINGS: Record<"en" | "rw", BlogStrings> = {
@@ -22,6 +33,21 @@ export const BLOG_STRINGS: Record<"en" | "rw", BlogStrings> = {
     empty: "New articles are on the way.",
     breadcrumb: "Blog",
     dateLocale: "en-RW",
+    quickAnswer: "Quick answer",
+    faqHeading: "Frequently asked questions",
+    minRead: "min read",
+    filterAll: "All",
+    categories: {
+      hiring: "Hiring Guides",
+      repairs: "Home Repairs",
+      safety: "Safety & Trust",
+      workers: "For Workers",
+    },
+    latestHeading: "Latest articles",
+    readArticle: "Read article",
+    // Wording from the Huza.app blog spec (post 1 CTA).
+    indexCtaTitle: "Ready to hire or find work with confidence?",
+    indexCtaButton: "Open Huza.app (Free to Join)",
   },
   rw: {
     indexHeading: "Blog ya Huza App",
@@ -30,6 +56,21 @@ export const BLOG_STRINGS: Record<"en" | "rw", BlogStrings> = {
     empty: "Inyandiko nshya ziraza vuba.",
     breadcrumb: "Blog",
     dateLocale: "rw-RW",
+    quickAnswer: "Igisubizo cyihuse",
+    faqHeading: "Ibibazo bikunze kubazwa",
+    minRead: "Iminota yo gusoma",
+    filterAll: "Byose",
+    categories: {
+      hiring: "Gutanga akazi",
+      repairs: "Gusana mu rugo",
+      safety: "Umutekano n’icyizere",
+      workers: "Ku bakozi",
+    },
+    latestHeading: "Inyandiko ziheruka",
+    readArticle: "Soma inyandiko",
+    // Wording from the Huza.app blog spec (post 1 RW CTA).
+    indexCtaTitle: "Witeguye guha akazi cyangwa gushaka akazi wizeye?",
+    indexCtaButton: "Iyandikishe kuri Huza.app",
   },
 };
 
