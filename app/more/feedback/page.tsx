@@ -3,7 +3,6 @@
 import React, { useState } from "react";
 import BackButtonHeader from "@/components/header/back-button-header";
 import { Loader2 } from "lucide-react";
-import { Inter } from "next/font/google";
 import { useTranslations } from "next-intl";
 import { Textarea } from "@/components/ui/textarea";
 import toast from "react-hot-toast";
@@ -17,11 +16,6 @@ import {
 } from "@/components/ui/app-primitives";
 import { cn } from "@/lib/utils";
 import { getApiErrorMessage } from "@/lib/error-handler";
-
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["400", "700"],
-});
 
 const Feedback = () => {
   const t = useTranslations("feedback");
@@ -58,7 +52,7 @@ const Feedback = () => {
   };
 
   return (
-    <PageShell className={cn("gap-5", inter.className)}>
+    <PageShell className={cn("gap-5")}>
       {/* Header */}
       <BackButtonHeader text={t("shareFeedback")} />
       <div className={cn(appContentClass, "cursor-pointer gap-5")}>
