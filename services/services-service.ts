@@ -155,7 +155,11 @@ const servicesService = {
    * Returns one ranked page plus the total count so callers can paginate.
    */
   async browse(params: BrowseServicesParams = {}): Promise<PaginatedServices> {
-    const response = await api.get("/services", { params });
+    // The API runs on Render's free tier and can take ~50s to wake from sleep.
+    // The global 30s axios timeout would cancel the first browse on a cold
+    // start and show "Failed to load services". A longer timeout here lets it
+    // finish; warm requests are unaffected.
+    const response = await api.get("/services", { params, timeout: 60000 });
     return toPaginated(unwrap<PaginatedServices | Service[]>(response.data));
   },
 
