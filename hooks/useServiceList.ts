@@ -27,7 +27,16 @@ export const SERVICES_PAGE_SIZE = 12;
  * `page` is threaded through `pageParam`, not the key, so all pages of one
  * filter set live under a single cache entry.
  */
-export function useServiceList(params: BrowseServicesParams = {}) {
+export function useServiceList(
+  params: BrowseServicesParams = {},
+  options: { initialPage?: PaginatedServices } = {},
+) {
+  // Server-fetched first page (app/service/page.tsx). It is only the unfiltered
+  // list, so it's used only when no filters are active. Seeding it means the
+  // server HTML contains the cards instead of a spinner, and the client does
+  // not refetch on hydration.
+  const isUnfiltered = Object.keys(params).length === 0;
+  const seed = isUnfiltered && options.initialPage ? options.initialPage : undefined;
   const query = useInfiniteQuery({
     queryKey: ["services", "browse", params],
     queryFn: ({ pageParam }) =>
@@ -37,6 +46,9 @@ export function useServiceList(params: BrowseServicesParams = {}) {
         limit: SERVICES_PAGE_SIZE,
       }),
     initialPageParam: 1,
+    ...(seed
+      ? { initialData: { pages: [seed], pageParams: [1] } }
+      : {}),
     getNextPageParam: (lastPage: PaginatedServices, allPages) => {
       const loaded = allPages.reduce((n, p) => n + p.items.length, 0);
       return loaded < lastPage.total ? allPages.length + 1 : undefined;

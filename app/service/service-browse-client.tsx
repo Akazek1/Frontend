@@ -6,7 +6,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { useServiceList } from "@/hooks/useServiceList";
 import { useAuth } from "@/hooks/useAuth";
 import { useAuthGate } from "@/context/auth-gate-context";
-import type { BrowseServicesParams } from "@/services/services-service";
+import type { BrowseServicesParams, PaginatedServices } from "@/services/services-service";
 import BackButtonHeader from "@/components/header/back-button-header";
 import { formatPrice } from "@/lib/utils";
 import { getBookingType, getServiceDetailPath, mapServiceToProviderCard } from "@/lib/service-display";
@@ -14,7 +14,7 @@ import { Icons } from "@/components/icons";
 import FilterModal, { FilterValues } from "@/components/search/filter-modal";
 
 
-const ServiceBrowseClient = () => {
+const ServiceBrowseClient = ({ initialPage }: { initialPage?: PaginatedServices }) => {
     const t = useTranslations("servicesBrowse");
     const locale = useLocale();
     const router = useRouter();
@@ -55,7 +55,7 @@ const ServiceBrowseClient = () => {
         fetchNextPage,
         hasNextPage,
         isFetchingNextPage,
-    } = useServiceList(browseParams);
+    } = useServiceList(browseParams, { initialPage });
 
     const { isAuthenticated } = useAuth();
     const { openAuthGate } = useAuthGate();
