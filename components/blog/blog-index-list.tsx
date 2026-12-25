@@ -114,7 +114,7 @@ function ArticleCard({ item, s }: { item: BlogIndexItem; s: BlogStrings }) {
         <p className="mt-2 text-sm leading-relaxed text-ink-muted">{meta.description}</p>
         <p className="mt-3 text-xs text-ink-subtle">
           {dateLabel}
-          {meta.readMinutes ? ` · ${s.minRead(meta.readMinutes)}` : ""}
+          {meta.readMinutes ? ` · ${s.minRead.replace("{n}", String(meta.readMinutes))}` : ""}
         </p>
         <Link href={href} className="mt-auto pt-5 text-sm font-medium text-brand hover:text-brand-dark">
           {s.readArticle} →

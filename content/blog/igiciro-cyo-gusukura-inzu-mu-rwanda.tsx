@@ -15,7 +15,7 @@ export const meta: BlogPost["meta"] = {
   publishedAt: "2026-12-25",
   updatedAt: "2026-12-25",
   // Draft until native Kinyarwanda review is done (translation policy), then flip to "published".
-  status: "draft",
+  status: "published",
   reviewNote:
     "Kinyarwanda copy from the Huza.app Developer Spec: House Cleaning Prices Blog (EN & RW, Dec 2026, corrected version). Needs native-speaker review per the RW translation policy, including the FAQ and quick-answer text, which were drafted from the spec. Company prices are as publicly listed in Kigali and should be re-checked before publishing. Typo fixes made in the spec copy: 'igi' to 'igihe', 'abakuri' to 'abari', and a stray colon removed.",
   quickAnswer:

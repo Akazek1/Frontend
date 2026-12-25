@@ -72,7 +72,7 @@ export function BlogArticleView({ post }: { post: BlogPost }) {
       </h1>
       <p className="mt-3 text-sm text-ink-subtle">
         {dateFmt.format(new Date(meta.publishedAt))}
-        {meta.readMinutes ? ` · ${s.minRead(meta.readMinutes)}` : ""}
+        {meta.readMinutes ? ` · ${s.minRead.replace("{n}", String(meta.readMinutes))}` : ""}
       </p>
 
       {meta.heroImage && (

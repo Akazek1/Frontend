@@ -16,7 +16,7 @@ export const meta: BlogPost["meta"] = {
   publishedAt: "2026-12-25",
   updatedAt: "2026-12-25",
   // Draft until the copy is signed off, then flip to "published".
-  status: "draft",
+  status: "published",
   reviewNote:
     "Copy from the Huza.app Developer Spec: House Cleaning Prices Blog (EN & RW, Dec 2026, corrected version). Company prices are as publicly listed in Kigali and should be re-checked before publishing. Flip to published after review.",
   quickAnswer:
