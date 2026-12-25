@@ -56,7 +56,6 @@ export function BlogArticleView({ post }: { post: BlogPost }) {
       {isDraft && (
         <p className="mb-8 rounded-xl border border-amber-300 bg-amber-50 p-3 text-xs font-medium text-amber-900">
           Draft: not indexed or linked publicly.
-          {meta.reviewNote ? ` ${meta.reviewNote}` : ""}
         </p>
       )}
 
@@ -73,7 +72,7 @@ export function BlogArticleView({ post }: { post: BlogPost }) {
       </h1>
       <p className="mt-3 text-sm text-ink-subtle">
         {dateFmt.format(new Date(meta.publishedAt))}
-        {meta.readMinutes ? ` · ${meta.readMinutes} ${s.minRead}` : ""}
+        {meta.readMinutes ? ` · ${s.minRead(meta.readMinutes)}` : ""}
       </p>
 
       {meta.heroImage && (

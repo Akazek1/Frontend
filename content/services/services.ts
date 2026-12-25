@@ -95,7 +95,7 @@ export const SERVICES: ServiceEntry[] = [
     districts: [],
     published: true,
     related: ["house-cleaning-kigali", "cooking-kigali", "plumbing-kigali"],
-    rwPhrases: ["Umukozi wo murugo i Kigali", "Umukozi wo mu rugo"],
+    rwPhrases: ["Umukozi wo mu rugo i Kigali", "Umukozi wo mu rugo"],
     en: {
       title: "Domestic helper in Kigali | Huza.app",
       metaDescription:

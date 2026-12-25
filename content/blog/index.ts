@@ -7,6 +7,8 @@ import * as domesticWorkerPayEn from "./domestic-worker-minimum-wage-rwanda-2026
 import * as domesticWorkerPayRw from "./umushahara-w-umukozi-wo-mu-rugo-rwanda-2026";
 import * as technicianEn from "./trusted-plumber-electrician-kigali";
 import * as technicianRw from "./umutekinisiye-wizewe-w-amazi-amashanyarazi-kigali";
+import * as cleaningPricesEn from "./house-cleaning-prices-rwanda";
+import * as cleaningPricesRw from "./igiciro-cyo-gusukura-inzu-mu-rwanda";
 
 // Static registry — one entry per article module. No filesystem / MDX pipeline
 // (keeps next.config.ts untouched); articles are plain .tsx exporting `meta` +
@@ -19,6 +21,8 @@ const MODULES = [
   domesticWorkerPayRw,
   technicianEn,
   technicianRw,
+  cleaningPricesEn,
+  cleaningPricesRw,
 ];
 
 export const ALL_POSTS: BlogPost[] = MODULES.map((m) => ({

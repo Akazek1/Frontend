@@ -16,7 +16,8 @@ export interface BlogStrings {
   dateLocale: string;
   quickAnswer: string;
   faqHeading: string;
-  minRead: string;
+  /** Read-time label, e.g. "4 min read". */
+  minRead: (minutes: number) => string;
   filterAll: string;
   categories: Record<BlogCategory, string>;
   latestHeading: string;
@@ -35,7 +36,7 @@ export const BLOG_STRINGS: Record<"en" | "rw", BlogStrings> = {
     dateLocale: "en-RW",
     quickAnswer: "Quick answer",
     faqHeading: "Frequently asked questions",
-    minRead: "min read",
+    minRead: (n) => `${n} min read`,
     filterAll: "All",
     categories: {
       hiring: "Hiring Guides",
@@ -58,7 +59,7 @@ export const BLOG_STRINGS: Record<"en" | "rw", BlogStrings> = {
     dateLocale: "rw-RW",
     quickAnswer: "Igisubizo cyihuse",
     faqHeading: "Ibibazo bikunze kubazwa",
-    minRead: "Iminota yo gusoma",
+    minRead: (n) => `Iminota ${n} yo gusoma`,
     filterAll: "Byose",
     categories: {
       hiring: "Gutanga akazi",
@@ -75,8 +76,16 @@ export const BLOG_STRINGS: Record<"en" | "rw", BlogStrings> = {
 };
 
 export function blogDateFormatter(locale: "en" | "rw") {
-  return new Intl.DateTimeFormat(BLOG_STRINGS[locale].dateLocale, {
+  const fmt = new Intl.DateTimeFormat(BLOG_STRINGS[locale].dateLocale, {
     dateStyle: "long",
     timeZone: "UTC",
   });
+  if (locale === "en") return fmt;
+  // rw: Intl yields "2026 Ukuboza 22"; the copy wants "22 Ukuboza 2026".
+  return {
+    format(date: Date) {
+      const p = Object.fromEntries(fmt.formatToParts(date).map((x) => [x.type, x.value]));
+      return `${p.day} ${p.month} ${p.year}`;
+    },
+  };
 }

@@ -11,7 +11,7 @@ export const meta: BlogPost["meta"] = {
   category: "workers",
   title: "Uburyo wabona akazi ko mu rugo cyangwa serivisi kuri Huza App",
   description:
-    "Menya uko Huza App ifasha abakozi bo mu Rwanda; abasukura, abateka, abarezi b'abana,abazamu, abashoferi n'abandi. Kubona abakiriya no gutangira akazi mu ntambwe eshatu.",
+    "Menya uko Huza App ifasha abakozi bo mu Rwanda; abasukura, abateka, abarezi b'abana, abazamu, abashoferi n'abandi. Kubona abakiriya no gutangira akazi mu ntambwe eshatu.",
   keywords: [
     "akazi mu Rwanda",
     "gushaka akazi Kigali",

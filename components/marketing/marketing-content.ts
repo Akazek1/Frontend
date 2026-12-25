@@ -255,7 +255,7 @@ export const marketingRw: MarketingDict = {
     titleTrusted: "bwizewe",
     titleMid: ",\ncyangwa akazi kawe ",
     titleJob: "gakurikira",
-    body: "Huza ihuza ingo n'abakozi ba serivisi bagenzuwe mu Rwanda hose, kandi igafasha abafite ubumenyi kubona akazi keezewe bakizera. Kwiyandikisha ni ubuntu.",
+    body: "Huza ihuza ingo n'abakozi ba serivisi bagenzuwe mu Rwanda hose, kandi igafasha abafite ubumenyi kubona akazi keza kandi bizeye. Kwiyandikisha ni ubuntu.",
     openApp: "Fungura porogaramu",
     howItWorks: "Uko bikora",
     imageAlt: "Umukozi wa Huza wagenzuwe asukura urugo i Kigali",
@@ -284,7 +284,7 @@ export const marketingRw: MarketingDict = {
     points: [
       "Shaka amahirwe y'akazi agenzuwe hafi yawe",
       "Kora umwirondoro maze umenyekane",
-      "Hembwe uko bikwiye kandi ku gihe",
+      "Hembwa uko bikwiye kandi ku gihe",
       "Teza imbere ubumenyi n'izina ryawe",
     ],
     cta: "Tangira gushaka akazi",
@@ -306,7 +306,7 @@ export const marketingRw: MarketingDict = {
     heading: "Twubakiye ku kwizerana n'umutekano",
     sub: "Kwizerana ni yo ntego. Buri gice cya Huza cyubatswe kugira ngo impande zombi zumve zifite umutekano.",
     tiles: [
-      { Icon: BadgeCheck, title: "Abakozi bagenzuwe", body: "Kugenzura indangamuntu n'amateka mbere y'uko umuntu atanga serivisi." },
+      { Icon: BadgeCheck, title: "Abakozi bagenzuwe", body: "Abakozi bafite ikimenyetso cy'ubugenzuzi bohereje indangamuntu zabo Huza ikazigenzura." },
       { Icon: Star, title: "Ibitekerezo nyakuri", body: "Amanota y'ukuri ava ku bakiriya nyakuri. Izina rigaragara." },
       { Icon: LifeBuoy, title: "Gutanga ikibazo no gufashwa", body: "Uburyo bworoshye bwo kugaragaza ikibazo no kubona ubufasha." },
       { Icon: Lock, title: "Umutekano mbere ya byose", body: "Ubutumwa bwihariye n'amakuru ugenzura, ntabwo asangizwa." },
@@ -325,7 +325,7 @@ export const marketingRw: MarketingDict = {
         title: "Ku bakozi",
         links: [
           { label: "Shaka akazi", href: "APP" },
-          { label: "Serivisi zo mu Kigali", href: "/rw/services" },
+          { label: "Serivisi z'i Kigali", href: "/rw/services" },
           { label: "Uko bikora", href: A.how },
           { label: "Kwizerana n'umutekano", href: A.trust },
         ],
