@@ -15,7 +15,7 @@ import { Button } from "./ui/button";
 import { formatDistanceToNow } from "date-fns";
 import { useAuth } from "@/hooks/useAuth";
 import { useAuthGate } from "@/context/auth-gate-context";
-import { redactName, redactSensitiveText } from "@/lib/privacy-utils";
+import { publicDisplayName, redactSensitiveText } from "@/lib/privacy-utils";
 import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
 import jobsService from "@/services/jobs-service";
@@ -34,9 +34,7 @@ export const JobCard: React.FC<JobCardProps> = ({ job, isOwner }) => {
   const [hasApplied, setHasApplied] = useState(false);
 
   const isGuest = !user;
-  const employerDisplayName = isGuest 
-    ? redactName(job.employer.firstName, job.employer.lastName)
-    : `${job.employer.firstName} ${job.employer.lastName}`;
+  const employerDisplayName = publicDisplayName(job.employer);
   
   const displayDescription = isGuest
     ? redactSensitiveText(job.description)

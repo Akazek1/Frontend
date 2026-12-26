@@ -80,7 +80,7 @@ export default function Categories() {
                   height={28}
                 />
               </div>
-              <span className="text-[11px] font-medium text-gray-800 text-center leading-tight max-w-[56px] line-clamp-2">
+              <span className="text-[11px] font-medium text-gray-800 text-center leading-tight max-w-[56px] line-clamp-2 break-words">
                 {label}
               </span>
             </button>

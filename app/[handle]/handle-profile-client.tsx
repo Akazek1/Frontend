@@ -19,9 +19,9 @@ import { ReviewCard } from "@/components/ReviewCard";
 import type { Review } from "@/hooks/useReviews";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { formatAddressLocation } from "@/lib/location-display";
+import { publicDisplayName } from "@/lib/privacy-utils";
 
 type AddressLite = {
-  street?: string;
   city?: string;
   district?: string;
   sector?: string;
@@ -34,18 +34,16 @@ type UserProfile = {
   username?: string;
   firstName?: string;
   lastName?: string;
+  publicFullName?: boolean;
   profilePicture?: string;
   profileImages?: string[];
   roles?: string[];
   languages?: string[];
   bio?: string;
   gender?: string;
-  dateOfBirth?: string;
-  email?: string;
   isVerified?: boolean;
   governmentIdStatus?: string;
   createdAt?: string;
-  healthStatus?: string;
   preferredWorkTime?: string;
   educationLevel?: string;
   topQualities?: string[];
@@ -237,7 +235,7 @@ export function HandleProfileClient() {
     );
   }
 
-  const name = `${profile.firstName || ""} ${profile.lastName || ""}`.trim() || profile.username || t("userFallback");
+  const name = profile.firstName || profile.lastName ? publicDisplayName(profile) : profile.username || t("userFallback");
   const addr = profile.addresses?.[0];
 
   const displayName = profile.firstName || name;
@@ -264,8 +262,6 @@ export function HandleProfileClient() {
 
       <PersonalInfo
         gender={profile.gender}
-        email={profile.email}
-        healthStatus={profile.healthStatus}
         preferredWorkTime={profile.preferredWorkTime}
         educationLevel={canSeeEducation ? profile.educationLevel : undefined}
       />
@@ -289,7 +285,7 @@ export function HandleProfileClient() {
               {recentHires.map((hire) => {
                 const worker = hire.partner;
                 const workerName = worker
-                  ? `${worker.firstName || ""} ${worker.lastName || ""}`.trim() || worker.username || t("workerFallback")
+                  ? (worker.firstName || worker.lastName ? publicDisplayName(worker) : worker.username || t("workerFallback"))
                   : t("workerFallback");
                 const initials = workerName.charAt(0).toUpperCase();
                 const serviceLabel =

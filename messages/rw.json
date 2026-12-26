@@ -140,7 +140,7 @@
     "phonePlaceholder": "Nimero ya telefoni",
     "phoneExists": "Konti ifite iyi nimero isanzwe ihari.",
     "logInInstead": "Ahubwo injira",
-    "agree": "Nasomye kandi nemera <terms>Amabwiriza y'Imikoreshereze</terms> na <privacy>Amabwiriza y'Ibanga</privacy>, harimo ko Huza.app ishobora gukoresha amafoto n'amashusho ya porogaramu agaragaza umwirondoro wanjye rusange.",
+    "agree": "Nasomye kandi nemera <terms>Amabwiriza y'Imikoreshereze</terms> na <privacy>Amabwiriza y'Ibanga</privacy>.",
     "otpSentTo": "Twohereje kode kuri SMS kuri <b>+250 {phone}</b>. Fungura Messages (ubutumwa) kuri telefoni yawe uyisome.",
     "otpAriaLabel": "Kode yo kwemeza",
     "resendIn": "Ongera wohereze kode mu masegonda {seconds}",
@@ -1923,7 +1923,8 @@
     "reviewFailed": "Could not submit your review.",
     "ownService": "You can't book your own service.",
     "loadFailed": "Failed to load services.",
-    "noProviders": "No providers found."
+    "noProviders": "No providers found.",
+    "allServices": "Serivisi zose"
   },
   "homeOverview": {
     "searchJobsPlaceholder": "Shaka akazi ukoresheje umutwe, icyiciro...",
@@ -2051,10 +2052,8 @@
     "showLess": "Soma bike",
     "personalInformation": "Umwirondoro bwite",
     "genderLabel": "Igitsina",
-    "emailLabel": "Imeyili",
     "homeLocationLabel": "Aho utuye",
     "educationLabel": "Amashuri",
-    "healthStatusLabel": "Ubuzima",
     "preferredWorkTimeLabel": "Igihe ukunda gukora",
     "servicesIOffer": "Serivisi ntanga",
     "whyClientsChooseMe": "Impamvu abakiriya banhitamo",
@@ -2652,36 +2651,22 @@
   "jobFeed": {
     "interestSent": "Interest sent! The employer will be notified.",
     "interestFailed": "Failed to send interest.",
-    "emptyTitle": "No job postings yet",
-    "emptyBody": "Employers haven't posted any jobs yet. Check back soon.",
-    "heading": "Jobs Near You",
-    "seeAll": "See all",
-    "privateEmployer": "Private Employer",
-    "budgetFrom": "From {amount}",
-    "budgetUpTo": "Up to {amount}",
-    "justNow": "just now",
-    "minutesAgo": "{count}m ago",
-    "hoursAgo": "{count}h ago",
-    "daysAgo": "{count}d ago",
-    "urgency": {
-      "urgent": "Urgent",
-      "new": "New",
-      "flexible": "Flexible"
-    },
-    "tags": {
-      "liveIn": "Live-in",
-      "liveOut": "Live-out",
-      "fullTime": "Full-time",
-      "partTime": "Part-time",
-      "weekdays": "Weekdays",
-      "flexible": "Flexible"
-    },
-    "distanceAway": "{distance} km away",
-    "postedBy": "Posted by {name}",
-    "yourPosting": "Your posting",
-    "interestSentBadge": "Interest sent",
-    "waitingResponse": "Waiting for employer response",
-    "expressInterest": "Express Interest"
+    "emptyTitle": "Nta mirimo iratangazwa",
+    "emptyBody": "Abakoresha ntibaratangaza akazi. Ongera ugaruke vuba.",
+    "heading": "Imirimo hafi yawe",
+    "seeAll": "Reba byose",
+    "privateEmployer": "Umukoresha wihariye",
+    "budgetFrom": "Guhera kuri {amount}",
+    "budgetUpTo": "Kugeza kuri {amount}",
+    "justNow": "ubu",
+    "minutesAgo": "{count} min ishize",
+    "hoursAgo": "{count} h ishize",
+    "daysAgo": "{count} d ishize",
+    "postedBy": "Yashyizwe na {name}",
+    "yourPosting": "Itangazo ryawe",
+    "interestSentBadge": "Ubusabe bwatanzwe",
+    "waitingResponse": "Hategerejwe igisubizo cy’umukoresha",
+    "expressInterest": "Ohereza ubusabe"
   },
   "imagePicker": {
     "label": "Service Images",
@@ -2693,11 +2678,11 @@
     "tapToOpen": "Tap to open"
   },
   "installPrompt": {
-    "title": "Add Huza",
-    "iosHint": "Use Share, then Add to Home Screen.",
-    "installHint": "Install it for faster access.",
-    "install": "Install",
-    "dismiss": "Dismiss install prompt"
+    "title": "Ongeramo Huza",
+    "iosHint": "Kanda Sangiza, hanyuma Ongeraho kuri Home Screen.",
+    "installHint": "Uyishyireho kugira ngo uyigereho byihuse.",
+    "install": "Shyiraho",
+    "dismiss": "Funga"
   },
   "deactivateService": {
     "deactivateTitle": "Deactivate service",
@@ -2727,5 +2712,15 @@
     "userNotFound": "User data not found",
     "profileUpdated": "User profile updated successfully",
     "profileUpdateFailed": "Failed to update user profile"
+  },
+  "publicNamePrompt": {
+    "title": "Izina ryawe kuri Huza",
+    "body": "Abandi bantu bazajya babona izina ryawe rya mbere n’inyuguti ibanza y’izina rya nyuma gusa, keretse wahisemo kwerekana izina ryawe ryuzuye. Abantu mufitanye booking yemejwe bazajya bahora babona izina ryawe ryuzuye. Imbuga zishakisha zishobora kwandika izina ryuzuye ryerekanwa ku rubuga. Ushobora guhindura ibi igihe cyose mu igenamiterere ry’umwirondoro wawe.",
+    "privacyLink": "Amabwiriza y’Ibanga",
+    "showFull": "Erekana izina ryanjye ryuzuye",
+    "keepPrivate": "Komeza ribe ibanga",
+    "saveError": "Ntibyakunze kubika ibyo wahisemo. Ongera ugerageze.",
+    "cardTitle": "Uko izina ryawe rigaragara",
+    "toggleLabel": "Erekana izina ry’umuryango ryose"
   }
 }

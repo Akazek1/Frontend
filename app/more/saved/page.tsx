@@ -12,6 +12,7 @@ import { useBookmark } from "@/context/bookmark-context";
 import { formatPrice } from "@/lib/utils";
 import { getBookingType, getProviderHandle, getServiceCardImage, getServiceDetailPath, getServiceDisplayName } from "@/lib/service-display";
 import { isEmployer } from "@/lib/roles";
+import { publicDisplayName } from "@/lib/privacy-utils";
 import { Bookmark, Search } from "lucide-react";
 import {
     PageShell,
@@ -72,7 +73,7 @@ const BookmarksPage = () => {
                             id={service.id}
                             image={getServiceCardImage(service)}
                             profileImage={service?.provider?.profilePicture}
-                            name={`${service?.provider?.firstName || t("unknownFirstName")} ${service?.provider?.lastName || t("unknownLastName")}`}
+                            name={service?.provider?.firstName ? publicDisplayName(service.provider) : `${t("unknownFirstName")} ${t("unknownLastName")}`}
                             handle={getProviderHandle(service.provider)}
                             title={getServiceDisplayName(service, locale)}
                             experience={t("yearsExperience")}

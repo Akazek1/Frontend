@@ -29,6 +29,7 @@ import { Textarea } from "@/components/ui/textarea"
 import ImagePicker from "../image-picker"
 import ServiceCard from "../service-card"
 import { isEmployer } from "@/lib/roles"
+import { publicDisplayName } from "@/lib/privacy-utils"
 import { useServiceCategories } from "@/hooks/useServiceCategories"
 
 // Service interface for services fetched from or sent to the backend
@@ -800,7 +801,7 @@ const IndividualForm = ({ isWorker }: { isWorker: boolean }) => {
             <ServiceCard
               id="draft-service-preview"
               image={draftPreviewImage || "/placeholder.svg?height=200&width=200"}
-              name={`${previewUser?.firstName || ""} ${previewUser?.lastName || ""}`.trim() || t("yourNameFallback")}
+              name={previewUser?.firstName ? publicDisplayName(previewUser) : t("yourNameFallback")}
               title={individualData.title || t("serviceTitleFallback")}
               experience={individualData.scopeOfService || t("serviceDescriptionFallback")}
               languages={Array.isArray(previewUser?.languages) ? previewUser.languages.join(", ") : t("defaultLanguages")}
@@ -855,7 +856,7 @@ const IndividualForm = ({ isWorker }: { isWorker: boolean }) => {
                   image={imagePreviews[service.id] || "/placeholder.svg?height=200&width=200"}
                   name={
                     service.provider
-                      ? `${service?.provider?.firstName} ${service.provider?.lastName}`
+                      ? publicDisplayName(service.provider)
                       : t("notAvailable")
                   }
                   title={getCategoryName(service.category)}

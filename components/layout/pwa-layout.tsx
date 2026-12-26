@@ -3,6 +3,7 @@ import { usePathname } from "next/navigation";
 import { useRouter } from "next/navigation";
 import Navigation from "@/components/layout/app-navigation";
 import { EnablePushCard } from "@/components/pwa/enable-push-card";
+import { PublicNameConsentPrompt } from "@/components/privacy/public-name-consent-prompt";
 import { usePushNotifications } from "@/hooks/usePushNotifications";
 import { useSocketConnection } from "@/hooks/useSocketConnection";
 import { useSelector } from "react-redux";
@@ -282,6 +283,8 @@ const Layout = ({
       </main>
 
       <EnablePushCard />
+
+      <PublicNameConsentPrompt />
 
       {/* Fixed Navigation */}
       {!shouldHideNavigation && (

@@ -12,7 +12,10 @@ import { AllSetStep } from "@/components/onboarding/AllSetStep"
 import { LocationStep } from "@/components/onboarding/LocationStep"
 import { SetPinStep } from "@/components/onboarding/SetPinStep"
 import { ReviewPinStep } from "@/components/onboarding/ReviewPinStep"
-import { useRouter } from "next/navigation"
+import { useRouter, useSearchParams } from "next/navigation"
+import { Loader2 } from "lucide-react"
+import { useResumeSession } from "@/hooks/useResumeSession"
+import { safeRedirectPath } from "@/lib/safe-redirect"
 
 // Steps 3-7 manage their own full-screen layout
 const FULL_SCREEN_STEPS = [3, 4, 5, 7]
@@ -26,6 +29,19 @@ function OnboardingContent() {
     handleDocumentUpload,
     isLoading,
   } = useOnboarding()
+
+  const searchParams = useSearchParams()
+  const resuming = useResumeSession(safeRedirectPath(searchParams.get("redirect")) ?? "/")
+
+  if (resuming) {
+    return (
+      <OnboardingLayout>
+        <div className="flex h-full items-center justify-center" role="status">
+          <Loader2 className="h-6 w-6 animate-spin text-brand" aria-hidden="true" />
+        </div>
+      </OnboardingLayout>
+    )
+  }
 
   const renderStep = () => {
     switch (currentStep) {

@@ -2,10 +2,12 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { HandleProfileClient } from "./handle-profile-client";
 import APP_CONFIG from "@/constant/app.config";
+import { publicDisplayName } from "@/lib/privacy-utils";
 
 interface ProfileMetaData {
   firstName?: string;
   lastName?: string;
+  publicFullName?: boolean;
   username?: string;
   bio?: string;
   profilePicture?: string;
@@ -63,10 +65,11 @@ export async function generateMetadata({
   const { profile } = lookup;
 
   // Non-providers are private users — show first name only, no photo in previews.
-  // Providers are public by design and can show their full name and photo.
+  // Providers are public by design: their photo shows, and their name follows
+  // the public-name rule (first name + last initial unless they opted in).
   const isProvider = profile.isProvider ?? false;
   const name = isProvider
-    ? `${profile.firstName || ""} ${profile.lastName || ""}`.trim() || profile.username || "User"
+    ? (profile.firstName ? publicDisplayName(profile) : profile.username || "User")
     : profile.firstName || profile.username || "User";
   const title = `${name} - ${APP_CONFIG.seoName}`;
   const description =

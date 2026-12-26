@@ -1,13 +1,11 @@
 "use client";
 
-import { Users, Mail, Heart, Clock, GraduationCap, type LucideIcon } from "lucide-react";
+import { Users, Clock, GraduationCap, type LucideIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { profileOptionLabel } from "@/constant/profile-options";
 
 export interface PersonalInfoProps {
   gender?: string;
-  email?: string;
-  healthStatus?: string;
   preferredWorkTime?: string;
   educationLevel?: string;
 }
@@ -27,8 +25,6 @@ const Row: React.FC<{ icon: LucideIcon; label: string; value?: string }> = ({ ic
 
 export function PersonalInfo({
   gender,
-  email,
-  healthStatus,
   preferredWorkTime,
   educationLevel,
 }: PersonalInfoProps) {
@@ -39,9 +35,7 @@ export function PersonalInfo({
   // a duplicate.
   const rows = [
     { icon: Users, label: t("genderLabel"), value: profileOptionLabel("gender", gender, to) },
-    { icon: Mail, label: t("emailLabel"), value: email },
     { icon: GraduationCap, label: t("educationLabel"), value: profileOptionLabel("education", educationLevel, to) },
-    { icon: Heart, label: t("healthStatusLabel"), value: profileOptionLabel("health", healthStatus, to) },
     { icon: Clock, label: t("preferredWorkTimeLabel"), value: profileOptionLabel("workTime", preferredWorkTime, to) },
   ].filter((r) => !!r.value);
 

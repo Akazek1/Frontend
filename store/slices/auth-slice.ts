@@ -3,7 +3,12 @@ import {
   createAsyncThunk,
   type PayloadAction,
 } from "@reduxjs/toolkit";
-import { getAuthToken, getStoredAuthUser } from "@/lib/auth-utils";
+import {
+  getAuthToken,
+  getStoredAuthUser,
+  hasTokenCookie,
+  writeTokenCookie,
+} from "@/lib/auth-utils";
 import authService, {
   type SendOtpRequest,
   type VerifyOtpRequest,
@@ -119,22 +124,43 @@ export const verifyOtp = createAsyncThunk(
   }
 );
 
+// True while a sign-out is running. The stored token outlives logout.pending (the
+// server call needs it), so its presence alone doesn't mean "still signed in".
+// Module-level, not Redux: it must not be persisted across a reload.
+let signingOut = false;
+
 export const logout = createAsyncThunk("auth/logout", async () => {
-  // Revoke the server-side refresh token (HttpOnly cookie) before clearing
-  // local state, so the session can't be silently refreshed afterwards.
-  await authService.logout();
-  localStorage.removeItem("token");
-  localStorage.removeItem("signupToken");
-  localStorage.removeItem("user");
-  document.cookie = "token=; path=/; max-age=0";
-  document.cookie = "profileComplete=; path=/; max-age=0";
+  signingOut = true;
+  try {
+    // Revoke the server-side refresh token (HttpOnly cookie) before clearing
+    // local state, so the session can't be silently refreshed afterwards.
+    await authService.logout();
+    localStorage.removeItem("token");
+    localStorage.removeItem("signupToken");
+    localStorage.removeItem("user");
+    document.cookie = "token=; path=/; max-age=0";
+    document.cookie = "profileComplete=; path=/; max-age=0";
+  } finally {
+    signingOut = false;
+  }
 });
 
 export const getCurrentUser = createAsyncThunk(
   "auth/getCurrentUser",
   async (_, { rejectWithValue }) => {
     try {
-      return await authService.getCurrentUser();
+      const user = await authService.getCurrentUser();
+      // A reply that lands during or after a sign-out must not put the user back
+      // on screen.
+      const token = getAuthToken();
+      if (signingOut || !token) return rejectWithValue("Signed out");
+      // The browser can drop the route cookie while localStorage keeps the
+      // session (Safari caps script-set cookies at about 7 days), and middleware
+      // then treats a signed-in user as a guest. Restore it only here, after the
+      // server accepted the session: a signed-out, banned or expired token fails
+      // the call above and is cleared by the axios 401 handler instead.
+      if (user && !hasTokenCookie()) writeTokenCookie(token);
+      return user;
     } catch (error) {
       const err = error as AxiosError<{ message: string }>;
       const message = err.response?.data?.message || "Failed to get user";
@@ -184,7 +210,7 @@ const authSlice = createSlice({
         localStorage.setItem("token", action.payload.token);
         // The signup token has served its purpose — discard it
         localStorage.removeItem("signupToken");
-        document.cookie = `token=${action.payload.token}; path=/; max-age=31536000; SameSite=Lax`;
+        writeTokenCookie(action.payload.token);
         document.cookie = "profileComplete=true; path=/; max-age=31536000";
       }
     },
@@ -238,7 +264,7 @@ const authSlice = createSlice({
           if (typeof window !== "undefined") {
             localStorage.setItem("user", JSON.stringify(action.payload.user));
             localStorage.setItem("token", action.payload.token);
-            document.cookie = `token=${action.payload.token}; path=/; max-age=31536000; SameSite=Lax`;
+            writeTokenCookie(action.payload.token);
             if (action.payload.user?.firstName) {
               document.cookie = "profileComplete=true; path=/; max-age=31536000";
             } else {

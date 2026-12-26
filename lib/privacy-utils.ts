@@ -28,3 +28,26 @@ export const redactSensitiveText = (text: string): string => {
   
   return redacted;
 };
+
+// Must match the backend PUBLIC_NAME_CONSENT_VERSION. Bump both together when the rule changes.
+export const PUBLIC_NAME_CONSENT_VERSION = 1
+
+/**
+ * Name shown to other people on listings, cards and reviews.
+ * Full name only when the person opted in (publicFullName); otherwise
+ * "First L.". Fails closed: a missing flag means the shortened name.
+ * Parties to a confirmed booking should use their full name in booking
+ * views directly, not this helper.
+ */
+export const publicDisplayName = (person: {
+  firstName?: string | null
+  lastName?: string | null
+  publicFullName?: boolean | null
+}): string => {
+  const first = person.firstName ?? undefined
+  const last = person.lastName ?? undefined
+  if (person.publicFullName === true) {
+    return [first, last].filter(Boolean).join(" ") || "User"
+  }
+  return redactName(first, last)
+}

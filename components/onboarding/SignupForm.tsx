@@ -6,6 +6,7 @@ import Link from "next/link"
 import { motion, AnimatePresence } from "framer-motion"
 import Image from "next/image"
 import { useTranslations } from "next-intl"
+import { PublicNameCard } from "@/components/privacy/public-name-card"
 import { Input } from "@/components/ui/input"
 import {
   Select,
@@ -36,6 +37,7 @@ export function SignupForm() {
     dateOfBirth, setDateOfBirth,
     phoneNumber, handlePhoneChange,
     termsAccepted, setTermsAccepted,
+    publicFullName, setPublicFullName,
     verifiedUser,
     handleSendOtp, handleVerifyOtp, handleSaveBasicInfo, handleResendOtp,
     code, setCode,
@@ -274,6 +276,11 @@ export function SignupForm() {
             disabled={otpSent}
           />
         </div>
+
+        {/* Public name: appears once a last name is entered */}
+        {lastName.trim() !== "" && (
+          <PublicNameCard firstName={firstName} lastName={lastName} checked={publicFullName} onChange={setPublicFullName} disabled={otpSent} />
+        )}
 
         {/* Email */}
         <div>

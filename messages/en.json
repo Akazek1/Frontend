@@ -140,7 +140,7 @@
     "phonePlaceholder": "Phone number",
     "phoneExists": "An account with this number already exists.",
     "logInInstead": "Log in instead",
-    "agree": "I have read and agree to the <terms>Terms of Service</terms> and <privacy>Privacy Policy</privacy>, including that Huza.app may use app screenshots and videos that show my public profile.",
+    "agree": "I have read and agree to the <terms>Terms of Service</terms> and <privacy>Privacy Policy</privacy>.",
     "otpSentTo": "We texted a code to <b>+250 {phone}</b>. Open your Messages app to find it.",
     "otpAriaLabel": "Verification code",
     "resendIn": "Resend code in {seconds}s",
@@ -1923,7 +1923,8 @@
     "reviewFailed": "Could not submit your review.",
     "ownService": "You can't book your own service.",
     "loadFailed": "Failed to load services.",
-    "noProviders": "No providers found."
+    "noProviders": "No providers found.",
+    "allServices": "All Services"
   },
   "homeOverview": {
     "searchJobsPlaceholder": "Search jobs by title, category...",
@@ -2051,10 +2052,8 @@
     "showLess": "Show less",
     "personalInformation": "Personal Information",
     "genderLabel": "Gender",
-    "emailLabel": "Email",
     "homeLocationLabel": "Home Location",
     "educationLabel": "Education",
-    "healthStatusLabel": "Health Status",
     "preferredWorkTimeLabel": "Preferred Work Time",
     "servicesIOffer": "Services I Offer",
     "whyClientsChooseMe": "Why Clients Choose Me",
@@ -2663,20 +2662,6 @@
     "minutesAgo": "{count}m ago",
     "hoursAgo": "{count}h ago",
     "daysAgo": "{count}d ago",
-    "urgency": {
-      "urgent": "Urgent",
-      "new": "New",
-      "flexible": "Flexible"
-    },
-    "tags": {
-      "liveIn": "Live-in",
-      "liveOut": "Live-out",
-      "fullTime": "Full-time",
-      "partTime": "Part-time",
-      "weekdays": "Weekdays",
-      "flexible": "Flexible"
-    },
-    "distanceAway": "{distance} km away",
     "postedBy": "Posted by {name}",
     "yourPosting": "Your posting",
     "interestSentBadge": "Interest sent",
@@ -2727,5 +2712,15 @@
     "userNotFound": "User data not found",
     "profileUpdated": "User profile updated successfully",
     "profileUpdateFailed": "Failed to update user profile"
+  },
+  "publicNamePrompt": {
+    "title": "Your name on Huza",
+    "body": "Other people now see only your first name and last initial, unless you choose to show your full name. People you have a confirmed booking with always see your full name. Search engines may index a public full name. You can change this any time in your profile settings.",
+    "privacyLink": "Privacy policy",
+    "showFull": "Show my full name publicly",
+    "keepPrivate": "Keep it private",
+    "saveError": "Could not save your choice. Please try again.",
+    "cardTitle": "How your name appears",
+    "toggleLabel": "Show my full last name"
   }
 }

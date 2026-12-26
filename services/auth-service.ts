@@ -53,6 +53,9 @@ export interface AuthResponse {
       roles: UserRole[];
       // Provider capability (replaces the WORKER role; populated by the backend).
       isProvider?: boolean;
+      // Opt-in: show full name publicly. Off by default.
+      publicFullName?: boolean;
+      publicNameConsentVersion?: number | null;
       isMobileVerified: boolean;
       isEmailVerified: boolean;
       profilePicture?: string;

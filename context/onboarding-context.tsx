@@ -4,6 +4,7 @@ import React, { createContext, useContext, useState, useCallback, useRef, useEff
 import { useRouter, useSearchParams } from "next/navigation"
 import { useLocale, useTranslations } from "next-intl"
 import { useAuth } from "@/hooks/useAuth"
+import { safeRedirectPath } from "@/lib/safe-redirect"
 import { useDispatch, useStore } from "react-redux"
 import { AppDispatch, RootState } from "@/store"
 import { updateUser, setSession, setPinSetupInProgress } from "@/store/slices/auth-slice"
@@ -92,6 +93,8 @@ interface OnboardingContextType {
 
   termsAccepted: boolean
   setTermsAccepted: (v: boolean) => void
+  publicFullName: boolean
+  setPublicFullName: (v: boolean) => void
 
   verifiedUser: UserData
   setVerifiedUser: (user: UserData) => void
@@ -174,6 +177,7 @@ export function OnboardingProvider({ children }: { children: ReactNode }) {
   const [email, setEmail] = useState("")
   const [dateOfBirth, setDateOfBirth] = useState("")
   const [termsAccepted, setTermsAccepted] = useState(false)
+  const [publicFullName, setPublicFullName] = useState(false)
   const [verifiedUser, setVerifiedUser] = useState<UserData>(null)
   const [uploadedDocument, setUploadedDocument] = useState<DocumentData | null>(null)
   const [selectedCategories, setSelectedCategories] = useState<string[]>([])
@@ -195,8 +199,7 @@ export function OnboardingProvider({ children }: { children: ReactNode }) {
   const lastNameInputRef = useRef<HTMLInputElement | null>(null)
   const emailInputRef = useRef<HTMLInputElement | null>(null)
 
-  const rawRedirect = searchParams.get("redirect")
-  const redirectUrl = rawRedirect?.startsWith("/") && !rawRedirect.startsWith("//") ? rawRedirect : null
+  const redirectUrl = safeRedirectPath(searchParams.get("redirect"))
 
   // Resend cooldown countdown
   useEffect(() => {
@@ -409,7 +412,7 @@ export function OnboardingProvider({ children }: { children: ReactNode }) {
       const roles = selectedRoles.length > 0 ? selectedRoles : ["EMPLOYER" as const]
       // `locale` saves the UI language on the new account, so the support welcome
       // message arrives in it.
-      const payload: Record<string, unknown> = { firstName: firstName.trim(), roles, dateOfBirth, termsAccepted, locale }
+      const payload: Record<string, unknown> = { firstName: firstName.trim(), roles, dateOfBirth, termsAccepted, locale, publicFullName }
       if (lastName.trim()) payload.lastName = lastName.trim()
       if (email.trim() && isValidEmail(email.trim())) payload.email = email.trim()
 
@@ -514,7 +517,7 @@ export function OnboardingProvider({ children }: { children: ReactNode }) {
       setActiveInputIndex(0)
       setTimeout(() => inputsRef.current[0]?.focus(), 50)
     }
-  }, [phoneNumber, verifyOtp, redirectUrl, firstName, lastName, email, dateOfBirth, termsAccepted, selectedRoles, dispatch, redirectHome, completeRoleOnboarding, locale])
+  }, [phoneNumber, verifyOtp, redirectUrl, firstName, lastName, email, dateOfBirth, termsAccepted, publicFullName, selectedRoles, dispatch, redirectHome, completeRoleOnboarding, locale])
 
   // After the PIN step: resume the role-specific onboarding that would otherwise
   // have run immediately after signup (workers → profile/ID; employers → home).
@@ -756,6 +759,8 @@ export function OnboardingProvider({ children }: { children: ReactNode }) {
     setSelectedCategories,
     termsAccepted,
     setTermsAccepted,
+    publicFullName,
+    setPublicFullName,
     verifiedUser,
     setVerifiedUser,
     uploadedDocument,
