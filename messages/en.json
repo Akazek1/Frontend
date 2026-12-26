@@ -1020,7 +1020,6 @@
     "selectGender": "Select gender",
     "male": "Male",
     "female": "Female",
-    "other": "Other",
     "dobLabel": "Worker's Date of Birth",
     "dobAriaLabel": "Worker's date of birth",
     "dobPlaceholder": "DD/MM/YYYY",
@@ -2068,7 +2067,6 @@
   "profileOptions": {
     "genderMale": "Male",
     "genderFemale": "Female",
-    "genderOther": "Other",
     "eduNone": "No formal education",
     "eduPrimary": "Primary school",
     "eduLowerSecondary": "Lower secondary",

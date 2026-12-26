@@ -11,10 +11,11 @@ export type ProfileOptionKind = "gender" | "education" | "health" | "workTime";
 
 type Option = { value: string; key: string };
 
+// Rwanda records only male and female. A few older accounts may still hold
+// "OTHER"; it is treated as not answered (see knownGender).
 export const GENDER_OPTIONS: Option[] = [
   { value: "MALE", key: "genderMale" },
   { value: "FEMALE", key: "genderFemale" },
-  { value: "OTHER", key: "genderOther" },
 ];
 
 export const EDUCATION_OPTIONS: Option[] = [
@@ -85,5 +86,11 @@ export function profileOptionLabel(
   if (kind === "education" && LEGACY_EDUCATION_KEYS[value]) {
     return t(LEGACY_EDUCATION_KEYS[value]);
   }
+  if (kind === "gender") return undefined;
   return value;
+}
+
+/** The saved gender if it is still one of the choices, otherwise "". */
+export function knownGender(value: string | undefined | null): string {
+  return GENDER_OPTIONS.some((option) => option.value === value) ? (value as string) : "";
 }
