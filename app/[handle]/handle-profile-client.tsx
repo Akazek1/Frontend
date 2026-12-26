@@ -22,7 +22,6 @@ import { formatAddressLocation } from "@/lib/location-display";
 import { publicDisplayName } from "@/lib/privacy-utils";
 
 type AddressLite = {
-  street?: string;
   city?: string;
   district?: string;
   sector?: string;
@@ -42,12 +41,9 @@ type UserProfile = {
   languages?: string[];
   bio?: string;
   gender?: string;
-  dateOfBirth?: string;
-  email?: string;
   isVerified?: boolean;
   governmentIdStatus?: string;
   createdAt?: string;
-  healthStatus?: string;
   preferredWorkTime?: string;
   educationLevel?: string;
   topQualities?: string[];
@@ -266,8 +262,6 @@ export function HandleProfileClient() {
 
       <PersonalInfo
         gender={profile.gender}
-        email={profile.email}
-        healthStatus={profile.healthStatus}
         preferredWorkTime={profile.preferredWorkTime}
         educationLevel={canSeeEducation ? profile.educationLevel : undefined}
       />
