@@ -1,5 +1,5 @@
 import axios from "axios";
-import { getAuthToken } from "@/lib/auth-utils";
+import { getAuthToken, writeTokenCookie } from "@/lib/auth-utils";
 import { clearSensitiveSwCaches } from "@/lib/pwa-caches";
 
 // Per-request opt-out for the global 401 handling below. Set on "enhancement"
@@ -31,7 +31,7 @@ function storeAccessToken(token: string) {
   localStorage.setItem("token", token);
   // Match the access-token lifetime so middleware doesn't bounce a user whose
   // token is still valid. The session lasts until explicit sign-out.
-  document.cookie = `token=${token}; path=/; max-age=${365 * 24 * 60 * 60}; SameSite=Lax`;
+  writeTokenCookie(token);
 }
 
 // Silent refresh: exchange the HttpOnly refresh cookie for a new access token.

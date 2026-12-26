@@ -37,6 +37,19 @@ export function getAuthToken(): string | null {
   return typeof persistedToken === "string" && persistedToken ? persistedToken : null;
 }
 
+// The `token` cookie only lets middleware decide which pages to serve; the API
+// authenticates with the token from getAuthToken().
+export function writeTokenCookie(token: string): void {
+  if (typeof document === "undefined") return;
+  const secure = window.location.protocol === "https:" ? "; Secure" : "";
+  document.cookie = `token=${token}; path=/; max-age=${365 * 24 * 60 * 60}; SameSite=Lax${secure}`;
+}
+
+export function hasTokenCookie(): boolean {
+  if (typeof document === "undefined") return false;
+  return document.cookie.split("; ").some((c) => c.startsWith("token=") && c.length > "token=".length);
+}
+
 // The short-lived token issued after OTP verification for a brand-new user,
 // before their account exists. Stored separately from the session `token` so it
 // can never be mistaken for an authenticated session (by middleware, the axios
