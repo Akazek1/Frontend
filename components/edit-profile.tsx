@@ -58,6 +58,7 @@ import APP_CONFIG from "@/constant/app.config";
 import { qualityDefs, QUALITY_KEYS, type QualityKey } from "@/constant/user-qualities";
 import {
   GENDER_OPTIONS,
+  knownGender,
   EDUCATION_OPTIONS,
   HEALTH_OPTIONS,
   WORK_TIME_OPTIONS,
@@ -228,7 +229,7 @@ export default function EditProfile({ idEditable = true }: { idEditable?: boolea
     username: user?.username || "",
     email: user?.email || "",
     dateOfBirth: toDateInput(user?.dateOfBirth),
-    gender: user?.gender || "",
+    gender: knownGender(user?.gender),
     phoneNumber: displayLocalPhone(user?.phoneNumber),
     languages: user?.languages || [],
     bio: user?.bio || "",
@@ -316,7 +317,7 @@ export default function EditProfile({ idEditable = true }: { idEditable?: boolea
           username: data.username || "",
           email: data.email || "",
           dateOfBirth: toDateInput(data.dateOfBirth),
-          gender: data.gender || "",
+          gender: knownGender(data.gender),
           phoneNumber: displayLocalPhone(data.phoneNumber),
           languages: Array.isArray(data.languages) ? data.languages : [],
           bio: data.bio || "",
@@ -806,7 +807,7 @@ export default function EditProfile({ idEditable = true }: { idEditable?: boolea
             </Field>
 
             <Field label={t("gender")} error={errors.gender}>
-              <div className="grid grid-cols-3 gap-2">
+              <div className="grid grid-cols-2 gap-2">
                 {GENDER_OPTIONS.map((gender) => {
                   const active = form.gender === gender.value;
                   return (

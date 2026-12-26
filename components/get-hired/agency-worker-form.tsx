@@ -256,7 +256,6 @@ const AgencyWorkerManagement: React.FC = () => {
                         <SelectContent>
                             <SelectItem value="MALE">{t("male")}</SelectItem>
                             <SelectItem value="FEMALE">{t("female")}</SelectItem>
-                            <SelectItem value="OTHER">{t("other")}</SelectItem>
                         </SelectContent>
                     </Select>
                 </div>
