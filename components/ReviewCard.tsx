@@ -8,6 +8,7 @@ import { Loader2, MessageSquareReply } from "lucide-react"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import type { Review } from "@/hooks/useReviews"
 import type { RootState } from "@/store"
+import { publicDisplayName } from "@/lib/privacy-utils"
 
 interface ReviewCardProps {
   review: Review
@@ -78,7 +79,7 @@ export function ReviewCard({ review, showActions = false, onEdit, onDelete, onRe
           <div>
             <div className="flex flex-col gap-1">
               <p className="font-semibold text-sm">
-                {author.firstName} {author.lastName}
+                {publicDisplayName(author)}
               </p>
               {rehireBadge && (
                 <span className={`inline-flex w-fit items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-bold ${rehireBadge.className}`}>

@@ -5,7 +5,6 @@ import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useBookmark } from "@/context/bookmark-context";
 import { useRequireAuth } from "@/hooks/useRequireAuth";
-import { redactName } from "@/lib/privacy-utils";
 import { serviceImageFallback, shouldUnoptimizeImage } from "@/lib/service-display";
 import { VerifiedBadge } from "@/components/ui/verified-badge";
 import { cn } from "@/lib/utils";
@@ -23,6 +22,8 @@ interface ServiceCardProps {
   id: string;
   image: string;
   profileImage?: string;
+  // Shown as given: callers apply the public-name rule (see getProviderName),
+  // because only they know whether this is a person or a business.
   name: string;
   handle?: string;
   title: string;
@@ -85,10 +86,8 @@ const ServiceCard: React.FC<ServiceCardProps> = ({
   const router = useRouter();
   const { isBookmarked: isBookmarkedContext, toggleBookmark, isLoading } = useBookmark("services");
   const isServiceBookmarked = isBookmarkedProp !== undefined ? isBookmarkedProp : isBookmarkedContext(id);
-  const { requireAuth, isAuthenticated } = useRequireAuth();
+  const { requireAuth } = useRequireAuth();
 
-  const isGuest = !isAuthenticated;
-  const displayProviderName = isGuest ? redactName(name) : name;
 
   const handleBookmarkClick = (e: React.MouseEvent) => {
     if (isLoading) return;
@@ -160,7 +159,7 @@ const ServiceCard: React.FC<ServiceCardProps> = ({
         <div className="flex items-start justify-between gap-1">
           <div className="flex items-center gap-1 min-w-0">
             <span className="text-[13px] font-bold text-ink truncate">
-              {displayProviderName || t("unknownProvider")}
+              {name || t("unknownProvider")}
             </span>
             {verified && (
               <VerifiedBadge

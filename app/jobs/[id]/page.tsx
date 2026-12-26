@@ -240,7 +240,7 @@ const JobDetailPage = () => {
               <Avatar className="h-16 w-16 border-2 border-white shadow-md ring-1 ring-gray-100">
                 <AvatarImage src={job.employer.profilePicture} className="object-cover" />
                 <AvatarFallback className="bg-brand/5 text-[20px] font-bold text-brand">
-                  {job.employer.firstName[0]}{job.employer.lastName[0]}
+                  {job.employer.firstName?.[0]}{job.employer.lastName?.[0]}
                 </AvatarFallback>
               </Avatar>
               <div>

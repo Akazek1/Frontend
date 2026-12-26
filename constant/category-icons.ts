@@ -39,6 +39,7 @@ export const CATEGORY_ICON_MAP: Record<string, string> = {
   air:      `https://img.icons8.com/ios/48/${C}/air-conditioner.png`,
   appli:    `https://img.icons8.com/ios/48/${C}/fan.png`,
   // Driving
+  transp:   `https://img.icons8.com/ios/48/${C}/bus.png`,
   drive:    `https://img.icons8.com/ios/48/${C}/driver.png`,
   taxi:     `https://img.icons8.com/ios/48/${C}/taxi.png`,
   car:      `https://img.icons8.com/ios/48/${C}/car.png`,
@@ -63,10 +64,16 @@ export const CATEGORY_ICON_MAP: Record<string, string> = {
 
 export const DEFAULT_CATEGORY_ICON = `https://img.icons8.com/ios/48/${C}/wrench.png`;
 
+// Match whole words only. A plain substring test made "Care" match "car" and
+// sent "Home & Household Care" to the car icon. Short keys (3 letters or fewer)
+// must equal a word; longer keys may start a word (so "plumb" matches "plumbing").
 export function getCategoryIcon(title: string): string {
-  const lower = (title || "").toLowerCase();
+  const words = (title || "").toLowerCase().split(/[^a-z]+/).filter(Boolean);
   for (const [key, url] of Object.entries(CATEGORY_ICON_MAP)) {
-    if (lower.includes(key)) return url;
+    const hit = key.length <= 3
+      ? words.includes(key)
+      : words.some((w) => w.startsWith(key));
+    if (hit) return url;
   }
   return DEFAULT_CATEGORY_ICON;
 }

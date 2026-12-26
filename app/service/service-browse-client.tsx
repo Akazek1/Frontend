@@ -110,7 +110,7 @@ const ServiceBrowseClient = () => {
                 Browse verified home &amp; domestic service providers in Kigali &amp; Rwanda
             </h1>
             {/* Header with Back Arrow */}
-            <BackButtonHeader text={grouping || category || t("services")} backHref="/" />
+            <BackButtonHeader text={grouping || (category && category !== "all" ? category : t("allServices"))} backHref="/" />
 
             <div className="rounded-3xl border border-[#DDEDDD] bg-white p-3 shadow-sm">
                 <div className="relative">

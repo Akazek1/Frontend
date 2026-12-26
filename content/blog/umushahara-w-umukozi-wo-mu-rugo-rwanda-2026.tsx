@@ -25,7 +25,7 @@ export const meta: BlogPost["meta"] = {
   ],
   cta: {
     title: "Witeguye guha akazi cyangwa gushaka akazi wizeye?",
-    body: "Iyandikishe ku buntu kuri Huza.app wifatanye n’ingo n’abakozi b’i Kigali bakorera mu mucyo kandi mu mutekano. Menya uko turinda amakuru yawe muri Politiki y’ibanga.",
+    body: "Iyandikishe ku buntu kuri Huza.app wifatanye n’ingo n’abakozi b’i Kigali bakorera mu mucyo kandi mu mutekano. Menya uko turinda amakuru yawe muri Amabwiriza y’Ibanga.",
     button: "Iyandikishe kuri Huza.app →",
   },
   heroImage: "/blog/domestic-worker-pay-rwanda-hero.webp",

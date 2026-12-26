@@ -4,6 +4,7 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
   Briefcase,
   Check,
+  ChevronDown,
   Loader2,
   MapPin,
   Search,
@@ -24,6 +25,7 @@ import {
 import { SectorPicker } from "@/components/ui/sector-picker";
 import {
   getViewerLocation,
+  RWANDA_DISTRICTS,
   saveViewerLocation,
   type ViewerLocation,
 } from "@/constants/rwanda-sectors";
@@ -112,7 +114,16 @@ const AVAILABILITY_OPTIONS = (t: (key: string) => string): Array<{ label: string
 ];
 
 const DISTANCE_OPTIONS = [2, 5, 10, 25];
-const LOCATION_OPTIONS = ["Kicukiro", "Nyarugenge", "Gasabo", "Kigali", "Remera"];
+// Every district in Rwanda. The location filter holds several districts as one
+// comma-separated string, e.g. "Gasabo,Kicukiro".
+const LOCATION_OPTIONS = RWANDA_DISTRICTS.map((d) => d.district);
+const selectedAreas = (value?: string) => (value ? value.split(",").filter(Boolean) : []);
+const toggleArea = (value: string | undefined, area: string) => {
+  const current = selectedAreas(value);
+  const next = current.includes(area) ? current.filter((a) => a !== area) : [...current, area];
+  return next.length ? next.join(",") : undefined;
+};
+const formatAreas = (value?: string) => selectedAreas(value).join(", ");
 const buildSearchCacheKey = (type: "jobs" | "services", query: string, filters: object) => {
   const normalizedFilters = Object.entries(filters)
     .filter(([, value]) => value !== undefined && value !== "")
@@ -466,13 +477,27 @@ const SearchResults = ({ query, onQueryChange, mode = "employer", filterTrigger 
     }, 180);
   };
 
+  // Closing the sheet without filters or search text should also leave the
+  // search panel, otherwise the popular-searches panel stays open behind it.
+  const leaveIfEmpty = (draft: object) => {
+    const hasDraft = Object.values(draft).some((v) => v !== undefined && v !== "");
+    if (!hasDraft && !query.trim()) onExitPanel?.();
+  };
+
   const applyFilters = () => {
     if (mode === "provider") {
       setJobFilters(draftJobFilters);
+      leaveIfEmpty(draftJobFilters);
     } else {
       setFilters(draftFilters);
+      leaveIfEmpty(draftFilters);
     }
     setIsFilterOpen(false);
+  };
+
+  const dismissFilterSheet = () => {
+    setIsFilterOpen(false);
+    leaveIfEmpty(mode === "provider" ? jobFilters : filters);
   };
 
   const clearFilters = () => {
@@ -574,12 +599,18 @@ const SearchResults = ({ query, onQueryChange, mode = "employer", filterTrigger 
     }
   };
 
+  // Removing the last chip with no search text should also leave the search
+  // panel, otherwise the popular-searches panel stays on screen.
   const removeServiceFilter = (key: keyof SearchFilters) => {
-    setFilters((current) => ({ ...current, [key]: undefined }));
+    const rest = { ...filters, [key]: undefined };
+    setFilters(rest);
+    leaveIfEmpty(rest);
   };
 
   const removeJobFilter = (key: keyof JobFilters) => {
-    setJobFilters((current) => ({ ...current, [key]: undefined }));
+    const rest = { ...jobFilters, [key]: undefined };
+    setJobFilters(rest);
+    leaveIfEmpty(rest);
   };
 
   const serviceFilterLabels = [
@@ -593,7 +624,7 @@ const SearchResults = ({ query, onQueryChange, mode = "employer", filterTrigger 
       label: AVAILABILITY_OPTIONS(t).find((option) => option.value === filters.availability)?.label,
       onRemove: () => removeServiceFilter("availability"),
     },
-    filters.location && { key: "location" as const, label: filters.location, onRemove: () => removeServiceFilter("location") },
+    filters.location && { key: "location" as const, label: formatAreas(filters.location), onRemove: () => removeServiceFilter("location") },
     filters.distanceKm && { key: "distanceKm" as const, label: t("kmSuffix", { km: filters.distanceKm }), onRemove: () => removeServiceFilter("distanceKm") },
     filters.minPrice && { key: "minPrice" as const, label: t("fromAmountRwf", { amount: filters.minPrice.toLocaleString() }), onRemove: () => removeServiceFilter("minPrice") },
     filters.maxPrice && { key: "maxPrice" as const, label: t("upToAmountRwf", { amount: filters.maxPrice.toLocaleString() }), onRemove: () => removeServiceFilter("maxPrice") },
@@ -602,7 +633,7 @@ const SearchResults = ({ query, onQueryChange, mode = "employer", filterTrigger 
   const jobFilterLabels = [
     jobFilters.minBudget && { key: "minBudget", label: t("fromAmountRwf", { amount: jobFilters.minBudget.toLocaleString() }), onRemove: () => removeJobFilter("minBudget") },
     jobFilters.maxBudget && { key: "maxBudget", label: t("upToAmountRwf", { amount: jobFilters.maxBudget.toLocaleString() }), onRemove: () => removeJobFilter("maxBudget") },
-    jobFilters.location && { key: "location", label: jobFilters.location, onRemove: () => removeJobFilter("location") },
+    jobFilters.location && { key: "location", label: formatAreas(jobFilters.location), onRemove: () => removeJobFilter("location") },
   ].filter(Boolean) as Array<{ key: string; label: string; onRemove: () => void }>;
 
   const activeFilterLabels = mode === "provider" ? jobFilterLabels : serviceFilterLabels;
@@ -862,12 +893,12 @@ const SearchResults = ({ query, onQueryChange, mode = "employer", filterTrigger 
 
       {isFilterOpen && (
         <>
-          <SheetOverlay zIndexClassName="z-[80]" onClick={() => setIsFilterOpen(false)} aria-hidden="true" />
-          <SheetPanel zIndexClassName="z-[81]" className="max-w-md sm:rounded-3xl" onClose={() => setIsFilterOpen(false)}>
+          <SheetOverlay zIndexClassName="z-[80]" onClick={dismissFilterSheet} aria-hidden="true" />
+          <SheetPanel zIndexClassName="z-[81]" className="max-w-md sm:rounded-3xl" onClose={dismissFilterSheet}>
             <SheetHeader
               title={t("filters")}
               subtitle={mode === "provider" ? t("narrowDownJobResults") : t("chooseWhatAppearsInCards")}
-              onClose={() => setIsFilterOpen(false)}
+              onClose={dismissFilterSheet}
             />
 
             <SheetBody className="max-h-[70vh] space-y-5">
@@ -888,21 +919,11 @@ const SearchResults = ({ query, onQueryChange, mode = "employer", filterTrigger 
                     </div>
                   </FilterGroup>
 
-                  <FilterGroup title={t("area")}>
-                    <div className="grid grid-cols-2 gap-2">
-                      {LOCATION_OPTIONS.map((location) => (
-                        <OptionButton
-                          key={location}
-                          label={location}
-                          selected={draftJobFilters.location === location}
-                          onClick={() => setDraftJobFilters((c) => ({
-                            ...c,
-                            location: c.location === location ? undefined : location,
-                          }))}
-                        />
-                      ))}
-                    </div>
-                  </FilterGroup>
+                  <AreaPicker
+                    title={t("area")}
+                    value={draftJobFilters.location}
+                    onToggle={(area) => setDraftJobFilters((c) => ({ ...c, location: toggleArea(c.location, area) }))}
+                  />
                 </>
               ) : (
                 <>
@@ -922,21 +943,11 @@ const SearchResults = ({ query, onQueryChange, mode = "employer", filterTrigger 
                     />
                   </FilterGroup>
 
-                  <FilterGroup title={t("area")}>
-                    <div className="grid grid-cols-2 gap-2">
-                      {LOCATION_OPTIONS.map((location) => (
-                        <OptionButton
-                          key={location}
-                          label={location}
-                          selected={draftFilters.location === location}
-                          onClick={() => setDraftFilters((c) => ({
-                            ...c,
-                            location: c.location === location ? undefined : location,
-                          }))}
-                        />
-                      ))}
-                    </div>
-                  </FilterGroup>
+                  <AreaPicker
+                    title={t("area")}
+                    value={draftFilters.location}
+                    onToggle={(area) => setDraftFilters((c) => ({ ...c, location: toggleArea(c.location, area) }))}
+                  />
 
                   <FilterGroup title={t("distance")}>
                     <div className="grid grid-cols-4 gap-2">
@@ -992,6 +1003,52 @@ const SearchResults = ({ query, onQueryChange, mode = "employer", filterTrigger 
             </SheetFooter>
           </SheetPanel>
         </>
+      )}
+    </div>
+  );
+};
+
+// Collapsible multi-select for districts. Closed by default so the long list
+// does not take the whole sheet; the header shows how many are picked.
+const AreaPicker = ({
+  title,
+  value,
+  onToggle,
+}: {
+  title: string;
+  value?: string;
+  onToggle: (area: string) => void;
+}) => {
+  const [open, setOpen] = useState(false);
+  const count = selectedAreas(value).length;
+  return (
+    <div className="space-y-2">
+      <button
+        type="button"
+        onClick={() => setOpen((o) => !o)}
+        aria-expanded={open}
+        className="flex w-full items-center justify-between rounded-2xl border border-gray-200 bg-white px-3 py-2.5 text-left"
+      >
+        <span className="text-[13px] font-bold text-ink">
+          {title}
+          {count > 0 && <span className="ml-2 text-brand">({count})</span>}
+        </span>
+        <ChevronDown className={`h-4 w-4 text-ink-muted transition-transform ${open ? "rotate-180" : ""}`} />
+      </button>
+      {count > 0 && !open && (
+        <p className="px-1 text-[12px] text-ink-muted">{formatAreas(value)}</p>
+      )}
+      {open && (
+        <div className="grid grid-cols-2 gap-2">
+          {LOCATION_OPTIONS.map((area) => (
+            <OptionButton
+              key={area}
+              label={area}
+              selected={selectedAreas(value).includes(area)}
+              onClick={() => onToggle(area)}
+            />
+          ))}
+        </div>
       )}
     </div>
   );

@@ -63,11 +63,13 @@ import {
   WORK_TIME_OPTIONS,
 } from "@/constant/profile-options";
 import { SectorPicker } from "@/components/ui/sector-picker";
+import { PublicNameCard } from "@/components/privacy/public-name-card";
 import { findSector, type ViewerLocation } from "@/constants/rwanda-sectors";
 
 type ProfileForm = {
   firstName: string;
   lastName: string;
+  publicFullName: boolean;
   username: string;
   email: string;
   dateOfBirth: string;
@@ -140,7 +142,7 @@ const fullName = (form: ProfileForm, fallback: string) =>
 const getSectionFields = (section: EditSection): (keyof ProfileForm)[] => {
   switch (section) {
     case "identity":
-      return ["firstName", "lastName", "username", "email", "dateOfBirth", "gender"];
+      return ["firstName", "lastName", "publicFullName", "username", "email", "dateOfBirth", "gender"];
     case "location":
       return ["city", "district", "sector", "cell"];
     case "languages":
@@ -222,6 +224,7 @@ export default function EditProfile({ idEditable = true }: { idEditable?: boolea
   const initialForm: ProfileForm = {
     firstName: user?.firstName || "",
     lastName: user?.lastName || "",
+    publicFullName: user?.publicFullName === true,
     username: user?.username || "",
     email: user?.email || "",
     dateOfBirth: toDateInput(user?.dateOfBirth),
@@ -309,6 +312,7 @@ export default function EditProfile({ idEditable = true }: { idEditable?: boolea
         const nextForm: ProfileForm = {
           firstName: data.firstName || "",
           lastName: data.lastName || "",
+          publicFullName: data.publicFullName === true,
           username: data.username || "",
           email: data.email || "",
           dateOfBirth: toDateInput(data.dateOfBirth),
@@ -496,6 +500,7 @@ export default function EditProfile({ idEditable = true }: { idEditable?: boolea
                 ...(form.email.trim() ? { email: form.email.trim() } : {}),
                 ...(form.gender ? { gender: form.gender } : {}),
                 ...(form.dateOfBirth ? { dateOfBirth: new Date(form.dateOfBirth).toISOString() } : {}),
+                publicFullName: form.publicFullName,
               }
             : activeSection === "languages"
               ? { languages: form.languages }
@@ -529,6 +534,7 @@ export default function EditProfile({ idEditable = true }: { idEditable?: boolea
           phoneNumber: updated.phoneNumber as string,
           firstName: updated.firstName as string,
           lastName: updated.lastName as string,
+          publicFullName: updated.publicFullName === true,
           email: updated.email as string,
           gender: updated.gender as string,
           dateOfBirth: updated.dateOfBirth as string,
@@ -757,6 +763,9 @@ export default function EditProfile({ idEditable = true }: { idEditable?: boolea
                 <Input value={form.lastName} disabled={!canEdit} onChange={(event) => setField("lastName", event.target.value)} className={inputClass} placeholder={t("lastName")} />
               </Field>
             </div>
+            {form.lastName.trim() !== "" && <div className="mt-3">
+              <PublicNameCard firstName={form.firstName} lastName={form.lastName} checked={form.publicFullName} onChange={(checked) => setField("publicFullName", checked)} disabled={!canEdit} />
+            </div>}
 
             <Field label={t("username")} error={errors.username} hint={profileUrl ? t("profileLink", { url: profileUrl }) : undefined}>
               <div className="relative">

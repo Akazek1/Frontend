@@ -52,6 +52,7 @@ export default function LanguageSwitcher({ className = "" }: LanguageSwitcherPro
   // The admin list uses uppercase codes, so compare case-insensitively.
   const locale = useLocale();
   const [pending, setPending] = useState(false);
+  const [open, setOpen] = useState(false);
 
   // `pending` disables the options while router.refresh() re-renders server
   // components with the new locale — it must clear once that lands, or every
@@ -73,22 +74,26 @@ export default function LanguageSwitcher({ className = "" }: LanguageSwitcherPro
 
   const choose = (code: string) => {
     const next = code.toLowerCase();
-    if (next === locale) return;
+    if (next === locale) {
+      setOpen(false);
+      return;
+    }
     // Sets the device cookie and (if signed in) silently syncs to the account,
     // so the choice follows the user and localizes OTP/push server-side.
     persistLanguage(next);
     setPending(true);
+    setOpen(false);
     // Re-render server components with the new locale, then refetch RSC payload.
     router.refresh();
   };
 
   return (
-    <Popover>
+    <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
         <button
           type="button"
           aria-label={t("ariaLabel")}
-          className={`flex items-center gap-1 bg-white/70 border border-gray-200 rounded-full px-2.5 py-1.5 shadow-sm ${className}`}
+          className={`flex items-center gap-1 bg-white border border-gray-200 rounded-full px-2.5 py-1.5 shadow-sm ${className}`}
         >
           <Globe className="w-3.5 h-3.5 text-brand" />
           <span className="text-[12px] font-semibold text-ink">{selected}</span>
@@ -120,9 +125,6 @@ export default function LanguageSwitcher({ className = "" }: LanguageSwitcherPro
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="block text-[13px] font-semibold text-ink">{language.name}</span>
-                    {(language.hint || language.nativeName) && (
-                      <span className="block text-[11px] text-ink-subtle">{language.hint || language.nativeName}</span>
-                    )}
                   </span>
                   {active && <Check className="h-4 w-4 text-brand" />}
                 </button>

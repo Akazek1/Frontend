@@ -343,7 +343,7 @@ export const marketingRw: MarketingDict = {
         links: [
           { label: "Blog", href: "/rw/blog" },
           { label: "Kwizerana n'umutekano", href: A.trust },
-          { label: "Politiki y'ibanga", href: "/privacy" },
+          { label: "Amabwiriza y'Ibanga", href: "/privacy" },
           { label: "Amabwiriza y'imikoreshereze", href: "/terms" },
         ],
       },

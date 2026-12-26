@@ -2,6 +2,7 @@ import APP_CONFIG from "@/constant/app.config";
 import { Provider, Service } from "@/types";
 import { formatPrice } from "@/lib/utils";
 import { formatAddressLocation } from "@/lib/location-display";
+import { publicDisplayName } from "@/lib/privacy-utils";
 import { isEmployer } from "./roles";
 
 export function getOptimizedCloudinaryUrl(src?: string | null, width = 640) {
@@ -30,7 +31,8 @@ function formatProviderLocation(provider: ServiceProvider, serviceAreas: string[
 }
 
 export function getProviderName(provider: ServiceProvider) {
-  return `${provider?.firstName || "Unknown"} ${provider?.lastName || "Provider"}`.trim();
+  if (!provider?.firstName && !provider?.lastName) return "Unknown Provider";
+  return publicDisplayName(provider);
 }
 
 /**
@@ -131,7 +133,7 @@ export function mapServiceToProviderCard(service: Service, locale?: string): Pro
     image: getOptimizedCloudinaryUrl(getServiceCardImage(service), 640),
     name: isCompanyCard
       ? company?.name || "Company"
-      : `${provider?.firstName ?? "Unknown"} ${provider?.lastName ?? "Provider"}`.trim(),
+      : getProviderName(provider),
     // Company cards don't link to an individual profile.
     handle: isCompanyCard ? undefined : getProviderHandle(provider),
     title: getServiceDisplayName(service, locale),
