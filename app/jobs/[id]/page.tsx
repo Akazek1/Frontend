@@ -4,6 +4,7 @@ import React, { useState, useEffect } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useAuth } from "@/hooks/useAuth";
+import { publicDisplayName } from "@/lib/privacy-utils";
 import { useRequireAuth } from "@/hooks/useRequireAuth";
 import jobsService, { Job, JobApplication } from "@/services/jobs-service";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -245,7 +246,7 @@ const JobDetailPage = () => {
               </Avatar>
               <div>
                 <div className="flex items-center gap-1.5">
-                  <p className="text-[16px] font-black text-ink">{job.employer.firstName} {job.employer.lastName}</p>
+                  <p className="text-[16px] font-black text-ink">{publicDisplayName(job.employer)}</p>
                   {job.employer.isVerified && <CheckCircle2 className="w-4 h-4 text-blue-500 fill-blue-50" />}
                 </div>
                 <p className="text-[12px] text-gray-400 font-medium">{t("memberSinceYear", { year: new Date(job.createdAt).getFullYear() })}</p>
