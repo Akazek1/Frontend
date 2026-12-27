@@ -50,6 +50,32 @@ export function hasTokenCookie(): boolean {
   return document.cookie.split("; ").some((c) => c.startsWith("token=") && c.length > "token=".length);
 }
 
+// Set from the moment someone signs out until the server has ended the session.
+// It holds the old token only so that sign-out can be finished (or retried after
+// a reload); getAuthToken() never reads it, so it can't sign anyone in.
+const PENDING_SIGN_OUT_KEY = "pendingSignOut";
+
+/** Signs this device out immediately, without waiting for the network. */
+export function endLocalSession(): void {
+  if (typeof window === "undefined") return;
+  const token = getAuthToken();
+  for (const key of ["token", "signupToken", "user", "persist:root"]) {
+    localStorage.removeItem(key);
+  }
+  document.cookie = "token=; path=/; max-age=0";
+  document.cookie = "profileComplete=; path=/; max-age=0";
+  if (token) localStorage.setItem(PENDING_SIGN_OUT_KEY, token);
+}
+
+export function getPendingSignOut(): string | null {
+  if (typeof window === "undefined") return null;
+  return localStorage.getItem(PENDING_SIGN_OUT_KEY);
+}
+
+export function clearPendingSignOut(): void {
+  localStorage.removeItem(PENDING_SIGN_OUT_KEY);
+}
+
 // The short-lived token issued after OTP verification for a brand-new user,
 // before their account exists. Stored separately from the session `token` so it
 // can never be mistaken for an authenticated session (by middleware, the axios

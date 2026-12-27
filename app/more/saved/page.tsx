@@ -10,7 +10,8 @@ import ServiceCard from "@/components/service-card";
 import { Service } from "@/types";
 import { useBookmark } from "@/context/bookmark-context";
 import { formatPrice } from "@/lib/utils";
-import { getBookingType, getProviderHandle, getServiceCardImage, getServiceDetailPath, getServiceDisplayName } from "@/lib/service-display";
+import { getViewerLocation } from "@/lib/viewer-location";
+import { formatDistance, getProviderHandle, getServiceCardImage, getServiceDetailPath, getServiceDisplayName, getServiceHirePath } from "@/lib/service-display";
 import { isEmployer } from "@/lib/roles";
 import { publicDisplayName } from "@/lib/privacy-utils";
 import { Bookmark, Search } from "lucide-react";
@@ -35,12 +36,19 @@ const BookmarksPage = () => {
     const queryClient = useQueryClient();
     const { toggleBookmark, isBookmarked } = useBookmark("services"); // Use the bookmark context
 
+    // The location chosen in search; without one the account's address is used.
+    const loc = getViewerLocation();
+    const queryKey = [...BOOKMARKS_KEY, loc?.lat, loc?.lng];
+
     // Cached: returning to this page renders saved cards instantly, no spinner.
     const { data: bookmarkedServices = [], isLoading } = useQuery({
-        queryKey: BOOKMARKS_KEY,
+        queryKey,
         enabled: isAuthenticated,
         queryFn: async () => {
-            const response = await api.get("/bookmarks/services", { withCredentials: true });
+            const response = await api.get("/bookmarks/services", {
+                withCredentials: true,
+                params: loc ? { viewerLat: loc.lat, viewerLng: loc.lng } : undefined,
+            });
             const bookmarks: BookmarksResponse[] = Array.isArray(response.data.data)
                 ? response.data.data
                 : [];
@@ -52,7 +60,7 @@ const BookmarksPage = () => {
         if (isBookmarked(serviceId)) {
             await toggleBookmark(serviceId); // Use context to remove bookmark
             // Optimistically drop it from the cached list.
-            queryClient.setQueryData<Service[]>(BOOKMARKS_KEY, (prev) =>
+            queryClient.setQueryData<Service[]>(queryKey, (prev) =>
                 (prev ?? []).filter((service) => service.id !== serviceId),
             );
         }
@@ -76,17 +84,17 @@ const BookmarksPage = () => {
                             name={service?.provider?.firstName ? publicDisplayName(service.provider) : `${t("unknownFirstName")} ${t("unknownLastName")}`}
                             handle={getProviderHandle(service.provider)}
                             title={getServiceDisplayName(service, locale)}
-                            experience={t("yearsExperience")}
+                            experience={service.description || ""}
                             languages={Array.isArray(service?.worker?.languages) ? service.worker.languages.join(", ") : t("notAvailable")}
                             location={Array.isArray(service?.serviceAreas) ? service.serviceAreas.join(", ") : service?.serviceAreas || t("notAvailable")}
                             price={formatPrice(service?.priceMin, service?.priceMax, service?.priceType, locale)}
                             rating={service?.reviews?.averageRating || 0}
                             reviews={service?.reviews?.totalReviews || 0}
-                            distance={t("distancePlaceholder")}
+                            distance={formatDistance(service.distanceKm)}
                             available={true}
                             verified={isEmployer(service?.provider?.roles)}
                             onClick={() => router.push(getServiceDetailPath(service))}
-                            onHireClick={() => router.push(`/book/${getBookingType(service)}/${service.id}`)}
+                            onHireClick={() => router.push(getServiceHirePath(service))}
                             onRemoveBookmark={() => handleRemoveBookmark(service.id)}
                             isBookmarked={isBookmarked(service.id)} // Pass bookmark status
                         />

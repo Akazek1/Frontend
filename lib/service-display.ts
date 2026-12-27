@@ -16,7 +16,7 @@ export function getOptimizedCloudinaryUrl(src?: string | null, width = 640) {
   );
 }
 
-function formatDistance(km?: number | null): string {
+export function formatDistance(km?: number | null): string {
   if (km == null) return "";
   if (km < 1) return "< 1 km";
   if (km < 10) return `~${km.toFixed(1)} km`;
@@ -188,6 +188,11 @@ export function getServiceDetailPath(service?: Partial<Service> | null) {
       ? getCompanySlug(service.company)
       : getProviderHandle(service?.provider).replace(/^@/, "");
   return `/${handle}/services/${service?.id || ""}`;
+}
+
+/** The service's page with its hire form already open ("Request to Hire", "Hire again"). */
+export function getServiceHirePath(service?: Partial<Service> | null) {
+  return `${getServiceDetailPath(service)}?hire=1`;
 }
 
 export function shouldUnoptimizeImage(src?: string) {

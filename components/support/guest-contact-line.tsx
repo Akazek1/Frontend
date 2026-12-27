@@ -1,23 +1,15 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { useQuery } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 import { Copy, MessageCircle, Phone } from "lucide-react";
 import toast from "react-hot-toast";
-import api from "@/lib/axios";
 import { useAuth } from "@/hooks/useAuth";
+import { useSupportPhone } from "@/hooks/useSupportPhone";
+import { formatPhone, whatsappUrl } from "@/lib/support-phone";
 import { cn } from "@/lib/utils";
 
-/** Used until the admin-set number loads (and if that request fails). */
-const FALLBACK_PHONE = "+250789737838";
 const LONG_PRESS_MS = 500;
-
-/** "+250789737838" → "+250 789 737 838" (other lengths are shown as stored). */
-function formatPhone(phone: string) {
-  const m = phone.match(/^\+(\d{3})(\d{3})(\d{3})(\d{3})$/);
-  return m ? `+${m[1]} ${m[2]} ${m[3]} ${m[4]}` : phone;
-}
 
 /**
  * "Trouble signing in? Call or WhatsApp us on …" — for GUESTS only: it exists
@@ -33,20 +25,15 @@ export function GuestContactLine({ className }: { className?: string }) {
   const pressTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const longPressed = useRef(false);
 
-  const { data } = useQuery({
-    queryKey: ["support-contact"],
-    queryFn: async () => {
-      const res = await api.get("/support/contact");
-      return ((res.data?.data ?? res.data) as { phone: string }).phone;
-    },
-    enabled: !isAuthenticated,
-    staleTime: 60 * 60 * 1000,
-    retry: false,
-  });
+  const { phone: supportPhone, isLoading: phoneLoading } = useSupportPhone({ enabled: !isAuthenticated });
 
   if (isAuthenticated) return null;
+  // No number set (or it can't be loaded): show nothing at all.
+  if (!supportPhone && !phoneLoading) return null;
 
-  const phone = data || FALLBACK_PHONE;
+  // While the number loads, the line keeps its space so nothing below it jumps.
+  // The placeholder is only there for its width; it is never a real number.
+  const phone = supportPhone ?? "+250 7__ ___ ___";
 
   const copy = async () => {
     try {
@@ -73,7 +60,7 @@ export function GuestContactLine({ className }: { className?: string }) {
     "inline-flex items-center gap-1.5 rounded-full border border-brand/25 bg-white px-3 py-1.5 text-[12px] font-semibold text-brand transition-colors hover:bg-brand/5";
 
   return (
-    <div className={cn("text-center text-[13px] leading-5 text-gray-500", className)}>
+    <div className={cn("text-center text-[13px] leading-5 text-gray-500", !supportPhone && "invisible", className)}>
       <p>
         {t("prompt")}{" "}
         <button
@@ -101,7 +88,7 @@ export function GuestContactLine({ className }: { className?: string }) {
             {t("call")}
           </a>
           <a
-            href={`https://wa.me/${phone.replace(/\D/g, "")}`}
+            href={whatsappUrl(phone)}
             target="_blank"
             rel="noopener noreferrer"
             className={actionClass}

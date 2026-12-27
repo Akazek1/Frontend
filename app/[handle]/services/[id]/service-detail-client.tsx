@@ -126,6 +126,8 @@ export function ServiceDetailClient() {
     const [bookmarked, setBookmarked] = useState(false);
     const [submitting, setSubmitting] = useState(false);
     const [hasRequested, setHasRequested] = useState(false);
+    // True once we know whether the viewer already has a request or a job here.
+    const [bookingsChecked, setBookingsChecked] = useState(false);
     // Booking id of a completed-but-unreviewed job with this provider, if any.
     const [reviewBookingId, setReviewBookingId] = useState<string | null>(null);
     const [reviewOpen, setReviewOpen] = useState(false);
@@ -203,6 +205,8 @@ export function ServiceDetailClient() {
                 setReviewBookingId(unreviewed?.id ?? null);
             } catch {
                 // silent
+            } finally {
+                setBookingsChecked(true);
             }
         };
         fetchExisting();
@@ -345,6 +349,23 @@ export function ServiceDetailClient() {
         }
         setIsHireModalOpen(true);
     };
+
+    // Deep-link from "Request to Hire" on a list card or "Hire again" on a past
+    // job: do what this page's own main button would do, then drop the flag so
+    // closing the form doesn't re-open it.
+    useEffect(() => {
+        if (!service || !bookingsChecked) return;
+        if (searchParams.get("hire") !== "1") return;
+        if (agencyBacking && !isOwnService) {
+            if (!isAwaitingAgency) requireAuth(() => setIsInquiryOpen(true), "hire");
+        } else if (needsReview) {
+            requireAuth(() => setReviewOpen(true), "review");
+        } else {
+            requireAuth(openHireModal, "hire");
+        }
+        router.replace(`/${params.handle}/services/${serviceId}`, { scroll: false });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [service, bookingsChecked, searchParams]);
 
     const handleInquirySubmit = async () => {
         if (!agencyBacking || inquirySubmitting) return;

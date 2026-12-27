@@ -49,7 +49,6 @@ export const APP_CONFIG = {
   // Contact & Support
   contact: {
     email: "support@huza.app",
-    phone: "+250785567821",
     website: "https://huza.app", // canonical marketing host (www.huza.app 301s here)
   },
 

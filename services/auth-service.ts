@@ -1,6 +1,12 @@
+import type { AxiosError } from "axios";
 import api from "@/lib/axios";
 import toast from "react-hot-toast";
-import { getAuthToken } from "@/lib/auth-utils";
+import {
+  clearPendingSignOut,
+  endLocalSession,
+  getAuthToken,
+  getPendingSignOut,
+} from "@/lib/auth-utils";
 import { unregisterFcmToken } from "@/services/fcm-token-service";
 import { clearPersistedQueryCache } from "@/lib/query-persistence";
 import { clearAppQueryClient } from "@/lib/query-client";
@@ -82,6 +88,50 @@ export interface AuthResponse {
 }
 
 // Auth service functions
+// Don't let a slow push service hold up ending the session.
+const PUSH_CLEANUP_LIMIT_MS = 8000;
+
+let finishing: Promise<void> | null = null;
+
+/**
+ * Tells the server about a sign-out this device has already done: stops push for
+ * this phone, then ends the session (a refresh cookie the browser can't clear
+ * would otherwise keep it alive). Runs after logout, and again when the app
+ * opens or comes back online if it didn't get through.
+ *
+ * Await it before signing anyone in: the server ends ALL of the account's
+ * sessions, so a late sign-out would also end one that has just started.
+ */
+export function finishSignOut(): Promise<void> {
+  if (finishing) return finishing;
+  const token = getPendingSignOut();
+  if (!token) return Promise.resolve();
+  if (getAuthToken()) {
+    // Someone has signed in since; finishing now would sign them out.
+    clearPendingSignOut();
+    return Promise.resolve();
+  }
+
+  finishing = (async () => {
+    const headers = { Authorization: `Bearer ${token}` };
+    await Promise.race([
+      unregisterFcmToken(headers).catch(() => undefined),
+      new Promise((resolve) => setTimeout(resolve, PUSH_CLEANUP_LIMIT_MS)),
+    ]);
+    try {
+      await api.post("/auth/logout", {}, { headers, skipAuthRedirect: true });
+    } catch (error) {
+      // 401: the server had already ended this session. Anything else (offline,
+      // timeout, server error) stays pending and is tried again.
+      if ((error as AxiosError)?.response?.status !== 401) return;
+    }
+    clearPendingSignOut();
+  })().finally(() => {
+    finishing = null;
+  });
+  return finishing;
+}
+
 const authService = {
   // Send OTP to phone number
   sendOtp: async (
@@ -111,6 +161,7 @@ const authService = {
   // (which knows whether to use 30-min expiry for signup tokens or 1-day for real sessions)
   verifyOtp: async (data: VerifyOtpRequest): Promise<AuthResponse["data"]> => {
     try {
+      await finishSignOut();
       const response = await api.post<AuthResponse>("/auth/verify-otp", data);
       return response.data.data;
     } catch (error) {
@@ -119,36 +170,22 @@ const authService = {
     }
   },
 
-  // Logout user
+  // Sign this device out. Everything on the phone goes first, so a slow server,
+  // a reload or a closed app can't leave the person signed in; the server is
+  // told in the background (see finishSignOut).
   logout: async (): Promise<void> => {
-    try {
-      await unregisterFcmToken();
-    } catch {
-      // ignore — proceed to clear the session regardless
-    }
-
+    endLocalSession();
     try {
       // Purge persisted (on-disk) cache AND the in-memory query client, so a
       // shared device doesn't leak the previous user's cached data after logout.
-      await clearPersistedQueryCache();
-      clearAppQueryClient();
       // Same reason for the service-worker caches: cached pages and API
       // responses would otherwise remain readable offline after logout.
-      await clearSensitiveSwCaches();
+      clearAppQueryClient();
+      await Promise.all([clearPersistedQueryCache(), clearSensitiveSwCaches()]);
     } catch {
-      // ignore — proceed to clear the session regardless
+      // ignore — the session itself is already gone
     }
-
-    // Revoke the refresh token server-side first — it lives in an HttpOnly
-    // cookie the browser can't clear, so without this the 90-day session would
-    // survive "logout". Best-effort: still clear local state if the call fails.
-    try {
-      await api.post("/auth/logout", {}, { skipAuthRedirect: true });
-    } catch {
-      // ignore — proceed to clear local state regardless
-    }
-    localStorage.removeItem("token");
-    document.cookie = "token=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT";
+    void finishSignOut();
   },
 
   // Get current user

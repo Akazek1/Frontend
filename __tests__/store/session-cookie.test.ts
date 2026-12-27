@@ -48,8 +48,9 @@ describe("restoring the route cookie", () => {
     signOut.mockReturnValue(new Promise<void>((r) => (finishSignOut = r)));
     fetchUser.mockResolvedValue(user);
 
+    const checking = store.dispatch(getCurrentUser());
     const leaving = store.dispatch(logout());
-    await store.dispatch(getCurrentUser());
+    await checking;
     finishSignOut();
     await leaving;
 

@@ -9,6 +9,8 @@ import { useRouter } from "next/navigation";
 import { useSelector } from "react-redux";
 import type { RootState } from "@/store";
 import { openSupportThread } from "@/lib/conversations";
+import { useSupportPhone } from "@/hooks/useSupportPhone";
+import { formatPhone, whatsappUrl } from "@/lib/support-phone";
 import {
   AppButton,
   AppSectionHeader,
@@ -27,6 +29,8 @@ const HelpAndSupport = () => {
   const router = useRouter();
   const isSignedIn = useSelector((state: RootState) => Boolean(state.auth.token));
   const [openingChat, setOpeningChat] = useState(false);
+  const { phone: supportPhone, isLoading: phoneLoading } = useSupportPhone();
+  const showSupport = Boolean(supportPhone) || phoneLoading;
 
   // In-app chat with the Huza team: one permanent thread per account.
   const openSupportChat = async () => {
@@ -75,27 +79,34 @@ const HelpAndSupport = () => {
           </div>
         </div>
 
+        {showSupport && (
         <div className="space-y-2 border-t border-[#EDF1EC] pt-4">
           <p className="flex items-center gap-2 text-sm font-semibold text-gray-700">
             <Phone className="h-4 w-4 text-brand" />
             {t("phoneSupport")}
           </p>
-          <a
-            href="tel:+250785567821"
-            className="text-brand font-semibold hover:underline"
-          >
-            +250 785 567 821
-          </a>
+          {supportPhone ? (
+            <a
+              href={`tel:${supportPhone}`}
+              className="text-brand font-semibold hover:underline"
+            >
+              {formatPhone(supportPhone)}
+            </a>
+          ) : (
+            <span className="block h-6 w-36 animate-pulse rounded bg-gray-100" />
+          )}
           <p className="text-xs text-gray-500">{t("phoneAvailability")}</p>
         </div>
+        )}
 
+        {showSupport && (
         <div className="space-y-2 border-t border-[#EDF1EC] pt-4">
           <p className="flex items-center gap-2 text-sm font-semibold text-gray-700">
             <Send className="h-4 w-4 text-brand" />
             {t("whatsappSupport")}
           </p>
           <a
-            href="https://wa.me/250785567821"
+            href={supportPhone ? whatsappUrl(supportPhone) : undefined}
             target="_blank"
             rel="noopener noreferrer"
             className="text-brand font-semibold hover:underline inline-flex items-center gap-1"
@@ -104,6 +115,7 @@ const HelpAndSupport = () => {
           </a>
           <p className="text-xs text-gray-500">{t("whatsappResponseTime")}</p>
         </div>
+        )}
       </Card>
 
       {/* FAQ Section */}

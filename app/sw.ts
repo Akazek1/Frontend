@@ -5,6 +5,7 @@ import type { PrecacheEntry } from "serwist";
 import { defaultCache } from "@serwist/next/worker";
 import { firebaseConfig } from "@/lib/firebase-config";
 import { buildNotificationTargetUrl } from "@/lib/notification-routing";
+import { renewPushToken } from "@/lib/push-token";
 
 declare const self: ServiceWorkerGlobalScope & {
   __SW_MANIFEST: (PrecacheEntry | string)[];
@@ -17,6 +18,10 @@ declare const self: ServiceWorkerGlobalScope & {
           data?: Record<string, string>;
         }) => void,
       ) => void;
+      getToken: (options: {
+        vapidKey: string;
+        serviceWorkerRegistration: ServiceWorkerRegistration;
+      }) => Promise<string>;
     };
   };
 };
@@ -84,6 +89,24 @@ try {
   );
 
   self.firebase?.initializeApp(firebaseConfig);
+
+  // The browser can replace this phone's push address while the app is closed.
+  // Firebase's own handler renews the token at most on Google's side (or just
+  // deletes it), and our backend would keep pushing to the dead one until the
+  // app is opened. Registered BEFORE messaging() so it runs instead of theirs.
+  const vapidKey = process.env.NEXT_PUBLIC_FIREBASE_VAPID_KEY;
+  self.addEventListener("pushsubscriptionchange", (event) => {
+    // Notifications were blocked: let Firebase clean up its token as usual.
+    if (!messaging || !vapidKey || Notification.permission !== "granted") return;
+    event.stopImmediatePropagation();
+    event.waitUntil(
+      renewPushToken(
+        () => messaging.getToken({ vapidKey, serviceWorkerRegistration: self.registration }),
+        API_BASE,
+      ),
+    );
+  });
+
   const messaging = self.firebase?.messaging();
 
   messaging?.onBackgroundMessage((payload) => {

@@ -3,6 +3,7 @@
 import { deleteToken, getToken } from "firebase/messaging";
 import api from "@/lib/axios";
 import { getMessagingInstance } from "@/lib/firebase";
+import { forgetPushToken, savePushToken } from "@/lib/push-token";
 import { getAppServiceWorkerRegistration } from "@/lib/service-worker-registration";
 
 // Per-device push opt-out, set by the "Notifications on this device" toggle in
@@ -51,13 +52,18 @@ export async function registerFcmToken() {
       pwaMode,
       userAgent: navigator.userAgent,
     });
+    // Lets the service worker renew this token while the app is closed.
+    await savePushToken(token).catch(() => undefined);
   }
 
   return token;
 }
 
-export async function unregisterFcmToken() {
+// `headers` carries the old session during sign-out, when it is no longer stored.
+export async function unregisterFcmToken(headers?: { Authorization: string }) {
   if (typeof window === "undefined" || !("Notification" in window)) return;
+  // First, so the service worker can't bring notifications back after this.
+  await forgetPushToken().catch(() => undefined);
 
   const vapidKey = process.env.NEXT_PUBLIC_FIREBASE_VAPID_KEY;
   if (!vapidKey) return;
@@ -72,7 +78,7 @@ export async function unregisterFcmToken() {
   }).catch(() => null);
 
   if (token) {
-    await api.delete("/users/fcm-token", { data: { token }, skipAuthRedirect: true }).catch(() => {});
+    await api.delete("/users/fcm-token", { data: { token }, headers, skipAuthRedirect: true }).catch(() => {});
   }
 
   await deleteToken(messaging).catch(() => {});

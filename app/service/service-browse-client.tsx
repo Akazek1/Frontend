@@ -9,7 +9,7 @@ import { useAuthGate } from "@/context/auth-gate-context";
 import type { BrowseServicesParams } from "@/services/services-service";
 import BackButtonHeader from "@/components/header/back-button-header";
 import { formatPrice } from "@/lib/utils";
-import { getBookingType, getServiceDetailPath, mapServiceToProviderCard } from "@/lib/service-display";
+import { getServiceDetailPath, getServiceHirePath, mapServiceToProviderCard } from "@/lib/service-display";
 import { Icons } from "@/components/icons";
 import FilterModal, { FilterValues } from "@/components/search/filter-modal";
 
@@ -171,7 +171,7 @@ const ServiceBrowseClient = () => {
                                         {...mapServiceToProviderCard(service, locale)}
                                         distance={filters.distanceKm ? t("withinKm", { km: filters.distanceKm }) : t("nearby")}
                                         onClick={() => router.push(getServiceDetailPath(service))}
-                                        onHireClick={() => router.push(`/book/${getBookingType(service)}/${service.id}`)}
+                                        onHireClick={() => router.push(getServiceHirePath(service))}
                                     />
                                 ))}
                             </div>

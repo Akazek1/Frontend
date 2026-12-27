@@ -120,6 +120,11 @@ describe("toBookingItem", () => {
     expect(item.primaryAction).toBe("viewDetails");
   });
 
+  it("hire again → the worker's own service page with the hire form open", () => {
+    const item = toBookingItem(makeBooking({ status: "COMPLETED" }), "employer", "done", "gray");
+    expect(item.hireHref).toBe("/diane_m/services/s1?hire=1");
+  });
+
   it("falls back to a default name when the other party is missing", () => {
     const noEmployer = makeBooking({ employer: null });
     const item = toBookingItem(noEmployer, "provider", "awaitingReview", "orange");
