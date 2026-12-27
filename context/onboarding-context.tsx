@@ -12,6 +12,7 @@ import api from "@/lib/axios"
 import { getSignupToken } from "@/lib/auth-utils"
 import { track } from "@/lib/analytics"
 import { toast } from "react-hot-toast"
+import { finishSignOut } from "@/services/auth-service"
 import type { AuthResponse, UserRole, OnboardingRole } from "@/services/auth-service"
 import { TERMS_GATE_EVENT } from "@/context/terms-gate-context"
 
@@ -566,6 +567,7 @@ export function OnboardingProvider({ children }: { children: ReactNode }) {
     if (cleaned.length === 10 && cleaned.startsWith("0")) cleaned = cleaned.substring(1)
     const formatted = `250${cleaned}`
     try {
+      await finishSignOut()
       const res = await api.post("/auth/login-pin", { phoneNumber: formatted, pin })
       const data = res.data?.data || res.data
       const user = data.user

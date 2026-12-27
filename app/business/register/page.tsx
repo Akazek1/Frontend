@@ -6,6 +6,7 @@ import { Building2, Briefcase, Loader2, CheckCircle, ArrowLeft } from "lucide-re
 import { useLocale, useTranslations } from "next-intl";
 import toast from "react-hot-toast";
 import api from "@/lib/axios";
+import { finishSignOut } from "@/services/auth-service";
 import { getApiErrorMessage } from "@/lib/error-handler";
 import { isValidRwandaPhone, normalizeRwandaPhone } from "@/lib/phone";
 import { BusinessAuthShell } from "@/components/business/business-auth-shell";
@@ -226,6 +227,7 @@ export default function BusinessRegisterPage() {
   async function handleVerify(otp: string) {
     setLoading(true);
     try {
+      await finishSignOut();
       const res = await api.post("/auth/org/register", {
         name: name.trim(),
         type,

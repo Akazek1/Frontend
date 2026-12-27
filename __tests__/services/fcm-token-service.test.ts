@@ -2,12 +2,17 @@ import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import api from "@/lib/axios";
 import { getToken, deleteToken } from "firebase/messaging";
 import { getMessagingInstance } from "@/lib/firebase";
+import { forgetPushToken, savePushToken } from "@/lib/push-token";
 import { getAppServiceWorkerRegistration } from "@/lib/service-worker-registration";
 import { registerFcmToken, unregisterFcmToken } from "@/services/fcm-token-service";
 
 vi.mock("firebase/messaging", () => ({
   getToken: vi.fn(),
   deleteToken: vi.fn(),
+}));
+vi.mock("@/lib/push-token", () => ({
+  savePushToken: vi.fn().mockResolvedValue(undefined),
+  forgetPushToken: vi.fn().mockResolvedValue(undefined),
 }));
 vi.mock("@/lib/firebase", () => ({ getMessagingInstance: vi.fn() }));
 vi.mock("@/lib/service-worker-registration", () => ({
@@ -65,6 +70,8 @@ describe("registerFcmToken", () => {
     });
     expect(api.patch).toHaveBeenCalledWith("/users/fcm-token", expect.objectContaining({ token: "fcm-token-123" }));
     expect(result).toBe("fcm-token-123");
+    // The service worker reads it to renew the token while the app is closed.
+    expect(savePushToken).toHaveBeenCalledWith("fcm-token-123");
   });
 });
 
@@ -78,12 +85,15 @@ describe("unregisterFcmToken", () => {
     (api.delete as ReturnType<typeof vi.fn>).mockResolvedValue({ data: {} });
     (deleteToken as ReturnType<typeof vi.fn>).mockResolvedValue(true);
 
-    await unregisterFcmToken();
+    // Sign-out passes the old session along: it is no longer stored by then.
+    const headers = { Authorization: "Bearer old" };
+    await unregisterFcmToken(headers);
 
     expect(api.delete).toHaveBeenCalledWith(
       "/users/fcm-token",
-      expect.objectContaining({ data: { token: "fcm-token-123" } }),
+      expect.objectContaining({ data: { token: "fcm-token-123" }, headers }),
     );
     expect(deleteToken).toHaveBeenCalledWith(fakeMessaging);
+    expect(forgetPushToken).toHaveBeenCalled();
   });
 });

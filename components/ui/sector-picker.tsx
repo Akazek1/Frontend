@@ -35,6 +35,10 @@ const byProvince = districtsByProvince();
 const byDistrict = sectorsByDistrict();
 const byPcode    = cellsBySectorPcode();
 
+/** Rough box around Rwanda: anything outside has no village to match. */
+const isNearRwanda = (lat: number, lng: number) =>
+  lat >= -4 && lat <= 0 && lng >= 28 && lng <= 32;
+
 export function SectorPicker({
   value,
   onChange,
@@ -122,12 +126,21 @@ export function SectorPicker({
     navigator.geolocation.getCurrentPosition(
       async (pos) => {
         const { latitude, longitude } = pos.coords;
-        const nearest = await reverseGeocode(latitude, longitude);
-        if (nearest) {
-          commit(villageToLoc(nearest));
-        } else {
+        try {
+          // Without the check, someone abroad would be placed in whichever
+          // border village happens to be closest.
+          const nearest = isNearRwanda(latitude, longitude)
+            ? await reverseGeocode(latitude, longitude)
+            : null;
+          if (nearest) {
+            commit(villageToLoc(nearest));
+          } else {
+            setGpsStatus("error");
+            setGpsError(t("noMatch"));
+          }
+        } catch {
           setGpsStatus("error");
-          setGpsError(t("noMatch"));
+          setGpsError(t("gpsFailed"));
         }
       },
       (err) => {
@@ -148,7 +161,7 @@ export function SectorPicker({
   const findByCoords = async () => {
     const lat = parseFloat(coordLat);
     const lng = parseFloat(coordLng);
-    if (Number.isNaN(lat) || Number.isNaN(lng) || lat < -4 || lat > 0 || lng < 28 || lng > 32) {
+    if (Number.isNaN(lat) || Number.isNaN(lng) || !isNearRwanda(lat, lng)) {
       setCoordStatus("error");
       return;
     }

@@ -124,36 +124,25 @@ export const verifyOtp = createAsyncThunk(
   }
 );
 
-// True while a sign-out is running. The stored token outlives logout.pending (the
-// server call needs it), so its presence alone doesn't mean "still signed in".
-// Module-level, not Redux: it must not be persisted across a reload.
-let signingOut = false;
+// Counts sign-outs, so a reply to a request sent before one can be recognised
+// even if someone has signed in again since. Module-level, not Redux: it must not
+// be persisted across a reload.
+let signOutCount = 0;
 
 export const logout = createAsyncThunk("auth/logout", async () => {
-  signingOut = true;
-  try {
-    // Revoke the server-side refresh token (HttpOnly cookie) before clearing
-    // local state, so the session can't be silently refreshed afterwards.
-    await authService.logout();
-    localStorage.removeItem("token");
-    localStorage.removeItem("signupToken");
-    localStorage.removeItem("user");
-    document.cookie = "token=; path=/; max-age=0";
-    document.cookie = "profileComplete=; path=/; max-age=0";
-  } finally {
-    signingOut = false;
-  }
+  signOutCount += 1;
+  await authService.logout();
 });
 
 export const getCurrentUser = createAsyncThunk(
   "auth/getCurrentUser",
   async (_, { rejectWithValue }) => {
+    const signOutsBefore = signOutCount;
     try {
       const user = await authService.getCurrentUser();
-      // A reply that lands during or after a sign-out must not put the user back
-      // on screen.
+      // A reply that lands after a sign-out must not put the user back on screen.
       const token = getAuthToken();
-      if (signingOut || !token) return rejectWithValue("Signed out");
+      if (signOutCount !== signOutsBefore || !token) return rejectWithValue("Signed out");
       // The browser can drop the route cookie while localStorage keeps the
       // session (Safari caps script-set cookies at about 7 days), and middleware
       // then treats a signed-in user as a guest. Restore it only here, after the
@@ -280,19 +269,9 @@ const authSlice = createSlice({
       })
 
       // Logout: flip Redux state immediately on dispatch so protected UI hides
-      // right away; the fulfilled case just shows the toast after server cleanup.
-      //
-      // Deliberately does NOT touch localStorage/the cookie here (unlike this
-      // reducer's previous version). Those live in the thunk body's `logout()`,
-      // AFTER it awaits authService.logout() — which needs getAuthToken() to
-      // still return a real token so the revoke-refresh-token POST /auth/logout
-      // call actually authenticates. Clearing it here raced ahead of that call:
-      // /auth/logout fired with no Authorization header, got 401, and never
-      // revoked the server-side refresh token. Meanwhile any OTHER in-flight
-      // request that also 401'd during that same window triggered the axios
-      // interceptor's silent-refresh-on-401 — which succeeded, since the
-      // refresh token was still live — silently re-authenticating the user
-      // with a brand-new access token right after they'd just "logged out".
+      // right away. The stored token, user and cookies are cleared at the same
+      // moment by authService.logout(), which keeps the old token aside so the
+      // server can still be told (see finishSignOut in auth-service).
       .addCase(logout.pending, (state) => {
         state.user = null;
         state.token = null;

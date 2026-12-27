@@ -7,6 +7,7 @@ import { Building2, Eye, EyeOff, Loader2, Phone } from "lucide-react";
 import { useTranslations } from "next-intl";
 import toast from "react-hot-toast";
 import api from "@/lib/axios";
+import { finishSignOut } from "@/services/auth-service";
 import { getApiErrorMessage } from "@/lib/error-handler";
 import { colors } from "@/constant/colors";
 import { HuzaLogo } from "@/components/brand/huza-logo";
@@ -27,6 +28,7 @@ export default function BusinessLoginPage() {
     }
     setLoading(true);
     try {
+      await finishSignOut();
       const res = await api.post("/auth/login", { email: email.trim(), password });
       const data = res.data?.data || res.data;
       if (!data?.token) throw new Error(t("noTokenReturned"));

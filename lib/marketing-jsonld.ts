@@ -24,7 +24,8 @@ export const MARKETING_SERVICE_TYPES = [
   "Beauty & Makeup Artists",
 ] as const;
 
-function organizationNode() {
+/** @param telephone the support number set in the admin panel (fetchSupportPhone) */
+function organizationNode(telephone: string) {
   return {
     "@type": "Organization",
     "@id": ORG_ID,
@@ -34,7 +35,7 @@ function organizationNode() {
     logo: `${MARKETING_ORIGIN}/apple-icon.png`,
     foundingDate: APP_CONFIG.company.foundingDate,
     email: APP_CONFIG.contact.email,
-    telephone: APP_CONFIG.contact.phone,
+    telephone,
     address: {
       "@type": "PostalAddress",
       addressLocality: "Kigali",
@@ -101,6 +102,7 @@ export function blogPostJsonLd(input: {
   publishedAt: string;
   updatedAt?: string;
   image?: string;
+  telephone: string;
 }) {
   const indexPath = input.locale === "rw" ? "/rw/blog" : "/blog";
   const url = `${MARKETING_ORIGIN}${indexPath}/${input.slug}`;
@@ -130,7 +132,7 @@ export function blogPostJsonLd(input: {
           { "@type": "ListItem", position: 3, name: input.title, item: url },
         ],
       },
-      organizationNode(),
+      organizationNode(input.telephone),
     ],
   };
 }
@@ -140,16 +142,18 @@ export function blogPostJsonLd(input: {
  * @param locale  "en" | "rw"
  * @param pageUrl absolute canonical URL of the page (from marketingUrl())
  * @param description page meta description (localised)
+ * @param telephone the support number set in the admin panel (fetchSupportPhone)
  */
 export function marketingJsonLd(
   locale: MarketingLocale,
   pageUrl: string,
   description: string,
+  telephone: string,
 ) {
   return {
     "@context": "https://schema.org",
     "@graph": [
-      organizationNode(),
+      organizationNode(telephone),
       websiteNode(locale, pageUrl, description),
       servicesNode(),
     ],

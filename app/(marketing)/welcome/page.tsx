@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { MarketingHome } from "@/components/marketing/marketing-home";
 import { marketingEn, marketingUrl } from "@/components/marketing/marketing-content";
 import { marketingJsonLd } from "@/lib/marketing-jsonld";
+import { fetchSupportPhone } from "@/lib/support-phone";
 
 // English marketing homepage. Served at huza.app/ (middleware rewrites "/" here)
 // and directly at /welcome. The Kinyarwanda twin lives at /rw; the two are
@@ -28,7 +29,7 @@ export const metadata: Metadata = {
   },
 };
 
-export default function MarketingHomeEn() {
-  const jsonLd = marketingJsonLd("en", marketingUrl("/"), marketingEn.meta.description);
+export default async function MarketingHomeEn() {
+  const jsonLd = marketingJsonLd("en", marketingUrl("/"), marketingEn.meta.description, await fetchSupportPhone());
   return <MarketingHome dict={marketingEn} jsonLd={jsonLd} />;
 }

@@ -1,3 +1,5 @@
+import { PUSH_TOKEN_CACHE } from "@/lib/push-token";
+
 // Service-worker Cache Storage names (from @serwist/next's defaultCache) that
 // can hold user-specific data: API responses and rendered/streamed pages.
 // Static assets (JS/CSS/fonts/images) and the village dataset are NOT listed —
@@ -10,6 +12,9 @@ const SENSITIVE_SW_CACHES = [
   "pages",
   "pages-rsc",
   "pages-rsc-prefetch",
+  // Not a page cache: with it gone, the service worker stops renewing push for
+  // the person who just signed out.
+  PUSH_TOKEN_CACHE,
 ];
 
 /**

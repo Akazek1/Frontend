@@ -5,10 +5,11 @@ import { Prose } from "@/components/blog/prose";
 import { blogPath, blogIndexPath, type BlogPost } from "@/content/blog";
 import { BLOG_STRINGS, blogDateFormatter } from "@/components/blog/blog-strings";
 import { APP_CONFIG } from "@/constant/app.config";
+import { fetchSupportPhone } from "@/lib/support-phone";
 
 // Shared article body. Chrome language follows the article's own locale, so a
 // Kinyarwanda article always renders Kinyarwanda breadcrumb / dates.
-export function BlogArticleView({ post }: { post: BlogPost }) {
+export async function BlogArticleView({ post }: { post: BlogPost }) {
   const { meta, Body } = post;
   const locale = meta.locale;
   const s = BLOG_STRINGS[locale];
@@ -30,6 +31,7 @@ export function BlogArticleView({ post }: { post: BlogPost }) {
                 publishedAt: meta.publishedAt,
                 updatedAt: meta.updatedAt,
                 image: meta.heroImage ? marketingUrl(meta.heroImage) : undefined,
+                telephone: await fetchSupportPhone(),
               }),
             ).replace(/</g, "\\u003c"),
           }}

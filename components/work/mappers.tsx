@@ -8,6 +8,8 @@
 import React from "react";
 import { ClipboardList } from "lucide-react";
 import { formatPrice } from "@/lib/utils";
+import { getServiceHirePath } from "@/lib/service-display";
+import type { Service } from "@/types";
 import type { Job, JobApplication } from "@/services/jobs-service";
 import { sectionOrder } from "./types";
 import type { BookingRecord, SectionKey, WorkItem, WorkRole } from "./types";
@@ -75,7 +77,7 @@ export const toBookingItem = (
   const hireHref =
     role === "employer" && booking.status === "COMPLETED"
       ? booking.service?.id
-        ? `/service/${booking.service.id}`
+        ? getServiceHirePath({ id: booking.service.id, provider: person as Service["provider"] })
         : getProfileHref(person)
       : undefined;
 

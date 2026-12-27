@@ -70,7 +70,7 @@ import {
   type ReviewSubject,
 } from "@/components/reviews/review-prompt-dialog";
 import { BookingReviewsDialog } from "@/components/reviews/booking-reviews-dialog";
-import { getBookingType } from "@/lib/service-display";
+import { getServiceHirePath } from "@/lib/service-display";
 
 function getReviewSubject(item: WorkItem): ReviewSubject {
   return {
@@ -376,13 +376,13 @@ export default function WorkPage() {
       const booking = response.data?.data || response.data;
       const reviews = Array.isArray(booking?.reviews) ? booking.reviews : [];
 
-      // Employer can re-hire: prefer the original service's booking flow; fall
+      // Employer can re-hire: prefer the original service's hire form; fall
       // back to the worker's profile when the booking came from a job post.
       const service = booking?.service;
       const hireHref =
         item.role === "employer"
           ? service?.id
-            ? `/book/${getBookingType(service)}/${service.id}`
+            ? getServiceHirePath(service)
             : item.profileHref
           : undefined;
 

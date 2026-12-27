@@ -1,5 +1,10 @@
 import axios from "axios";
-import { getAuthToken, writeTokenCookie } from "@/lib/auth-utils";
+import {
+  getAuthToken,
+  getPendingSignOut,
+  getStoredAuthUser,
+  writeTokenCookie,
+} from "@/lib/auth-utils";
 import { clearSensitiveSwCaches } from "@/lib/pwa-caches";
 
 // Per-request opt-out for the global 401 handling below. Set on "enhancement"
@@ -34,17 +39,29 @@ function storeAccessToken(token: string) {
   writeTokenCookie(token);
 }
 
+const storedUserId = () => getStoredAuthUser<{ id?: string }>()?.id;
+
 // Silent refresh: exchange the HttpOnly refresh cookie for a new access token.
 // De-duplicated so a burst of parallel 401s triggers only one /auth/refresh.
 // Uses a bare axios call (not `api`) to avoid recursing through this interceptor.
 let refreshPromise: Promise<string | null> | null = null;
 function refreshAccessToken(): Promise<string | null> {
+  const sessionToken = getAuthToken();
+  const userId = storedUserId();
+  // Signed out here, but the server hasn't ended the session yet: its refresh
+  // cookie still works and would sign the person straight back in.
+  if (!sessionToken && getPendingSignOut()) return Promise.resolve(null);
   if (!refreshPromise) {
     refreshPromise = axios
       .post(`${baseURL}/auth/refresh`, {}, { withCredentials: true })
       .then((res) => {
         const token: string | null =
           res.data?.data?.token ?? res.data?.token ?? null;
+        // The session changed while this was on its way. Never store over it: use
+        // the newer token if another tab renewed the same account, and nothing if
+        // the person signed out or someone else signed in.
+        const current = getAuthToken();
+        if (current !== sessionToken) return storedUserId() === userId ? current : null;
         if (token) storeAccessToken(token);
         return token;
       })
@@ -62,7 +79,9 @@ api.interceptors.request.use(
     const token =
       getAuthToken();
 
-    if (token) {
+    // A request that names its own session keeps it: sign-out is sent with the
+    // old token, which must never be swapped for one from a newer sign-in.
+    if (token && !config.headers.Authorization) {
       config.headers.Authorization = `Bearer ${token}`;
     }
 
@@ -94,7 +113,7 @@ api.interceptors.response.use(
       !originalRequest.skipAuthRedirect
     ) {
       originalRequest._retry = true;
-      const hadToken = !!getAuthToken();
+      const sessionToken = getAuthToken();
 
       // First, try to silently renew the session via the refresh cookie. This
       // is what keeps users logged in across days without a new OTP, and turns
@@ -110,7 +129,9 @@ api.interceptors.response.use(
       // Clear everything so we don't leave a stale half-logged-in shell that
       // keeps firing protected calls.
       try {
-        if (hadToken && typeof window !== "undefined") {
+        // Only if it is still the same session: the person may have signed out,
+        // or someone else in, while the renewal was running.
+        if (sessionToken && getAuthToken() === sessionToken && typeof window !== "undefined") {
           localStorage.removeItem("token");
           localStorage.removeItem("user");
           localStorage.removeItem("persist:root");

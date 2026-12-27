@@ -26,8 +26,6 @@ export interface ViewerLocation {
   lat: number; lng: number;
 }
 
-export const VIEWER_LOC_KEY = "hwa-viewer-loc";
-
 export const RWANDA_PROVINCES: string[] = ["Eastern Province", "Kigali City", "Northern Province", "Southern Province", "Western Province"];
 
 export const RWANDA_DISTRICTS: { province: string; district: string }[] = [
@@ -2686,15 +2684,6 @@ export function findSector(sector: string, district?: string, province?: string)
   );
 }
 
-export function getViewerLocation(): ViewerLocation | null {
-  if (typeof window === "undefined") return null;
-  try {
-    const raw = localStorage.getItem(VIEWER_LOC_KEY);
-    return raw ? (JSON.parse(raw) as ViewerLocation) : null;
-  } catch { return null; }
-}
-
-export function saveViewerLocation(loc: ViewerLocation): void {
-  if (typeof window === "undefined") return;
-  localStorage.setItem(VIEWER_LOC_KEY, JSON.stringify(loc));
-}
+// Kept in a small file of their own, so a page that only needs the saved
+// location does not download this whole list.
+export { getViewerLocation, saveViewerLocation } from "@/lib/viewer-location";
