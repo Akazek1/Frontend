@@ -49,7 +49,6 @@ export const APP_CONFIG = {
   // Contact & Support
   contact: {
     email: "support@huza.app",
-    phone: "+250789737838", // fallback only: the live number is set in the admin panel (lib/support-phone.ts)
     website: "https://huza.app", // canonical marketing host (www.huza.app 301s here)
   },
 

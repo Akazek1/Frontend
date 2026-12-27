@@ -29,7 +29,8 @@ const HelpAndSupport = () => {
   const router = useRouter();
   const isSignedIn = useSelector((state: RootState) => Boolean(state.auth.token));
   const [openingChat, setOpeningChat] = useState(false);
-  const supportPhone = useSupportPhone();
+  const { phone: supportPhone, isLoading: phoneLoading } = useSupportPhone();
+  const showSupport = Boolean(supportPhone) || phoneLoading;
 
   // In-app chat with the Huza team: one permanent thread per account.
   const openSupportChat = async () => {
@@ -78,6 +79,7 @@ const HelpAndSupport = () => {
           </div>
         </div>
 
+        {showSupport && (
         <div className="space-y-2 border-t border-[#EDF1EC] pt-4">
           <p className="flex items-center gap-2 text-sm font-semibold text-gray-700">
             <Phone className="h-4 w-4 text-brand" />
@@ -95,7 +97,9 @@ const HelpAndSupport = () => {
           )}
           <p className="text-xs text-gray-500">{t("phoneAvailability")}</p>
         </div>
+        )}
 
+        {showSupport && (
         <div className="space-y-2 border-t border-[#EDF1EC] pt-4">
           <p className="flex items-center gap-2 text-sm font-semibold text-gray-700">
             <Send className="h-4 w-4 text-brand" />
@@ -111,6 +115,7 @@ const HelpAndSupport = () => {
           </a>
           <p className="text-xs text-gray-500">{t("whatsappResponseTime")}</p>
         </div>
+        )}
       </Card>
 
       {/* FAQ Section */}

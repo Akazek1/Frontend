@@ -4,7 +4,6 @@ import { useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Copy, MessageCircle, Phone } from "lucide-react";
 import toast from "react-hot-toast";
-import { APP_CONFIG } from "@/constant/app.config";
 import { useAuth } from "@/hooks/useAuth";
 import { useSupportPhone } from "@/hooks/useSupportPhone";
 import { formatPhone, whatsappUrl } from "@/lib/support-phone";
@@ -26,13 +25,15 @@ export function GuestContactLine({ className }: { className?: string }) {
   const pressTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const longPressed = useRef(false);
 
-  const supportPhone = useSupportPhone({ enabled: !isAuthenticated });
+  const { phone: supportPhone, isLoading: phoneLoading } = useSupportPhone({ enabled: !isAuthenticated });
 
   if (isAuthenticated) return null;
+  // No number set (or it can't be loaded): show nothing at all.
+  if (!supportPhone && !phoneLoading) return null;
 
-  // While the number loads the line is hidden but keeps its space, so nothing
-  // below it jumps. The built-in number is only there for its width.
-  const phone = supportPhone ?? APP_CONFIG.contact.phone;
+  // While the number loads, the line keeps its space so nothing below it jumps.
+  // The placeholder is only there for its width; it is never a real number.
+  const phone = supportPhone ?? "+250 7__ ___ ___";
 
   const copy = async () => {
     try {

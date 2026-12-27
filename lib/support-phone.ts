@@ -1,8 +1,6 @@
-import { APP_CONFIG } from "@/constant/app.config";
-
 // The support number is set in the admin panel (Support settings) and served by
-// GET /support/contact. APP_CONFIG.contact.phone is only the fallback for when
-// that request fails; the backend has the same default.
+// GET /support/contact. Until an admin sets one there is no number to show, and
+// none is made up in its place.
 
 /** "+250789737838" → "+250 789 737 838" (other lengths are shown as stored). */
 export function formatPhone(phone: string) {
@@ -12,18 +10,18 @@ export function formatPhone(phone: string) {
 
 export const whatsappUrl = (phone: string) => `https://wa.me/${phone.replace(/\D/g, "")}`;
 
-/** For server-rendered pages. Never throws: a sleeping backend gives the fallback. */
-export async function fetchSupportPhone(): Promise<string> {
+/** For server-rendered pages. Never throws: a sleeping backend or no number set gives null. */
+export async function fetchSupportPhone(): Promise<string | null> {
   try {
     const baseURL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:3003";
     const res = await fetch(`${baseURL}/support/contact`, {
       next: { revalidate: 3600 },
       signal: AbortSignal.timeout(5000),
     });
-    if (!res.ok) return APP_CONFIG.contact.phone;
+    if (!res.ok) return null;
     const json = await res.json();
-    return (json?.data ?? json)?.phone || APP_CONFIG.contact.phone;
+    return (json?.data ?? json)?.phone || null;
   } catch {
-    return APP_CONFIG.contact.phone;
+    return null;
   }
 }

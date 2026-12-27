@@ -24,8 +24,8 @@ export const MARKETING_SERVICE_TYPES = [
   "Beauty & Makeup Artists",
 ] as const;
 
-/** @param telephone the support number set in the admin panel (fetchSupportPhone) */
-function organizationNode(telephone: string) {
+/** @param telephone the support number set in the admin panel (fetchSupportPhone), or null: then it is left out */
+function organizationNode(telephone: string | null) {
   return {
     "@type": "Organization",
     "@id": ORG_ID,
@@ -35,7 +35,7 @@ function organizationNode(telephone: string) {
     logo: `${MARKETING_ORIGIN}/apple-icon.png`,
     foundingDate: APP_CONFIG.company.foundingDate,
     email: APP_CONFIG.contact.email,
-    telephone,
+    ...(telephone ? { telephone } : {}),
     address: {
       "@type": "PostalAddress",
       addressLocality: "Kigali",
@@ -102,7 +102,7 @@ export function blogPostJsonLd(input: {
   publishedAt: string;
   updatedAt?: string;
   image?: string;
-  telephone: string;
+  telephone: string | null;
 }) {
   const indexPath = input.locale === "rw" ? "/rw/blog" : "/blog";
   const url = `${MARKETING_ORIGIN}${indexPath}/${input.slug}`;
@@ -148,7 +148,7 @@ export function marketingJsonLd(
   locale: MarketingLocale,
   pageUrl: string,
   description: string,
-  telephone: string,
+  telephone: string | null,
 ) {
   return {
     "@context": "https://schema.org",

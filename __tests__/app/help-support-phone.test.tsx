@@ -2,8 +2,6 @@ import { render, screen, waitFor } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import HelpAndSupport from "@/app/more/help/page";
-import { APP_CONFIG } from "@/constant/app.config";
-import { formatPhone } from "@/lib/support-phone";
 import api from "@/lib/axios";
 
 vi.mock("@/lib/axios", () => ({ default: { get: vi.fn() } }));
@@ -29,17 +27,28 @@ describe("support number on the Help page", () => {
     vi.mocked(api.get).mockResolvedValue({ data: { data: { phone: "+250788111222" } } });
     renderPage();
 
-    // Never the built-in number first: it may be out of date.
-    expect(screen.queryByText(formatPhone(APP_CONFIG.contact.phone))).toBeNull();
+    // No number is shown before the admin-set one has loaded.
+    expect(screen.queryByText(/^\+250/)).toBeNull();
     const call = await screen.findByText("+250 788 111 222");
     expect(call.closest("a")?.getAttribute("href")).toBe("tel:+250788111222");
     expect(screen.getByText("chatWithUs").closest("a")?.getAttribute("href")).toBe("https://wa.me/250788111222");
   });
 
-  it("falls back to the built-in number when it cannot be loaded", async () => {
+  it("shows no number, call or WhatsApp link when none has been set", async () => {
+    vi.mocked(api.get).mockResolvedValue({ data: { data: { phone: null } } });
+    renderPage();
+
+    await waitFor(() => expect(document.querySelector(".animate-pulse")).toBeNull());
+    expect(document.querySelector('a[href^="tel:"]')).toBeNull();
+    expect(screen.queryByText("chatWithUs")).toBeNull();
+  });
+
+  it("shows no number when it cannot be loaded", async () => {
     vi.mocked(api.get).mockRejectedValue(new Error("offline"));
     renderPage();
 
-    await waitFor(() => expect(screen.getByText(formatPhone(APP_CONFIG.contact.phone))).toBeTruthy());
+    await waitFor(() => expect(document.querySelector(".animate-pulse")).toBeNull());
+    expect(document.querySelector('a[href^="tel:"]')).toBeNull();
+    expect(screen.queryByText("chatWithUs")).toBeNull();
   });
 });
