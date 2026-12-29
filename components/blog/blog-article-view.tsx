@@ -2,7 +2,7 @@ import Link from "next/link";
 import { marketingUrl } from "@/components/marketing/marketing-content";
 import { blogPostJsonLd } from "@/lib/marketing-jsonld";
 import { Prose } from "@/components/blog/prose";
-import { blogPath, blogIndexPath, type BlogPost } from "@/content/blog";
+import { blogPath, blogIndexPath, blogLanguagePaths, type BlogPost } from "@/content/blog";
 import { BLOG_STRINGS, blogDateFormatter } from "@/components/blog/blog-strings";
 import { APP_CONFIG } from "@/constant/app.config";
 import { fetchSupportPhone } from "@/lib/support-phone";
@@ -123,6 +123,23 @@ export async function BlogArticleView({ post }: { post: BlogPost }) {
         </section>
       )}
 
+      {meta.related && meta.related.length > 0 && (
+        <nav aria-labelledby="related-heading" className="mt-12 border-t border-black/10 pt-8">
+          <h2 id="related-heading" className="text-lg font-bold text-ink">
+            {s.relatedHeading}
+          </h2>
+          <ul className="mt-3 space-y-2 text-[15px]">
+            {meta.related.map((r) => (
+              <li key={r.href}>
+                <Link href={r.href} className="font-medium text-brand underline underline-offset-2">
+                  {r.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
+
       {meta.cta && (
         <section className="mt-12 rounded-2xl bg-brand-dark px-6 py-8 text-center text-white">
           {meta.cta.title && <h2 className="text-xl font-black tracking-tight">{meta.cta.title}</h2>}
@@ -148,11 +165,16 @@ export function blogArticleMetadata(post: BlogPost) {
   const url = marketingUrl(blogPath(meta));
   const isDraft = meta.status !== "published";
 
+  const paths = blogLanguagePaths(meta);
+  const languages =
+    paths &&
+    Object.fromEntries(Object.entries(paths).map(([lang, path]) => [lang, marketingUrl(path)]));
+
   return {
     title: `${meta.title} | Huza App`,
     description: meta.description,
     keywords: meta.keywords,
-    alternates: { canonical: url },
+    alternates: { canonical: url, languages },
     robots: isDraft ? { index: false, follow: false } : undefined,
     openGraph: {
       type: "article" as const,

@@ -10,7 +10,7 @@ const anyReviewed = Object.values(RW_SERVICE_COPY).some((s) => s.reviewed);
 export const metadata: Metadata = {
   title: "Serivisi zo mu Kigali | Huza.app",
   description:
-    "Shakisha umukozi wo murugo, umukozi ukora amasuku, umuteka, umwarimu, umupilombe n'umuhanga mu mashanyarazi i Kigali. Reba imyirondoro kuri Huza.",
+    "Shakisha umukozi wo mu rugo, umukozi ukora amasuku, umuteka, umwarimu, umupilombe n'umuhanga mu mashanyarazi i Kigali. Reba imyirondoro kuri Huza.",
   alternates: { canonical: marketingUrl("/rw/services") },
   robots: anyReviewed ? undefined : { index: false, follow: true },
 };
@@ -21,7 +21,7 @@ export default function ServicesIndexRw() {
     <div lang="rw" className="mx-auto max-w-3xl px-5 py-12 sm:px-6">
       <h1 className="text-3xl font-bold tracking-tight text-ink sm:text-4xl">Serivisi zo mu Kigali</h1>
       <p className="mt-4 text-lg leading-relaxed text-ink-muted">
-        Shakisha umukozi wo murugo, umukozi ukora amasuku, umuteka, umwarimu, umupilombe n'umuhanga mu
+        Shakisha umukozi wo mu rugo, umukozi ukora amasuku, umuteka, umwarimu, umupilombe n'umuhanga mu
         mashanyarazi i Kigali. Reba imyirondoro kuri Huza, mwumvikane ku kazi mutaziguye.
       </p>
       <ul className="mt-10 divide-y divide-black/5">

@@ -16,6 +16,7 @@ export interface BlogStrings {
   dateLocale: string;
   quickAnswer: string;
   faqHeading: string;
+  relatedHeading: string;
   /** Read-time label; {n} is replaced with the minutes. */
   minRead: string;
   filterAll: string;
@@ -36,6 +37,7 @@ export const BLOG_STRINGS: Record<"en" | "rw", BlogStrings> = {
     dateLocale: "en-RW",
     quickAnswer: "Quick answer",
     faqHeading: "Frequently asked questions",
+    relatedHeading: "Related reading",
     minRead: "{n} min read",
     filterAll: "All",
     categories: {
@@ -59,6 +61,7 @@ export const BLOG_STRINGS: Record<"en" | "rw", BlogStrings> = {
     dateLocale: "rw-RW",
     quickAnswer: "Igisubizo cyihuse",
     faqHeading: "Ibibazo bikunze kubazwa",
+    relatedHeading: "Soma n’ibi",
     minRead: "Iminota {n} yo gusoma",
     filterAll: "Byose",
     categories: {

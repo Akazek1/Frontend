@@ -69,7 +69,7 @@ export default function Categories() {
             return (
             <button
               onClick={() => handleCategoryClick(item.name)}
-              className="flex flex-col items-center gap-1.5 cursor-pointer"
+              className="flex w-[68px] flex-col items-center gap-1.5 cursor-pointer"
             >
               <div className="w-14 h-14 rounded-full flex items-center justify-center flex-shrink-0 bg-[#E8F5E9]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -80,7 +80,7 @@ export default function Categories() {
                   height={28}
                 />
               </div>
-              <span className="text-[11px] font-medium text-gray-800 text-center leading-tight max-w-[56px] line-clamp-2 break-words">
+              <span className="text-[11px] font-medium text-gray-800 text-center leading-tight w-full line-clamp-2 break-words">
                 {label}
               </span>
             </button>

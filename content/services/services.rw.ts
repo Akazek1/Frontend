@@ -3,7 +3,7 @@
 // Every entry is `reviewed: false`, so its page is served with noindex and is
 // left out of the sitemap until a native speaker has checked the wording and
 // set `reviewed: true`. The exact search phrases from the brief are used as
-// given (e.g. "Umukozi wo murugo i Kigali"). Terms the brief did not provide
+// given (e.g. "Umukozi wo mu rugo i Kigali"). Terms the brief did not provide
 // (e.g. "umupilombe" for plumber) must be checked by the reviewer.
 
 import type { ServiceCopy, ServiceFaq } from "./services";
@@ -59,19 +59,19 @@ const RW_SERVICE_COPY_BASE: Record<string, RwServiceCopy> = {
   "domestic-helper-kigali": {
     reviewed: false,
     copy: {
-      title: "Umukozi wo murugo i Kigali | Huza.app",
+      title: "Umukozi wo mu rugo i Kigali | Huza.app",
       metaDescription:
-        "Shakisha umukozi wo murugo i Kigali ufasha mu mirimo ya buri munsi. Reba imyirondoro kuri Huza, ubutumwe abakozi maze mwumvikane ku kazi.",
-      h1: "Shakisha umukozi wo murugo i Kigali",
+        "Shakisha umukozi wo mu rugo i Kigali ufasha mu mirimo ya buri munsi. Reba imyirondoro kuri Huza, ubutumwe abakozi maze mwumvikane ku kazi.",
+      h1: "Shakisha umukozi wo mu rugo i Kigali",
       intro:
-        "Umukozi wo murugo afasha urugo mu mirimo ya buri munsi. Kuri Huza, ushobora kugereranya uburambe n'igihe abakozi bafite mbere yo guhitamo, hanyuma mukumvikana ku kazi mutaziguye.",
+        "Umukozi wo mu rugo afasha urugo mu mirimo ya buri munsi. Kuri Huza, ushobora kugereranya uburambe n'igihe abakozi bafite mbere yo guhitamo, hanyuma mukumvikana ku kazi mutaziguye.",
       includes:
-        "Umukozi wo murugo ashobora gukora imirimo ya buri munsi nk'isuku, gufura, gutunganya urugo n'inshingano zo hanze. Andika imirimo ukeneye n'amasaha ushobora gutanga, uyisangize mu butumwa bwa mbere kugira ngo umukozi yemeze.",
+        "Umukozi wo mu rugo ashobora gukora imirimo ya buri munsi nk'isuku, gufura, gutunganya urugo n'inshingano zo hanze. Andika imirimo ukeneye n'amasaha ushobora gutanga, uyisangize mu butumwa bwa mbere kugira ngo umukozi yemeze.",
       whoFor:
         "Imiryango yo mu Kigali ikeneye umukozi buri gihe ku mirimo ya buri munsi.",
       faqs: [
         {
-          q: "Umukozi wo murugo akora iki?",
+          q: "Umukozi wo mu rugo akora iki?",
           a: "Imirimo iterwa n'ibyo mwumvikanyeho n'umukozi, nk'isuku, gufura, gutunganya urugo n'inshingano zo hanze. Mwumvikane ku rutonde rwawe mbere y'umunsi wa mbere.",
         },
         {
