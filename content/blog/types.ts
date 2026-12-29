@@ -14,6 +14,13 @@ export interface BlogPostMeta {
   title: string;
   /** Meta description + OG description. ~150–160 chars. */
   description: string;
+  /**
+   * Slug of the same article in the other language. Set it on both posts of a
+   * pair: it emits the reciprocal hreflang tags (x-default points to EN).
+   */
+  alternateSlug?: string;
+  /** Internal links listed under the article. */
+  related?: { href: string; label: string }[];
   /** Target search terms — informational, not rendered. */
   keywords: string[];
   /** ISO date. */

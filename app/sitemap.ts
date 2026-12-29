@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { APP_CONFIG } from "@/constant/app.config";
-import { PUBLISHED_POSTS, publishedByLocale, blogPath, blogIndexPath } from "@/content/blog";
+import { PUBLISHED_POSTS, publishedByLocale, blogPath, blogIndexPath, blogLanguagePaths } from "@/content/blog";
 import { publishedServices } from "@/content/services/services";
 import { RW_SERVICE_COPY } from "@/content/services/services.rw";
 
@@ -26,12 +26,22 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const blog: MetadataRoute.Sitemap = [
     ...blogIndexes,
-    ...PUBLISHED_POSTS.map((p) => ({
-      url: `${site}${blogPath(p.meta)}`,
-      lastModified: new Date(p.meta.updatedAt ?? p.meta.publishedAt),
-      changeFrequency: "monthly" as const,
-      priority: 0.6,
-    })),
+    ...PUBLISHED_POSTS.map((p) => {
+      const paths = blogLanguagePaths(p.meta);
+      return {
+        url: `${site}${blogPath(p.meta)}`,
+        lastModified: new Date(p.meta.updatedAt ?? p.meta.publishedAt),
+        changeFrequency: "monthly" as const,
+        priority: 0.6,
+        ...(paths && {
+          alternates: {
+            languages: Object.fromEntries(
+              Object.entries(paths).map(([lang, path]) => [lang, `${site}${path}`]),
+            ),
+          },
+        }),
+      };
+    }),
   ];
 
   return [

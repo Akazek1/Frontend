@@ -255,7 +255,7 @@ export const marketingRw: MarketingDict = {
     titleTrusted: "bwizewe",
     titleMid: ",\ncyangwa akazi kawe ",
     titleJob: "gakurikira",
-    body: "Huza ihuza ingo n'abakozi ba serivisi bagenzuwe mu Rwanda hose, kandi igafasha abafite ubumenyi kubona akazi keza kandi bizeye. Kwiyandikisha ni ubuntu.",
+    body: "Huza ihuza ingo n'abakozi ba serivisi bagenzuwe mu Rwanda hose, kandi igafasha abafite ubumenyi kubona akazi keza kandi kizewe. Kwiyandikisha ni ubuntu.",
     openApp: "Fungura porogaramu",
     howItWorks: "Uko bikora",
     imageAlt: "Umukozi wa Huza wagenzuwe asukura urugo i Kigali",
