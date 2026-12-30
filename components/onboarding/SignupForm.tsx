@@ -40,6 +40,7 @@ export function SignupForm() {
     publicFullName, setPublicFullName,
     verifiedUser,
     handleSendOtp, handleVerifyOtp, handleSaveBasicInfo, handleResendOtp,
+    emailTaken, retryCreateAccount,
     code, setCode,
     inputsRef,
     isLoading, resendCooldown, otpSecondsLeft,
@@ -295,11 +296,11 @@ export function SignupForm() {
             value={email}
             onChange={handleEmailInput}
             onBlur={handleEmailBlur}
-            className={`w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-brand focus:border-brand ${emailError ? "border-red-400" : "border-gray-300"}`}
-            disabled={otpSent}
+            className={`w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-brand focus:border-brand ${emailError || emailTaken.trim() ? "border-red-400" : "border-gray-300"}`}
+            disabled={otpSent && !emailTaken}
           />
-          {emailError
-            ? <p className="text-xs text-red-500 mt-1">{emailError}</p>
+          {emailError || emailTaken.trim()
+            ? <p role="alert" className="text-xs text-red-500 mt-1">{emailError || emailTaken}</p>
             : <p className="text-xs text-gray-400 mt-1">{t("emailHint")}</p>
           }
         </div>
@@ -432,7 +433,7 @@ export function SignupForm() {
 
         {/* Inline OTP — slides in after Sign Up */}
         <AnimatePresence>
-          {otpSent && (
+          {otpSent && !emailTaken && (
             <motion.div
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: "auto" }}
@@ -529,6 +530,14 @@ export function SignupForm() {
             >
               {checking ? t("checking") : isLoading ? t("pleaseWait") : t("signUp")}
             </button>
+          ) : emailTaken ? (
+            <button
+              type="button"
+              onClick={retryCreateAccount}
+              className="w-full bg-brand-strong text-white py-4 sm:py-5 rounded-[100px] font-bold hover:bg-brand transition-colors"
+            >
+              {t("signUp")}
+            </button>
           ) : (
             <button
               type="button"
@@ -542,13 +551,13 @@ export function SignupForm() {
               {isLoading ? t("verifying") : t("verifyCreate")}
             </button>
           )}
-          <button
+          {!emailTaken && <button
             type="button"
             onClick={() => { if (otpSent) { setOtpSent(false); setCode(Array(OTP_LENGTH).fill("")) } else { handleBack() } }}
             className="w-full bg-white text-brand-strong border-2 border-brand-strong py-4 sm:py-5 rounded-[100px] font-bold hover:bg-gray-50 transition-colors"
           >
             {otpSent ? t("changeDetails") : t("back")}
-          </button>
+          </button>}
           <GuestContactLine className="pt-1" />
         </div>
       </div>
