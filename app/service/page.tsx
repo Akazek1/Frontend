@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import type { Service } from "@/types";
+import type { PaginatedServices } from "@/services/services-service";
 import { APP_CONFIG } from "@/constant/app.config";
 import {
   getServiceDisplayName,
@@ -18,21 +19,34 @@ import { ServiceBrowseClient } from "./service-browse-client";
 // public — same data, just hydrated there). SSR-ing the visible cards too is a
 // later step; it has to be done without regressing the guest wall.
 
-async function fetchFirstPage(): Promise<Service[]> {
+// Regenerate this page at most every 5 minutes (ISR). Marketplace ranking
+// shifts through the day, and the first page is what crawlers and first-time
+// visitors see, so it's rendered on the server rather than fetched in the browser.
+export const revalidate = 300;
+
+async function fetchFirstPage(): Promise<PaginatedServices | null> {
   try {
     const baseURL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:3003";
     const res = await fetch(`${baseURL}/services?page=1&limit=12`, {
-      // Marketplace ranking shifts through the day; a short cache keeps the
-      // structured data fresh without hammering the API on every crawl.
       next: { revalidate: 300 },
     });
-    if (!res.ok) return [];
+    if (!res.ok) return null;
     const json = await res.json();
     const payload = json?.data ?? json;
-    const items = Array.isArray(payload) ? payload : payload?.items;
-    return Array.isArray(items) ? items : [];
+    if (Array.isArray(payload)) {
+      return { items: payload, total: payload.length, page: 1, limit: payload.length };
+    }
+    if (!Array.isArray(payload?.items)) return null;
+    return {
+      items: payload.items,
+      total: payload.total ?? payload.items.length,
+      page: payload.page ?? 1,
+      limit: payload.limit ?? payload.items.length,
+    };
   } catch {
-    return [];
+    // The API can be asleep (Render free tier). The client falls back to its own
+    // fetch, and ISR regenerates the page on a later request.
+    return null;
   }
 }
 
@@ -68,7 +82,8 @@ function collectionJsonLd(services: Service[]) {
 }
 
 export default async function ServiceBrowsePage() {
-  const services = await fetchFirstPage();
+  const firstPage = await fetchFirstPage();
+  const services = firstPage?.items ?? [];
   return (
     <>
       {services.length > 0 && (
@@ -80,7 +95,7 @@ export default async function ServiceBrowsePage() {
         />
       )}
       <Suspense fallback={null}>
-        <ServiceBrowseClient />
+        <ServiceBrowseClient initialPage={firstPage ?? undefined} />
       </Suspense>
     </>
   );
