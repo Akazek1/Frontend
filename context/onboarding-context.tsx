@@ -111,6 +111,8 @@ interface OnboardingContextType {
 
   handleSendOtp: (purpose?: "login" | "signup") => Promise<boolean>
   handleVerifyOtp: (otpCode: string) => Promise<void>
+  emailTaken: string
+  retryCreateAccount: () => Promise<void>
   handleLoginWithPin: (pin: string) => Promise<{ ok: boolean; message?: string }>
   setCheckedPin: (info: { hasPin: boolean; pinIsTemporary: boolean } | null) => void
   // "Forgot PIN?": the next successful OTP login must end on the set-PIN step.
@@ -176,6 +178,9 @@ export function OnboardingProvider({ children }: { children: ReactNode }) {
   const [firstName, setFirstName] = useState("")
   const [lastName, setLastName] = useState("")
   const [email, setEmail] = useState("")
+  // Set when the number is verified but the email belongs to another account.
+  // Holds the message to show; " " once the person has started editing.
+  const [emailTaken, setEmailTaken] = useState("")
   const [dateOfBirth, setDateOfBirth] = useState("")
   const [termsAccepted, setTermsAccepted] = useState(false)
   const [publicFullName, setPublicFullName] = useState(false)
@@ -243,6 +248,8 @@ export function OnboardingProvider({ children }: { children: ReactNode }) {
 
   const handleEmailChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
     setEmail(e.target.value)
+    // The "email already used" message is about the old value.
+    setEmailTaken((current) => (current ? " " : current))
   }, [])
 
   const handlePhoneChange = useCallback((value: string) => {
@@ -402,24 +409,21 @@ export function OnboardingProvider({ children }: { children: ReactNode }) {
     )
   }, [])
 
-  const handleVerifyOtp = useCallback(async (otpCode: string) => {
-    const cleanPhone = (() => {
-      let c = phoneNumber.replace(/^\+\d{1,4}/, "").replace(/\D/g, "")
-      if (c.startsWith("250")) c = c.substring(3)
-      return c.length === 9 ? `250${c}` : c
-    })()
+  // Creates the account for a number that has just been verified. Separate from
+  // the code check so it can be retried without a new code: the code is used up
+  // by then, but the signup token is still good.
+  const createAccount = useCallback(async () => {
+    const roles = selectedRoles.length > 0 ? selectedRoles : ["EMPLOYER" as const]
+    // `locale` saves the UI language on the new account, so the support welcome
+    // message arrives in it.
+    const payload: Record<string, unknown> = { firstName: firstName.trim(), roles, dateOfBirth, termsAccepted, locale, publicFullName }
+    if (lastName.trim()) payload.lastName = lastName.trim()
+    if (email.trim() && isValidEmail(email.trim())) payload.email = email.trim()
 
-    const completeSignupForNewUser = async (_user: NonNullable<UserData>) => {
-      const roles = selectedRoles.length > 0 ? selectedRoles : ["EMPLOYER" as const]
-      // `locale` saves the UI language on the new account, so the support welcome
-      // message arrives in it.
-      const payload: Record<string, unknown> = { firstName: firstName.trim(), roles, dateOfBirth, termsAccepted, locale, publicFullName }
-      if (lastName.trim()) payload.lastName = lastName.trim()
-      if (email.trim() && isValidEmail(email.trim())) payload.email = email.trim()
-
-      // The signup token lives under its own key (not the session `token`), so
-      // the global axios interceptor won't attach it — pass it explicitly.
-      const signupToken = getSignupToken()
+    // The signup token lives under its own key (not the session `token`), so
+    // the global axios interceptor won't attach it — pass it explicitly.
+    const signupToken = getSignupToken()
+    try {
       const res = await api.post("/auth/complete-signup", payload, {
         withCredentials: true,
         headers: signupToken ? { Authorization: `Bearer ${signupToken}` } : undefined,
@@ -431,10 +435,38 @@ export function OnboardingProvider({ children }: { children: ReactNode }) {
         employerOnboardingComplete: roles.includes("EMPLOYER") && !roles.includes("WORKER"),
         workerOnboardingComplete: false,
       }
+      setEmailTaken("")
       // setSession atomically marks the user as authenticated with the real JWT
       dispatch(setSession({ user: newUser, token: data.token }))
-      return { roles, token: data.token as string }
+      // Prompt to set a login PIN before role-specific onboarding.
+      setPostSignup({ roles, token: data.token as string })
+      dispatch(setPinSetupInProgress(true))
+      setCurrentStep(8) // SetPinStep
+    } catch (error: any) {
+      // A used email is the one failure the person can fix right here.
+      if (error?.response?.data?.code === "EMAIL_IN_USE") {
+        setEmailTaken(error.response.data.message)
+        return
+      }
+      throw error
     }
+  }, [selectedRoles, firstName, lastName, email, dateOfBirth, termsAccepted, locale, publicFullName, dispatch])
+
+  const retryCreateAccount = useCallback(async () => {
+    try {
+      await createAccount()
+    } catch (error: any) {
+      const raw = error?.response?.data?.message
+      toast.error((Array.isArray(raw) ? raw[0] : raw) || tErr("setupFailed"))
+    }
+  }, [createAccount, tErr])
+
+  const handleVerifyOtp = useCallback(async (otpCode: string) => {
+    const cleanPhone = (() => {
+      let c = phoneNumber.replace(/^\+\d{1,4}/, "").replace(/\D/g, "")
+      if (c.startsWith("250")) c = c.substring(3)
+      return c.length === 9 ? `250${c}` : c
+    })()
 
     try {
       const user = await verifyOtp({ phoneNumber: cleanPhone, otp: otpCode })
@@ -489,12 +521,8 @@ export function OnboardingProvider({ children }: { children: ReactNode }) {
       }
 
       if (firstName.trim()) {
-        // New user — we already collected their name at step 1. Account is
-        // created; prompt to set a login PIN before role-specific onboarding.
-        const { roles, token } = await completeSignupForNewUser(user)
-        setPostSignup({ roles, token })
-        dispatch(setPinSetupInProgress(true))
-        setCurrentStep(8) // SetPinStep
+        // New user — we already collected their name at step 1.
+        await createAccount()
       } else {
         // Login mode edge case: no name collected → show name step
         setCurrentStep(1)
@@ -518,7 +546,7 @@ export function OnboardingProvider({ children }: { children: ReactNode }) {
       setActiveInputIndex(0)
       setTimeout(() => inputsRef.current[0]?.focus(), 50)
     }
-  }, [phoneNumber, verifyOtp, redirectUrl, firstName, lastName, email, dateOfBirth, termsAccepted, publicFullName, selectedRoles, dispatch, redirectHome, completeRoleOnboarding, locale])
+  }, [phoneNumber, verifyOtp, redirectUrl, firstName, createAccount, dispatch, redirectHome, completeRoleOnboarding])
 
   // After the PIN step: resume the role-specific onboarding that would otherwise
   // have run immediately after signup (workers → profile/ID; employers → home).
@@ -774,6 +802,8 @@ export function OnboardingProvider({ children }: { children: ReactNode }) {
     otpSecondsLeft,
     handleSendOtp,
     handleVerifyOtp,
+    emailTaken,
+    retryCreateAccount,
     handleLoginWithPin,
     setCheckedPin,
     requestPinReset,
